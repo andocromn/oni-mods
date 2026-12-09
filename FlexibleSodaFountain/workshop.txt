@@ -1,7 +1,7 @@
 [h1]Flexible Soda Fountain[/h1]
 The Soda Fountain gets a gas input for carbon dioxide, so you can pipe in both of its ingredients. [b]Pipes are optional:[/b] whichever ingredient has no pipe connected, carbon dioxide or water, duplicants still deliver by hand.
 
-[b]Current version: 1.0.0[/b] (requires game build 699077 or later)
+[b]Current version: 1.0.0[/b] (requires game build 766087 or later)
 
 [hr][/hr]
 
@@ -12,7 +12,7 @@ The tricky part is keeping hand delivery working too. Normally a building with a
 
 [h2]How it differs from similar mods[/h2]
 [list]
-[*]Drink Buildings Tweaked (Dazz Aephiex), an older mod no longer on the Workshop, made CO2 pipe-only, with no hand delivery.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2900275864]Drink Buildings Tweaked[/url] (Dazz Aephiex) makes CO2 pipe-only, with no hand delivery. Recent comments there report crashes.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3792532797]Piped Soda Fountain[/url] (cybran704) adds a separate building that needs a CO2 pipe, and leaves the normal fountain unchanged.
 [*][b]This mod[/b] changes the normal Soda Fountain itself, so fountains you've already built get the new input, and either ingredient can be piped or carried.
 [/list]
@@ -22,7 +22,7 @@ The tricky part is keeping hand delivery working too. Normally a building with a
 [h2]Features[/h2]
 [list]
 [*][b]New CO2 input[/b] in the fountain's top-left corner. It shows in the placement preview and while the fountain is being built.
-[*][b]Either ingredient can be piped or hand-delivered.[/b] Connect a pipe to an input and deliveries of that ingredient stop. Remove the pipe and duplicants deliver it again. Water gets a hand-delivery option for the first time.
+[*][b]Either ingredient can be piped or hand-delivered.[/b] Connect a pipe to an input and deliveries of that ingredient stop. Remove the pipe and duplicants deliver it again. Water gets a hand-delivery option for the first time: duplicants bring bottled water, the same way they carry CO2 canisters.
 [*][b]No more needless shutdowns.[/b] Normally the fountain switches off whenever its water pipe is briefly empty, even with water still in its tank. Now it keeps serving from the tank.
 [/list]
 
@@ -35,7 +35,13 @@ Any gas other than carbon dioxide that reaches the CO2 input is dumped out of th
 [*]Base game and all DLCs.
 [*]Works on existing saves. Fountains you've already built get the new input when the game loads.
 [*]Uses the fountain's normal amounts: 4 kg of CO2 storage, 20 kg of water storage, 5 kg of water per drink.
-[*]May conflict with other mods that change the Soda Fountain's inputs.
+[*]Removing it from a save should be safe, since it saves nothing of its own. Fountains go back to normal: the CO2 input disappears, any gas pipe on it is left unconnected, and the fountain needs a water pipe again.
+[*]Conflicts with other mods that change the Soda Fountain's inputs, such as Drink Buildings Tweaked. Don't use both.
+[/list]
+
+[h2]Known issues[/h2]
+[list]
+[*]When the water pipe is connected but runs dry, the fountain no longer shows a "pipe empty" warning. It keeps serving from its tank and goes idle once the tank is empty.
 [/list]
 
 [hr][/hr]

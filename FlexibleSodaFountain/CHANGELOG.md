@@ -11,4 +11,4 @@ First release.
 - The fountain keeps serving from its tank while its water pipe is briefly empty, instead of shutting off.
 - Gases other than carbon dioxide that reach the new input are dumped out of the fountain and damage it, as with any building fed the wrong element.
 - Fountains already built on existing saves get the new input when the game loads.
-- Requires game build 699077 or later.
+- Requires game build 766087 or later.
