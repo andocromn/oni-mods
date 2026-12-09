@@ -35,6 +35,40 @@ namespace FlexibleWaterCooler
 		public const string BRAIN_FREEZE = "FlexibleWaterCooler_BrainFreeze";
 		public const string GLOWING = "FlexibleWaterCooler_Glowing";
 
+		// Buffs (and their prices) from exotic liquids.
+		public const string DEEP_LUNGS = "FlexibleWaterCooler_DeepLungs";
+		public const string HYDROGEN_FLIGHT = "FlexibleWaterCooler_HydrogenFlight";
+		public const string CHLORINATED = "FlexibleWaterCooler_Chlorinated";
+		public const string STEEL = "FlexibleWaterCooler_DupeOfSteel";
+		public const string MAGMA_WALKER = "FlexibleWaterCooler_MagmaWalker";
+		public const string SUPER_CHILL = "FlexibleWaterCooler_SuperChill";
+		public const string FROSTPROOF = "FlexibleWaterCooler_SuperFrostproof";
+		public const string LEAD_POISONING = "FlexibleWaterCooler_LeadPoisoning";
+		public const string LEAD_LINED = "FlexibleWaterCooler_LeadLined";
+		public const string GILDED = "FlexibleWaterCooler_Gilded";
+		public const string MAD_HATTER = "FlexibleWaterCooler_MadHatter";
+		public const string FIZZY = "FlexibleWaterCooler_Fizzy";
+		public const string ROTTEN_BREATH = "FlexibleWaterCooler_RottenBreath";
+		public const string PHOSPHORESCENT = "FlexibleWaterCooler_Phosphorescent";
+
+		public const float STEEL_PAYBACK_DAMAGE = 90f;
+		public const float GILDED_DECOR = 50f;
+		public const float ROTTEN_BREATH_DECOR = -25f;
+		/// <summary>Mad Hatter: chance per second of a stress spike, and its size in percent.</summary>
+		public const float MAD_HATTER_SPIKE_CHANCE = 1f / 90f;
+		public const float MAD_HATTER_SPIKE = 5f;
+
+		/// <summary>
+		/// While a duplicant has any of these, they won't use a Water Cooler (see AvoidCooler), so
+		/// they can't drink the same thing again and again. Lead Poisoning is left out: it lasts
+		/// 10 cycles, and the lead drinker stays away for the cycle Lead-Lined lasts.
+		/// </summary>
+		public static readonly HashSet<string> AvoidCoolerWhile = new HashSet<string>
+		{
+			POISONED, DEEP_LUNGS, HYDROGEN_FLIGHT, CHLORINATED, STEEL, MAGMA_WALKER, SUPER_CHILL,
+			FROSTPROOF, LEAD_LINED, GILDED, MAD_HATTER, FIZZY, ROTTEN_BREATH, PHOSPHORESCENT,
+		};
+
 		public const string FOOD_GERMS = "FoodPoisoning"; // Disease ids
 		public const string SLIME_GERMS = "SlimeLung";
 		/// <summary>Germs in each kilogram of vomit.</summary>
@@ -71,13 +105,25 @@ namespace FlexibleWaterCooler
 			{ SimHashes.Resin, new DrinkOutcome { Effects = new[] { SUGAR_RUSH, STICKY_MOUTH } } }, // Sap, called Resin before Frosty Planet
 			{ SimHashes.NaturalResin, new DrinkOutcome { Effects = new[] { STICKY_MOUTH } } }, // Resin
 			// Drank Something Awful keeps the drinker away from the cooler while the rads wear off,
-			// and for a cycle they glow like a Glow Stick duplicant (see TemporaryTraits).
+			// and for a cycle they glow like a Glow Stick duplicant (see DrinkAftereffects).
 			{ SimHashes.NuclearWaste, new DrinkOutcome { Rads = NUCLEAR_WASTE_RADS, Effects = new[] { POISONED, GLOWING } } },
 			{ SimHashes.MoltenUranium, new DrinkOutcome { Rads = NUCLEAR_WASTE_RADS, Effects = new[] { POISONED, GLOWING } } }, // Liquid uranium
 			{ SimHashes.PhytoOil, new DrinkOutcome { Vomit = true, Sickness = SlimeSickness.ID, Germs = SLIME_GERMS, Effects = new[] { DIARRHEA } } },
 			{ SimHashes.CrudeOil, new DrinkOutcome { Vomit = true, Effects = new[] { DIARRHEA, POISONED } } },
 			{ SimHashes.Petroleum, new DrinkOutcome { Vomit = true, Effects = new[] { DIARRHEA, POISONED } } },
 			{ SimHashes.Ethanol, new DrinkOutcome { Effects = new[] { TIPSY } } },
+			{ SimHashes.LiquidOxygen, new DrinkOutcome { Effects = new[] { DEEP_LUNGS } } },
+			{ SimHashes.LiquidHydrogen, new DrinkOutcome { Effects = new[] { HYDROGEN_FLIGHT } } },
+			{ SimHashes.Chlorine, new DrinkOutcome { Effects = new[] { CHLORINATED } } }, // Liquid chlorine
+			{ SimHashes.MoltenSteel, new DrinkOutcome { Effects = new[] { STEEL } } },
+			{ SimHashes.Magma, new DrinkOutcome { Effects = new[] { MAGMA_WALKER } } },
+			{ SimHashes.SuperCoolant, new DrinkOutcome { Effects = new[] { SUPER_CHILL } } },
+			{ SimHashes.MoltenLead, new DrinkOutcome { Effects = new[] { LEAD_POISONING, LEAD_LINED } } },
+			{ SimHashes.MoltenGold, new DrinkOutcome { Effects = new[] { GILDED } } },
+			{ SimHashes.Mercury, new DrinkOutcome { Effects = new[] { MAD_HATTER } } },
+			{ SimHashes.LiquidCarbonDioxide, new DrinkOutcome { Effects = new[] { FIZZY } } },
+			{ SimHashes.LiquidSulfur, new DrinkOutcome { Effects = new[] { ROTTEN_BREATH } } },
+			{ SimHashes.LiquidPhosphorus, new DrinkOutcome { Effects = new[] { PHOSPHORESCENT } } },
 		};
 
 		private static readonly DrinkOutcome unfit = new DrinkOutcome { Vomit = true, Effects = new[] { POISONED } };
@@ -101,7 +147,7 @@ namespace FlexibleWaterCooler
 				CYCLE / 2f, true,
 				new AttributeModifier("QualityOfLife", -2f, "Sticky Mouth"));
 			// Food poisoning's own bladder and toilet modifiers, without the sickness, plus the
-			// Flatulence trait while it lasts (see TemporaryTraits).
+			// Flatulence trait while it lasts (see DrinkAftereffects).
 			Add(db, DIARRHEA, "Diarrhea", "This Duplicant drank oil from the Water Cooler and needs the bathroom. Often. Stand upwind.",
 				CYCLE / 2f, true,
 				new AttributeModifier("BladderDelta", 0.33333334f, "Diarrhea"),
@@ -119,9 +165,46 @@ namespace FlexibleWaterCooler
 				CYCLE / 4f, true,
 				new AttributeModifier("QualityOfLife", -1f, "Brain Freeze"));
 			// The light, radiation and radiation resistance come from the Glow Stick trait's own
-			// component, which TemporaryTraits attaches while this lasts.
+			// component, which DrinkAftereffects attaches while this lasts.
 			Add(db, GLOWING, "Glowing", "This Duplicant drank liquid nuclear waste and glows like a Glow Stick, lighting up and irradiating everything around them.",
 				CYCLE, true);
+
+			Add(db, DEEP_LUNGS, "Deep Diver's Lungs", "This Duplicant drank liquid oxygen and breathes half as much as usual.",
+				CYCLE, false,
+				new AttributeModifier("AirConsumptionRate", -0.5f, "Deep Diver's Lungs", true));
+			Add(db, HYDROGEN_FLIGHT, "Lighter Than Air", "This Duplicant drank liquid hydrogen and can fly as if wearing a Jet Suit, no fuel needed.",
+				CYCLE / 2f, false);
+			Add(db, CHLORINATED, "Chlorinated", "This Duplicant drank liquid chlorine. Nothing that comes out of them carries food poisoning germs.",
+				3f * CYCLE, false);
+			Add(db, STEEL, "Dupe of Steel", "This Duplicant drank molten steel and can't be burned. When it wears off, they take " + STEEL_PAYBACK_DAMAGE + " damage all at once.",
+				CYCLE / 2f, false,
+				new AttributeModifier("ScaldingThreshold", 10000f, "Dupe of Steel"));
+			Add(db, MAGMA_WALKER, "Magma Skin", "This Duplicant drank magma and can stand in it unharmed. Other hot liquids and gases still burn.",
+				CYCLE / 2f, false);
+			Add(db, SUPER_CHILL, "Chilled to the Core", "This Duplicant drank super coolant. Once it settles they will be immune to the cold.",
+				10f, true);
+			Add(db, FROSTPROOF, "Super-Frostproof", "This Duplicant drank super coolant and can't be hurt by cold.",
+				CYCLE, false,
+				new AttributeModifier("ScoldingThreshold", -10000f, "Super-Frostproof"));
+			Add(db, LEAD_POISONING, "Lead Poisoning", "This Duplicant drank molten lead. It's not doing their thinking any good.",
+				10f * CYCLE, true,
+				new AttributeModifier("Learning", -10f, "Lead Poisoning"));
+			Add(db, LEAD_LINED, "Lead-Lined", "This Duplicant drank molten lead and radiation can't get through.",
+				CYCLE, false,
+				new AttributeModifier("RadiationResistance", 1f, "Lead-Lined"));
+			Add(db, GILDED, "Gilded", "This Duplicant drank molten gold and is a delight to look at. +" + GILDED_DECOR + " decor.",
+				CYCLE, false);
+			Add(db, MAD_HATTER, "Mad Hatter", "This Duplicant drank mercury. Their thoughts wander, and every so often something sets them off.",
+				3f * CYCLE, true,
+				new AttributeModifier("Learning", -5f, "Mad Hatter"));
+			Add(db, FIZZY, "Fizzy", "This Duplicant drank liquid carbon dioxide. Like a soda, only worse.",
+				CYCLE / 2f, false,
+				new AttributeModifier("QualityOfLife", 1f, "Fizzy"));
+			Add(db, ROTTEN_BREATH, "Rotten Breath", "This Duplicant drank liquid sulfur and nobody wants to stand near them. " + ROTTEN_BREATH_DECOR + " decor.",
+				CYCLE, true);
+			Add(db, PHOSPHORESCENT, "Phosphorescent", "This Duplicant drank liquid phosphorus and gives off a soft light.",
+				CYCLE, false,
+				new AttributeModifier("Luminescence", 300f, "Phosphorescent"));
 		}
 
 		/// <summary>
@@ -203,7 +286,7 @@ namespace FlexibleWaterCooler
 				Vomit(duplicant, new VomitContents { Element = element, Mass = mass, Germs = outcome.Germs });
 			}
 
-			duplicant.GetComponent<TemporaryTraits>()?.Refresh();
+			duplicant.GetComponent<DrinkAftereffects>()?.Refresh();
 			ApplyTemperature(duplicant, effects, temperature);
 		}
 
@@ -222,6 +305,12 @@ namespace FlexibleWaterCooler
 				effect = BRAIN_FREEZE;
 			}
 			if (effect == null)
+			{
+				return;
+			}
+			// Dupe of Steel covers the molten steel's own heat; Super-Frostproof any cold.
+			if ((effect == SCALDED && effects != null && effects.HasEffect(STEEL)) ||
+				(effect == BRAIN_FREEZE && effects != null && effects.HasEffect(FROSTPROOF)))
 			{
 				return;
 			}

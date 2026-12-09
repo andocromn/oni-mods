@@ -6,8 +6,9 @@ using UnityEngine;
 namespace FlexibleWaterCooler
 {
 	/// <summary>
-	/// Duplicants with Drank Something Awful stay away from Water Coolers until it wears off,
-	/// both for a drink and to cool down when overheated.
+	/// Duplicants with Drank Something Awful, or with a buff from an exotic drink, stay away from
+	/// Water Coolers until it wears off, both for a drink and to cool down when overheated.
+	/// The effects are listed in <see cref="DrinkEffects.AvoidCoolerWhile"/>.
 	/// </summary>
 	public static class AvoidCooler
 	{
@@ -18,13 +19,24 @@ namespace FlexibleWaterCooler
 				return false;
 			}
 			Effects effects = duplicant.GetComponent<Effects>();
-			return effects != null && effects.HasEffect(DrinkEffects.POISONED);
+			if (effects == null)
+			{
+				return false;
+			}
+			foreach (string effect in DrinkEffects.AvoidCoolerWhile)
+			{
+				if (effects.HasEffect(effect))
+				{
+					return true;
+				}
+			}
+			return false;
 		}
 
 		public static readonly Chore.Precondition NotPoisoned = new Chore.Precondition
 		{
 			id = "FlexibleWaterCooler_NotPoisoned",
-			description = "Drank something awful from a Water Cooler",
+			description = "Still feeling their last drink from a Water Cooler",
 			fn = (ref Chore.Precondition.Context context, object data) => !ShouldAvoid(context.consumerState.gameObject),
 		};
 	}

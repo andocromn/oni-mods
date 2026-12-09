@@ -56,7 +56,8 @@ namespace FlexibleWaterCooler
 			}
 			float share = dt / animTime;
 
-			Disease disease = Db.Get().Diseases.TryGet(contents.Germs);
+			// Chlorinated duplicants bring up no germs.
+			Disease disease = BuffChecks.Chlorinated(__instance.gameObject) ? null : Db.Get().Diseases.TryGet(contents.Germs);
 			byte germIndex = disease != null ? Db.Get().Diseases.GetIndex(disease.IdHash) : byte.MaxValue;
 			float bodyTemperature = Db.Get().Amounts.Temperature.Lookup(__instance.gameObject)?.value ?? 310f;
 

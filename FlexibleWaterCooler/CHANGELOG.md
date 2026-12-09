@@ -22,6 +22,20 @@ First release.
   - Fish milk: the milk effect.
   - Liquid nuclear waste and liquid uranium: 350 rads, enough for major radiation sickness and its vomiting, plus Drank Something Awful so they don't come back for more. For a cycle the drinker also glows like a Glow Stick duplicant: light, a radiation aura and the trait's radiation resistance. Without radiation in the game, it counts as "anything else".
   - Anything else: vomiting and Drank Something Awful.
+- Some exotic liquids give buffs, often with a price. They still scald or freeze, but don't cause vomiting:
+  - Liquid oxygen: Deep Diver's Lungs, half the oxygen use for 1 cycle.
+  - Liquid hydrogen: Lighter Than Air, flight as if in a Jet Suit (no fuel, no visible jets) for half a cycle. If it ends mid-air, they drop.
+  - Liquid chlorine: Chlorinated for 3 cycles. Toilets, accidents and vomit carry no food poisoning germs from them.
+  - Molten steel: Dupe of Steel, immune to heat damage for half a cycle, including the steel's own burn. When it ends they take 90 damage.
+  - Magma: burns as usual, then Magma Skin for half a cycle. Standing in magma doesn't scald them; other hot liquids and gases still do. They still can't breathe in it.
+  - Super coolant: Chilled to the Core for 10 seconds, then Super-Frostproof, immune to cold damage for 1 cycle.
+  - Molten lead: Lead Poisoning (-10 science for 10 cycles) and Lead-Lined (full radiation resistance for 1 cycle).
+  - Molten gold: Gilded, +50 decor for 1 cycle.
+  - Mercury: Mad Hatter for 3 cycles, -5 science and random 5% stress spikes.
+  - Liquid carbon dioxide: Fizzy, +1 morale for half a cycle.
+  - Liquid sulfur: Rotten Breath, -25 decor for 1 cycle.
+  - Liquid phosphorus: Phosphorescent, a soft light for 1 cycle.
+  - While a buff lasts (Lead-Lined, for lead), the duplicant won't use a Water Cooler, so nobody drinks molten steel twice in a row.
 - Vomit is the usual polluted water plus the drink itself, both full of food poisoning germs (slimelung germs for phyto oil).
 - Drank Something Awful lasts 3 cycles: about 20% extra stress in total and -3 athletics. Until it wears off, the duplicant won't use any Water Cooler, either to drink or to cool down.
 - Drinks above 60 °C scald and drinks below -10 °C cause brain freeze, with 1 HP of damage per 10 °C beyond the limit, up to 50 HP.
