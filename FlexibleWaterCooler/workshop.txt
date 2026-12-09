@@ -22,7 +22,7 @@ The Water Cooler gets a liquid input. Pipe in whatever you like, and your duplic
 [*][b]Nectar:[/b] Sugar Rush, +2 athletics for half a cycle.
 [*][b]Sap:[/b] Sugar Rush and Sticky Mouth, -2 morale for half a cycle.
 [*][b]Resin:[/b] Sticky Mouth.
-[*][b]Phyto oil:[/b] vomiting, slimelung and Diarrhea. Their bladder fills much faster and toilet visits take longer, for half a cycle.
+[*][b]Phyto oil:[/b] vomiting, slimelung and Diarrhea. Their bladder fills much faster, toilet visits take longer and they pass natural gas like a Flatulent duplicant, for half a cycle.
 [*][b]Crude oil, petroleum:[/b] vomiting, Diarrhea and Drank Something Awful.
 [*][b]Fish milk:[/b] the milk effect.
 [*][b]Liquid nuclear waste, liquid uranium:[/b] 350 rads per drink, enough for major radiation sickness and the vomiting that comes with it, plus Drank Something Awful so they don't come back for seconds. For a cycle they also glow like a Glow Stick duplicant, lighting up and irradiating everything around them. In games without radiation it counts as anything else, below.

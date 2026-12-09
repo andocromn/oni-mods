@@ -17,7 +17,7 @@ First release.
   - Nectar: Sugar Rush (+2 athletics for half a cycle).
   - Sap: Sugar Rush and Sticky Mouth (-2 morale for half a cycle).
   - Resin: Sticky Mouth.
-  - Phyto oil: vomiting, slimelung and Diarrhea (bladder fills much faster, slower toilet use, for half a cycle).
+  - Phyto oil: vomiting, slimelung and Diarrhea (bladder fills much faster, slower toilet use and Flatulence, for half a cycle).
   - Crude oil and petroleum: vomiting, Diarrhea and Drank Something Awful.
   - Fish milk: the milk effect.
   - Liquid nuclear waste and liquid uranium: 350 rads, enough for major radiation sickness and its vomiting, plus Drank Something Awful so they don't come back for more. For a cycle the drinker also glows like a Glow Stick duplicant: light, a radiation aura and the trait's radiation resistance. Without radiation in the game, it counts as "anything else".

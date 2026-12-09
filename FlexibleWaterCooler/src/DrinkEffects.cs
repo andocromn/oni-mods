@@ -71,7 +71,7 @@ namespace FlexibleWaterCooler
 			{ SimHashes.Resin, new DrinkOutcome { Effects = new[] { SUGAR_RUSH, STICKY_MOUTH } } }, // Sap, called Resin before Frosty Planet
 			{ SimHashes.NaturalResin, new DrinkOutcome { Effects = new[] { STICKY_MOUTH } } }, // Resin
 			// Drank Something Awful keeps the drinker away from the cooler while the rads wear off,
-			// and for a cycle they glow like a Glow Stick duplicant (see WasteGlow).
+			// and for a cycle they glow like a Glow Stick duplicant (see TemporaryTraits).
 			{ SimHashes.NuclearWaste, new DrinkOutcome { Rads = NUCLEAR_WASTE_RADS, Effects = new[] { POISONED, GLOWING } } },
 			{ SimHashes.MoltenUranium, new DrinkOutcome { Rads = NUCLEAR_WASTE_RADS, Effects = new[] { POISONED, GLOWING } } }, // Liquid uranium
 			{ SimHashes.PhytoOil, new DrinkOutcome { Vomit = true, Sickness = SlimeSickness.ID, Germs = SLIME_GERMS, Effects = new[] { DIARRHEA } } },
@@ -100,8 +100,9 @@ namespace FlexibleWaterCooler
 			Add(db, STICKY_MOUTH, "Sticky Mouth", "This Duplicant drank something gummy from the Water Cooler and can't get the taste out.",
 				CYCLE / 2f, true,
 				new AttributeModifier("QualityOfLife", -2f, "Sticky Mouth"));
-			// Food poisoning's own bladder and toilet modifiers, without the sickness.
-			Add(db, DIARRHEA, "Diarrhea", "This Duplicant drank oil from the Water Cooler and needs the bathroom. Often.",
+			// Food poisoning's own bladder and toilet modifiers, without the sickness, plus the
+			// Flatulence trait while it lasts (see TemporaryTraits).
+			Add(db, DIARRHEA, "Diarrhea", "This Duplicant drank oil from the Water Cooler and needs the bathroom. Often. Stand upwind.",
 				CYCLE / 2f, true,
 				new AttributeModifier("BladderDelta", 0.33333334f, "Diarrhea"),
 				new AttributeModifier("ToiletEfficiency", -0.2f, "Diarrhea"));
@@ -118,7 +119,7 @@ namespace FlexibleWaterCooler
 				CYCLE / 4f, true,
 				new AttributeModifier("QualityOfLife", -1f, "Brain Freeze"));
 			// The light, radiation and radiation resistance come from the Glow Stick trait's own
-			// component, which WasteGlow attaches while this lasts.
+			// component, which TemporaryTraits attaches while this lasts.
 			Add(db, GLOWING, "Glowing", "This Duplicant drank liquid nuclear waste and glows like a Glow Stick, lighting up and irradiating everything around them.",
 				CYCLE, true);
 		}
@@ -202,7 +203,7 @@ namespace FlexibleWaterCooler
 				Vomit(duplicant, new VomitContents { Element = element, Mass = mass, Germs = outcome.Germs });
 			}
 
-			duplicant.GetComponent<WasteGlow>()?.Refresh();
+			duplicant.GetComponent<TemporaryTraits>()?.Refresh();
 			ApplyTemperature(duplicant, effects, temperature);
 		}
 
