@@ -73,6 +73,7 @@ namespace FlexibleWaterCooler
 			// Drank Something Awful keeps the drinker away from the cooler while the rads wear off,
 			// and for a cycle they glow like a Glow Stick duplicant (see WasteGlow).
 			{ SimHashes.NuclearWaste, new DrinkOutcome { Rads = NUCLEAR_WASTE_RADS, Effects = new[] { POISONED, GLOWING } } },
+			{ SimHashes.MoltenUranium, new DrinkOutcome { Rads = NUCLEAR_WASTE_RADS, Effects = new[] { POISONED, GLOWING } } }, // Liquid uranium
 			{ SimHashes.PhytoOil, new DrinkOutcome { Vomit = true, Sickness = SlimeSickness.ID, Germs = SLIME_GERMS, Effects = new[] { DIARRHEA } } },
 			{ SimHashes.CrudeOil, new DrinkOutcome { Vomit = true, Effects = new[] { DIARRHEA, POISONED } } },
 			{ SimHashes.Petroleum, new DrinkOutcome { Vomit = true, Effects = new[] { DIARRHEA, POISONED } } },
