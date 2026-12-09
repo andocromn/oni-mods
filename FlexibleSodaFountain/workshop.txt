@@ -1,4 +1,4 @@
-[h1]Soda Fountain CO2 Input[/h1]
+[h1]Flexible Soda Fountain[/h1]
 The Soda Fountain gets a gas input for carbon dioxide, so you can pipe in both of its ingredients. [b]Pipes are optional:[/b] whichever ingredient has no pipe connected, carbon dioxide or water, duplicants still deliver by hand.
 
 [b]Current version: 1.0.0[/b] (requires game build 699077 or later)

@@ -113,8 +113,8 @@ def geyser_calculation():
     finish(img, OUT + "/GeyserCalculation/preview.png")
 
 
-# ---------------------------------------------------------------- Soda Fountain CO2 Input
-def soda_fountain_co2_input():
+# ---------------------------------------------------------------- Flexible Soda Fountain
+def flexible_soda_fountain():
     rnd = random.Random(7)
     img = gradient((70, 34, 92), (28, 14, 44))
     glow(img, (280, 0, 880, 560), (255, 120, 200, 80), 100)
@@ -151,8 +151,8 @@ def soda_fountain_co2_input():
             continue
         d.ellipse([bx - r, by - r, bx + r, by + r], outline=(255, 255, 255), width=4)
 
-    title(img, ["SODA FOUNTAIN", "CO\u2082 INPUT"], (255, 120, 150))
-    finish(img, OUT + "/SodaFountainCO2Input/preview.png")
+    title(img, ["FLEXIBLE", "SODA FOUNTAIN"], (255, 120, 150))
+    finish(img, OUT + "/FlexibleSodaFountain/preview.png")
 
 
 # ---------------------------------------------------------------- Relentless Geysers
@@ -213,5 +213,5 @@ def relentless_geysers():
 
 
 geyser_calculation()
-soda_fountain_co2_input()
+flexible_soda_fountain()
 relentless_geysers()

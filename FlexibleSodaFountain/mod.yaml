@@ -1,3 +1,3 @@
-title: "Soda Fountain CO2 Input"
+title: "Flexible Soda Fountain"
 description: "Adds a gas input for carbon dioxide to the Soda Fountain. Water and carbon dioxide are each delivered by hand whenever their pipe is not connected."
-staticID: SodaFountainCO2Input
+staticID: FlexibleSodaFountain

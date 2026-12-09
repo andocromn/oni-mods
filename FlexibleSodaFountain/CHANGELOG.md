@@ -1,4 +1,4 @@
-# Changelog: Soda Fountain CO2 Input
+# Changelog: Flexible Soda Fountain
 
 Each version's entry is what goes in the Steam Workshop change notes when it's uploaded.
 

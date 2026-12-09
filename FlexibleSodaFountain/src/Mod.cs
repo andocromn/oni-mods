@@ -2,14 +2,14 @@ using HarmonyLib;
 using KMod;
 using UnityEngine;
 
-namespace SodaFountainCO2Input
+namespace FlexibleSodaFountain
 {
 	public class Mod : UserMod2
 	{
 		public override void OnLoad(Harmony harmony)
 		{
 			base.OnLoad(harmony);
-			Debug.Log("[SodaFountainCO2Input] Loaded");
+			Debug.Log("[FlexibleSodaFountain] Loaded");
 		}
 	}
 
