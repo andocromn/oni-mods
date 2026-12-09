@@ -1,0 +1,24 @@
+# Oxygen Not Included mods
+
+| Mod | What it does |
+| --- | --- |
+| [Geyser Calculation](GeyserCalculation/) | Adds calculated values to the geyser information panel: average flow while active, the buffer needed to smooth out eruptions and dormancy, heat or cooling output, and how many steam turbines that heat could run. Replaces Automatic Geyser Calculation, which stopped working after the late-2026 Quality of Life update. |
+| [Piped Soda Fountain](PipedSodaFountain/) | Adds a gas input for carbon dioxide to the Soda Fountain. Water and carbon dioxide are each delivered by hand whenever their pipe is not connected. |
+| [Relentless Geysers](RelentlessGeysers/) | Geysers never over-pressurize, and every wall gives way to pressure. Includes the Relentless Swamp custom start. Settings live in `config.json` next to the mod's DLL. |
+
+## Building
+
+Requirements: the [.NET SDK](https://dotnet.microsoft.com/download) and an installed copy of Oxygen Not Included. The projects build against the game's own assemblies, which are not included here.
+
+```powershell
+cd GeyserCalculation
+dotnet build -c Release
+```
+
+A build copies the finished mod to `Documents\Klei\OxygenNotIncluded\mods\Dev\<ModName>`, where the game loads it as a local mod. Add `-p:InstallMod=false` to build without installing.
+
+If the game is not in the default Steam folder, copy `Directory.Build.user.props.example` to `Directory.Build.user.props` and set `GameDir` (and `ModsDir` if needed).
+
+## License
+
+[MIT](LICENSE)

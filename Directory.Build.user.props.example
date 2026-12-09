@@ -1,0 +1,7 @@
+<Project>
+  <!-- Copy to Directory.Build.user.props and change whichever paths differ on your machine. -->
+  <PropertyGroup>
+    <GameDir>D:\SteamLibrary\steamapps\common\OxygenNotIncluded</GameDir>
+    <!-- <ModsDir>C:\Users\you\Documents\Klei\OxygenNotIncluded\mods</ModsDir> -->
+  </PropertyGroup>
+</Project>

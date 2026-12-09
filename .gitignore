@@ -1,0 +1,19 @@
+# Build output
+bin/
+obj/
+
+# Personal build paths (see Directory.Build.user.props.example)
+Directory.Build.user.props
+
+# Never commit the game's own assemblies
+*.dll
+*.pdb
+
+# Editors and OS
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+Thumbs.db
+desktop.ini

@@ -1,0 +1,22 @@
+TerrainBiomeLookupTable:
+  remove: []
+  add:
+    # expansion1::biomes/Swamp/Basic with a band of slime (carrying Slimelung, like the marsh biome's slime)
+    Slimy:
+      - content: SedimentaryRock
+        bandSize: 0.05
+      - content: ToxicSand
+        bandSize: 0.20
+      - content: SlimeMold
+        bandSize: 0.12
+        overrides:
+          diseaseOverride: SlimeLung
+          diseaseAmountOverride: 1000000
+      - content: Dirt
+        bandSize: 0.05
+      - content: Mud
+        bandSize: 0.13
+      - content: DirtyWater
+        bandSize: 0.1
+      - content: ContaminatedOxygen
+        bandSize: 0.7

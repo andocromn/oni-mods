@@ -1,0 +1,12 @@
+<Project>
+  <!--
+    Shared by every mod in this repository; MSBuild picks it up automatically.
+
+    Each .csproj defaults GameDir to the standard Steam install and ModsDir to
+    Documents\Klei\OxygenNotIncluded\mods. If yours differ, copy
+    Directory.Build.user.props.example to Directory.Build.user.props (ignored by git)
+    and set them there.
+  -->
+  <Import Project="$(MSBuildThisFileDirectory)Directory.Build.user.props"
+          Condition="Exists('$(MSBuildThisFileDirectory)Directory.Build.user.props')" />
+</Project>

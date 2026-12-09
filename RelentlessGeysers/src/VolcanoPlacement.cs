@@ -1,0 +1,335 @@
+using System;
+using System.Collections.Generic;
+using HarmonyLib;
+using ProcGen;
+using ProcGenGame;
+using UnityEngine;
+
+namespace RelentlessGeysers
+{
+	/// <summary>
+	/// The game drops a template wherever its rule says and never checks that it fits inside
+	/// the biome, so the pinned core volcanoes of the Relentless Swamp could overwrite the
+	/// abyssalite around the magma on seeds where the core is shallow at those spots.
+	///
+	/// By the time templates are placed the terrain has already been rendered, so this looks
+	/// at the real map: every tile that is inside a magma-core cell and is not abyssalite
+	/// counts as "inside", and each pinned volcano is moved to the closest spot to its pin
+	/// that keeps <see cref="WANTED_CLEARANCE"/> tiles of magma biome on every side.
+	/// </summary>
+	public static class VolcanoPlacement
+	{
+		private const string WORLD_FILE = "RelentlessSwamp";
+
+		/// <summary>Tiles of magma biome wanted between the template and the nearest abyssalite.</summary>
+		private const int WANTED_CLEARANCE = 6;
+
+		private static readonly Dictionary<WorldGenSettings, Sim.Cell[]> renderedCells = new Dictionary<WorldGenSettings, Sim.Cell[]>();
+
+		private static bool IsOurWorld(WorldGenSettings settings)
+		{
+			string file = settings?.world?.filePath;
+			return file != null && file.Contains(WORLD_FILE);
+		}
+
+		/// <summary>Remembers the rendered terrain so the placement step can read it.</summary>
+		[HarmonyPatch(typeof(WorldGen), nameof(WorldGen.RenderToMap))]
+		public static class WorldGen_RenderToMap_Patch
+		{
+			public static void Postfix(WorldGen __instance, ref WorldgenSimData simData)
+			{
+				try
+				{
+					if (!IsOurWorld(__instance.Settings) || simData.cells == null)
+					{
+						return;
+					}
+					lock (renderedCells)
+					{
+						renderedCells[__instance.Settings] = simData.cells;
+					}
+				}
+				catch (Exception e)
+				{
+					Debug.LogWarning("[RelentlessGeysers] Could not capture rendered terrain: " + e);
+				}
+			}
+		}
+
+		[HarmonyPatch(typeof(TemplateSpawning), nameof(TemplateSpawning.DetermineTemplatesForWorld))]
+		public static class TemplateSpawning_DetermineTemplatesForWorld_Patch
+		{
+			public static void Postfix(WorldGenSettings settings, List<TerrainCell> terrainCells, ref List<RectInt> placedPOIBounds, List<TemplateSpawning.TemplateSpawner> __result)
+			{
+				try
+				{
+					if (!IsOurWorld(settings) || __result == null || terrainCells == null)
+					{
+						return;
+					}
+					Sim.Cell[] cells;
+					lock (renderedCells)
+					{
+						renderedCells.TryGetValue(settings, out cells);
+						renderedCells.Remove(settings);
+					}
+					Relocate(settings, terrainCells, placedPOIBounds, __result, cells);
+				}
+				catch (Exception e)
+				{
+					// Never break world generation over this: the volcanoes just stay where they were pinned.
+					Debug.LogWarning("[RelentlessGeysers] Volcano placement check failed, keeping pinned positions: " + e);
+				}
+			}
+		}
+
+		private static void Relocate(WorldGenSettings settings, List<TerrainCell> terrainCells, List<RectInt> placedPOIBounds, List<TemplateSpawning.TemplateSpawner> spawners, Sim.Cell[] cells)
+		{
+			List<TemplateSpawning.TemplateSpawner> pinned = new List<TemplateSpawning.TemplateSpawner>();
+			foreach (ProcGen.World.TemplateSpawnRules rule in settings.world.worldTemplateRules)
+			{
+				if (rule.overridePlacement == Vector2I.minusone)
+				{
+					continue;
+				}
+				TemplateSpawning.TemplateSpawner spawner = spawners.Find(s => s.position == rule.overridePlacement && !pinned.Contains(s));
+				if (spawner != null)
+				{
+					pinned.Add(spawner);
+				}
+			}
+			if (pinned.Count == 0)
+			{
+				return;
+			}
+
+			int width = settings.world.worldsize.x;
+			int height = settings.world.worldsize.y;
+			int[] clearance = BuildClearanceMap(terrainCells, cells, width, height);
+			int padding = settings.GetIntSetting("POIPadding");
+
+			foreach (TemplateSpawning.TemplateSpawner spawner in pinned)
+			{
+				Vector2I pin = spawner.position;
+				RectInt shape = spawner.container.GetTemplateBounds(Vector2I.zero, 0);
+
+				// Its own reservation must not block it from staying put or shifting slightly.
+				if (placedPOIBounds != null)
+				{
+					int own = placedPOIBounds.IndexOf(spawner.bounds);
+					if (own >= 0)
+					{
+						placedPOIBounds.RemoveAt(own);
+					}
+				}
+
+				int bestScore = -1;
+				int bestDistance = int.MaxValue;
+				Vector2I best = pin;
+				for (int y = 0; y < height; y++)
+				{
+					for (int x = 0; x < width; x++)
+					{
+						int score = Score(clearance, width, height, shape, x, y);
+						if (score < 0 || score < bestScore)
+						{
+							continue;
+						}
+						int dx = x - pin.x;
+						int dy = y - pin.y;
+						int distance = dx * dx + dy * dy;
+						if (score == bestScore && distance >= bestDistance)
+						{
+							continue;
+						}
+						if (Overlaps(placedPOIBounds, spawner.container.GetTemplateBounds(new Vector2I(x, y), padding)))
+						{
+							continue;
+						}
+						bestScore = score;
+						bestDistance = distance;
+						best = new Vector2I(x, y);
+					}
+				}
+
+				if (bestScore < 0)
+				{
+					Debug.LogWarning($"[RelentlessGeysers] No room inside the magma core for '{spawner.container.name}', leaving it pinned at ({pin.x},{pin.y}).");
+				}
+				else
+				{
+					if (best != pin)
+					{
+						MoveSpawner(spawner, best, terrainCells);
+					}
+					string note = bestScore < WANTED_CLEARANCE ? " (core is thin here, this is the best available)" : "";
+					Debug.Log($"[RelentlessGeysers] '{spawner.container.name}' pinned at ({pin.x},{pin.y}) placed at ({best.x},{best.y}), {bestScore} tiles clear of the magma core's edge{note}.");
+				}
+
+				spawner.bounds = spawner.container.GetTemplateBounds(spawner.position, padding);
+				placedPOIBounds?.Add(spawner.bounds);
+			}
+		}
+
+		/// <summary>
+		/// For every tile: how many tiles (in any direction, diagonals included) to the nearest
+		/// tile that is outside the magma core or is abyssalite. Zero for those tiles themselves.
+		/// </summary>
+		private static int[] BuildClearanceMap(List<TerrainCell> terrainCells, Sim.Cell[] cells, int width, int height)
+		{
+			bool[] inside = new bool[width * height];
+			string magma = SubWorld.ZoneType.MagmaCore.ToString();
+			foreach (TerrainCell cell in terrainCells)
+			{
+				if (!cell.node.tags.Contains(magma))
+				{
+					continue;
+				}
+				Rect bounds = cell.poly.bounds;
+				int x0 = Mathf.Max(0, Mathf.FloorToInt(bounds.xMin));
+				int x1 = Mathf.Min(width - 1, Mathf.CeilToInt(bounds.xMax));
+				int y0 = Mathf.Max(0, Mathf.FloorToInt(bounds.yMin));
+				int y1 = Mathf.Min(height - 1, Mathf.CeilToInt(bounds.yMax));
+				for (int y = y0; y <= y1; y++)
+				{
+					for (int x = x0; x <= x1; x++)
+					{
+						if (cell.poly.Contains(new Vector2(x + 0.5f, y + 0.5f)))
+						{
+							inside[x + y * width] = true;
+						}
+					}
+				}
+			}
+
+			// The border between biomes is drawn in abyssalite on both sides of the cell edge.
+			Element abyssalite = ElementLoader.FindElementByHash(SimHashes.Katairite);
+			if (cells != null && cells.Length == inside.Length && abyssalite != null)
+			{
+				for (int i = 0; i < inside.Length; i++)
+				{
+					if (cells[i].elementIdx == abyssalite.idx)
+					{
+						inside[i] = false;
+					}
+				}
+			}
+
+			int[] clearance = new int[inside.Length];
+			int far = width + height;
+			for (int y = 0; y < height; y++)
+			{
+				for (int x = 0; x < width; x++)
+				{
+					int i = x + y * width;
+					if (!inside[i])
+					{
+						clearance[i] = 0;
+						continue;
+					}
+					int d = far;
+					d = Mathf.Min(d, At(clearance, width, height, x - 1, y) + 1);
+					d = Mathf.Min(d, At(clearance, width, height, x - 1, y - 1) + 1);
+					d = Mathf.Min(d, At(clearance, width, height, x, y - 1) + 1);
+					d = Mathf.Min(d, At(clearance, width, height, x + 1, y - 1) + 1);
+					clearance[i] = d;
+				}
+			}
+			for (int y = height - 1; y >= 0; y--)
+			{
+				for (int x = width - 1; x >= 0; x--)
+				{
+					int i = x + y * width;
+					if (clearance[i] == 0)
+					{
+						continue;
+					}
+					int d = clearance[i];
+					d = Mathf.Min(d, At(clearance, width, height, x + 1, y) + 1);
+					d = Mathf.Min(d, At(clearance, width, height, x + 1, y + 1) + 1);
+					d = Mathf.Min(d, At(clearance, width, height, x, y + 1) + 1);
+					d = Mathf.Min(d, At(clearance, width, height, x - 1, y + 1) + 1);
+					clearance[i] = d;
+				}
+			}
+			return clearance;
+		}
+
+		private static int At(int[] clearance, int width, int height, int x, int y)
+		{
+			// Off the map counts as outside.
+			return (x < 0 || y < 0 || x >= width || y >= height) ? 0 : clearance[x + y * width];
+		}
+
+		/// <summary>
+		/// Tiles of clearance the template would have at this position, capped at the wanted
+		/// amount. Zero means it touches the edge; -1 means it would overlap it or leave the map.
+		/// </summary>
+		private static int Score(int[] clearance, int width, int height, RectInt shape, int x, int y)
+		{
+			int xMin = x + shape.xMin;
+			int yMin = y + shape.yMin;
+			int xMax = xMin + shape.width - 1;
+			int yMax = yMin + shape.height - 1;
+			if (xMin < 0 || yMin < 0 || xMax >= width || yMax >= height)
+			{
+				return -1;
+			}
+			int min = WANTED_CLEARANCE + 1;
+			for (int ty = yMin; ty <= yMax; ty++)
+			{
+				for (int tx = xMin; tx <= xMax; tx++)
+				{
+					int c = clearance[tx + ty * width];
+					if (c == 0)
+					{
+						return -1;
+					}
+					if (c < min)
+					{
+						min = c;
+					}
+				}
+			}
+			return min - 1;
+		}
+
+		private static bool Overlaps(List<RectInt> placed, RectInt bounds)
+		{
+			if (placed == null)
+			{
+				return false;
+			}
+			foreach (RectInt other in placed)
+			{
+				if (bounds.Overlaps(other))
+				{
+					return true;
+				}
+			}
+			return false;
+		}
+
+		private static void MoveSpawner(TemplateSpawning.TemplateSpawner spawner, Vector2I position, List<TerrainCell> terrainCells)
+		{
+			spawner.position = position;
+			TerrainCell target = terrainCells.Find(tc => tc.poly.Contains(new Vector2(position.x, position.y)));
+			if (target == null || target == spawner.terrainCell)
+			{
+				return;
+			}
+			// Carry the "a template lives here" markers over to the new cell.
+			Tag templateTag = spawner.terrainCell.node.templateTag;
+			if (templateTag != Tag.Invalid && target.node.templateTag == Tag.Invalid)
+			{
+				spawner.terrainCell.node.templateTag = Tag.Invalid;
+				spawner.terrainCell.node.tags.Remove(templateTag);
+				spawner.terrainCell.node.tags.Remove(WorldGenTags.POI);
+				target.node.templateTag = templateTag;
+				target.node.tags.Add(templateTag);
+				target.node.tags.Add(WorldGenTags.POI);
+			}
+			spawner.terrainCell = target;
+		}
+	}
+}
