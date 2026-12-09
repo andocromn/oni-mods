@@ -26,9 +26,10 @@ The Water Cooler gets a liquid input. Pipe in whatever you like, and your duplic
 [*][b]Crude oil, petroleum:[/b] vomiting, Diarrhea and Drank Something Awful.
 [*][b]Fish milk:[/b] the milk effect.
 [*][b]Liquid nuclear waste:[/b] 350 rads per drink, enough for major radiation sickness and the vomiting that comes with it. Three drinks are deadly. In games without radiation it counts as anything else, below.
-[*][b]Anything else[/b] (naphtha, mercury, molten metal...): vomiting and Drank Something Awful, extra stress and -3 athletics for a cycle.
+[*][b]Anything else[/b] (naphtha, mercury, molten metal...): vomiting and Drank Something Awful.
 [*][b]Too hot or too cold:[/b] drinks above 60 °C scald, drinks below -10 °C give brain freeze. Either way they cost 1 HP per 10 °C beyond the limit, up to 50 HP. Mind the magma.
 [/list]
+[b]Drank Something Awful[/b] lasts 3 cycles: about 20% extra stress in total and -3 athletics. Until it wears off, the duplicant won't go near a Water Cooler, either to drink or to cool down, so they have time to recover.
 Germs in the liquid still infect duplicants, as in vanilla. Bionic duplicants are not affected.
 
 [hr][/hr]

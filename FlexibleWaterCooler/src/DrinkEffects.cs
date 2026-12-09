@@ -92,9 +92,11 @@ namespace FlexibleWaterCooler
 				CYCLE / 2f, true,
 				new AttributeModifier("BladderDelta", 0.33333334f, "Diarrhea"),
 				new AttributeModifier("ToiletEfficiency", -0.2f, "Diarrhea"));
-			Add(db, POISONED, "Drank Something Awful", "This Duplicant drank a liquid that was never meant to be drunk.",
-				CYCLE, true,
-				new AttributeModifier("StressDelta", 0.0333f, "Drank Something Awful"),
+			// Lasts three cycles so the duplicant can recover, and keeps them away from coolers
+			// meanwhile (see AvoidCooler). The stress adds up to about 20% over the three cycles.
+			Add(db, POISONED, "Drank Something Awful", "This Duplicant drank a liquid that was never meant to be drunk, and won't go near a Water Cooler until it passes.",
+				3f * CYCLE, true,
+				new AttributeModifier("StressDelta", 0.0111f, "Drank Something Awful"),
 				new AttributeModifier("Athletics", -3f, "Drank Something Awful"));
 			Add(db, SCALDED, "Scalded Mouth", "This Duplicant drank something far too hot.",
 				CYCLE / 2f, true,

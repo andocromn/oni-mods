@@ -21,7 +21,8 @@ First release.
   - Crude oil and petroleum: vomiting, Diarrhea and Drank Something Awful.
   - Fish milk: the milk effect.
   - Liquid nuclear waste: 350 rads, enough for major radiation sickness and its vomiting. Three drinks are deadly. Without radiation in the game, it counts as "anything else".
-  - Anything else: vomiting and Drank Something Awful (stress and -3 athletics for a cycle).
+  - Anything else: vomiting and Drank Something Awful.
+- Drank Something Awful lasts 3 cycles: about 20% extra stress in total and -3 athletics. Until it wears off, the duplicant won't use any Water Cooler, either to drink or to cool down.
   - Drinks above 60 °C scald and drinks below -10 °C cause brain freeze, with 1 HP of damage per 10 °C beyond the limit, up to 50 HP.
 - Germs in the liquid still infect duplicants as in vanilla.
 - Bionic duplicants are unaffected by drink effects.
