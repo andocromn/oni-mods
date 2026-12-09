@@ -20,6 +20,7 @@ First release.
   - Phyto oil: Diarrhea (bladder fills much faster, slower toilet use, for half a cycle).
   - Crude oil and petroleum: vomiting, Diarrhea and Drank Something Awful.
   - Fish milk: the milk effect.
+  - Liquid nuclear waste: 350 rads, enough for major radiation sickness and its vomiting. Three drinks are deadly. Without radiation in the game, it counts as "anything else".
   - Anything else: vomiting and Drank Something Awful (stress and -3 athletics for a cycle).
   - Drinks above 60 °C scald and drinks below -10 °C cause brain freeze, with 1 HP of damage per 10 °C beyond the limit, up to 50 HP.
 - Germs in the liquid still infect duplicants as in vanilla.

@@ -11,6 +11,8 @@ namespace FlexibleWaterCooler
 	{
 		public bool Vomit;
 		public bool FoodPoisoning;
+		/// <summary>Radiation absorbed, in rads. Radiation sickness and its vomiting follow on their own.</summary>
+		public float Rads;
 		public string[] Effects = new string[0];
 
 		public static readonly DrinkOutcome Nothing = new DrinkOutcome();
@@ -36,6 +38,10 @@ namespace FlexibleWaterCooler
 		public const float KELVIN_PER_HP = 10f;
 		public const float MAX_TEMPERATURE_DAMAGE = 50f;
 
+		// Radiation sickness is major (vomiting) from 300 rads, extreme from 600, deadly at 900.
+		// One drink of waste brings a healthy duplicant to major sickness; three can kill.
+		public const float NUCLEAR_WASTE_RADS = 350f;
+
 		/// <summary>
 		/// Liquids with their own outcome. Anything not listed is treated as unfit to drink:
 		/// the duplicant vomits and is poisoned for a while. Water, milk and ink keep their
@@ -54,6 +60,7 @@ namespace FlexibleWaterCooler
 			{ SimHashes.SugarWater, new DrinkOutcome { Effects = new[] { SUGAR_RUSH } } }, // Nectar
 			{ SimHashes.Resin, new DrinkOutcome { Effects = new[] { SUGAR_RUSH, STICKY_MOUTH } } }, // Sap, called Resin before Frosty Planet
 			{ SimHashes.NaturalResin, new DrinkOutcome { Effects = new[] { STICKY_MOUTH } } }, // Resin
+			{ SimHashes.NuclearWaste, new DrinkOutcome { Rads = NUCLEAR_WASTE_RADS } },
 			{ SimHashes.PhytoOil, new DrinkOutcome { Effects = new[] { DIARRHEA } } },
 			{ SimHashes.CrudeOil, new DrinkOutcome { Vomit = true, Effects = new[] { DIARRHEA, POISONED } } },
 			{ SimHashes.Petroleum, new DrinkOutcome { Vomit = true, Effects = new[] { DIARRHEA, POISONED } } },
@@ -139,6 +146,11 @@ namespace FlexibleWaterCooler
 			}
 
 			DrinkOutcome outcome = For(element);
+			if (outcome.Rads > 0f && !Irradiate(duplicant, outcome.Rads))
+			{
+				// Radiation is off in this game, so the waste is just awful.
+				outcome = unfit;
+			}
 			Effects effects = duplicant.GetComponent<Effects>();
 
 			if (effects != null)
@@ -200,6 +212,22 @@ namespace FlexibleWaterCooler
 			{
 				health.Damage(damage);
 			}
+		}
+
+		/// <summary>Adds absorbed radiation. False if this game has no radiation.</summary>
+		private static bool Irradiate(GameObject duplicant, float rads)
+		{
+			if (duplicant.GetSMI<RadiationMonitor.Instance>() == null)
+			{
+				return false;
+			}
+			AmountInstance balance = Db.Get().Amounts.RadiationBalance.Lookup(duplicant);
+			if (balance == null)
+			{
+				return false;
+			}
+			balance.ApplyDelta(rads);
+			return true;
 		}
 
 		/// <summary>Makes the duplicant throw up, the same way radiation sickness does.</summary>
