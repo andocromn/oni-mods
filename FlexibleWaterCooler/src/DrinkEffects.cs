@@ -49,7 +49,7 @@ namespace FlexibleWaterCooler
 			{ SimHashes.Brine, new DrinkOutcome { Effects = new[] { THIRSTY } } },
 			{ SimHashes.MurkyBrine, new DrinkOutcome { Vomit = true, FoodPoisoning = true, Effects = new[] { THIRSTY } } },
 			{ SimHashes.FishMilk, new DrinkOutcome { Effects = new[] { MILK } } },
-			{ SimHashes.SugarWater, new DrinkOutcome { Effects = new[] { SUGAR_RUSH } } },
+			{ SimHashes.SugarWater, new DrinkOutcome { Effects = new[] { SUGAR_RUSH } } }, // Nectar
 			{ SimHashes.Ethanol, new DrinkOutcome { Effects = new[] { TIPSY } } },
 		};
 
@@ -67,7 +67,7 @@ namespace FlexibleWaterCooler
 				CYCLE / 2f, false,
 				new AttributeModifier("QualityOfLife", 2f, "Tipsy"),
 				new AttributeModifier("Athletics", -3f, "Tipsy"));
-			Add(db, SUGAR_RUSH, "Sugar Rush", "This Duplicant drank sugar water from the Water Cooler and can't sit still.",
+			Add(db, SUGAR_RUSH, "Sugar Rush", "This Duplicant drank nectar from the Water Cooler and can't sit still.",
 				CYCLE / 2f, false,
 				new AttributeModifier("Athletics", 2f, "Sugar Rush"));
 			Add(db, POISONED, "Drank Something Awful", "This Duplicant drank a liquid that was never meant to be drunk.",
