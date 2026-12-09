@@ -1,14 +1,21 @@
 [h1]Relentless Geysers[/h1]
 Geysers never stop. Walls give way. Deal with every geyser, or the planet floods and melts.
 
-[b]Current version: 1.0.0[/b] (requires game build 699077 or later)
+[b]Current version: 1.0.0[/b] (requires game build 764025 or later)
+
+[b]Early release.[/b] The mod loads and its changes apply without errors, but drowned gas vents and the liquid and gas displacement haven't had much play-testing yet. Please report anything odd.
 
 [hr][/hr]
 
 [h2]Why this mod exists[/h2]
-In the base game a geyser simply stops once the pressure around it builds up, a wall two tiles thick holds back any amount of liquid, and gas never breaks anything. Any geyser you'd rather not deal with can be walled off and forgotten.
-
-This mod takes all of that away. Every geyser becomes a problem you have to solve, by using its output, venting it to space, or turning it into something else.
+The base game gives you plenty of ways to make a geyser go away without dealing with it:
+[list]
+[*]A geyser stops once the pressure around it builds up.
+[*]Entombing a geyser stops it.
+[*]A wall two tiles thick holds back any amount of liquid, and gas never breaks anything.
+[*]Door crushers delete whatever the geyser puts out.
+[/list]
+This mod closes all of those. Every geyser becomes a problem you have to solve, by using its output, venting it to space, or turning it into something else.
 
 [b]This is a challenge mod.[/b] Adding it to a save where geysers are walled off or entombed will start floods. Read the Compatibility section before adding it to an existing colony.
 
@@ -17,45 +24,68 @@ This mod takes all of that away. Every geyser becomes a problem you have to solv
 [h2]Features[/h2]
 [b]Geysers[/b]
 [list]
-[*][b]No over-pressure.[/b] Geysers keep erupting however much has built up around them. This overrides geotuners as well.
-[*][b]No entombing them.[/b] An erupting geyser breaks whatever solid is plugging its outlet. If it's walled in completely, it breaks out through the walls around it.
-[*][b]Flooded gas vents still erupt.[/b] Normally a gas vent under liquid silently emits nothing. Here its gas bubbles up through the liquid and comes out at the surface.
+[*][b]No over-pressure.[/b] Geysers keep erupting however much has built up around them. Geotuners still boost output and temperature, but can't make a geyser over-pressure.
+[*][b]No entombing them.[/b] While erupting, a geyser breaks whatever solid sits on its outlet (about 5 seconds per tile by default). If it's sealed in, it also breaks the tiles around its outlet and over its body. With pressure damage on, its output then breaks through the walls further out.
+[*][b]Flooded gas vents still erupt.[/b] Normally a gas vent whose outlet is fully under liquid silently emits nothing. Here its gas rises through the liquid as bubbles and becomes gas again at the surface. Bubbles don't exchange heat on the way up, so steam only starts condensing once it surfaces. If the liquid has no surface at all, the vent pushes it aside and starts a gas pocket.
 [/list]
 
 [b]Pressure breaks walls[/b]
 Any tile holding too much liquid [i]or gas[/i] damages every wall it touches until the wall fails:
 [list]
 [*]Thick walls only buy time: each time a layer breaks, the next one becomes the wall.
-[*]Natural tiles, built tiles, airflow tiles and doors all take damage. Stronger materials and bunker-style tiles hold out longer.
-[*]Only neutronium and the sealed doors of points of interest are unbreakable.
+[*]Natural tiles, built tiles and doors all take damage. Airflow tiles take damage from liquid only, since gas passes through them. Mesh tiles never do, since they hold nothing back.
+[*]Stronger materials hold out longer, and bunker-style tiles longer still.
+[*]Pressure is the mass in a tile, not the difference across a wall, so a wall between two high-pressure areas still takes damage.
+[*]Only neutronium and the game's indestructible structures, such as sealed point-of-interest doors, are unbreakable.
 [/list]
 
 [b]No deleting liquids and gases[/b]
-A door closing on liquid or gas, or a tile built in it, no longer deletes it. The same mass, temperature and germs move to the nearest open tile, through walls if they have to. Door crushers and similar deletion tricks no longer work.
+Door crushers, and tiles built into liquid or gas, no longer delete it. This covers doors closing, tiles being built, and other buildings that turn their tiles solid. The same mass, temperature and germs move to the nearest open tile it can flow to. If it's boxed in, it goes to the nearest open tile within 64 tiles on the same asteroid, through walls if it has to. Door pumps still work, but the mod picks where the displaced fluid goes, so it may move in a different direction than you're used to.
+
+Fluid the game itself removes, such as tiny gas amounts it cleans up, is unchanged.
 
 [b]Relentless Swamp start (Spaced Out only)[/b]
-A new starting cluster built for this mod: a metal-rich swamp world that always has Geoactive, Subsurface Ocean and Slime Molds, extra water geysers and three volcanoes in its core. An infected polluted water geyser, full of food poisoning germs, erupts right beside the Printing Pod.
+A new starting cluster built for this mod: a metal-rich swamp world that always has Geoactive, Subsurface Ocean and Slime Molds, at least three extra water or steam geysers, and three volcanoes in its core. A polluted water geyser (with the usual food poisoning germs) erupts a short way up and to the left of the Printing Pod.
 
 [hr][/hr]
 
 [h2]Settings[/h2]
-All settings are in [b]config.json[/b] in the mod's folder, which the game creates on first launch. Edit it and restart the game. You can switch each feature on or off and tune how much pressure walls hold and how fast they break.
+All settings are in [b]config.json[/b] in the mod's folder, which the game creates on first launch. Edit it and restart the game. The mod adds any new options to the file each launch.
+
+[table]
+[tr][th]Setting[/th][th]Default[/th][th]What it does[/th][/tr]
+[tr][td]GeysersNeverOverpressure[/td][td]true[/td][td]Geysers ignore over-pressure.[/td][/tr]
+[tr][td]GeysersBreakEntombment[/td][td]true[/td][td]Erupting geysers break what blocks them.[/td][/tr]
+[tr][td]EntombmentDamagePerSecond[/td][td]0.2[/td][td]Share of a tile's health removed per second (0.2 = about 5 seconds per tile).[/td][/tr]
+[tr][td]DrownedGasVentsErupt[/td][td]true[/td][td]Flooded gas vents bubble their gas up. Needs GeysersBreakEntombment.[/td][/tr]
+[tr][td]DisplacedFluidsKeepMass[/td][td]true[/td][td]Doors and tiles move liquid and gas instead of deleting it.[/td][/tr]
+[tr][td]PressureDamage[/td][td]true[/td][td]Liquid and gas pressure damages walls.[/td][/tr]
+[tr][td]LiquidPressureMultiplier[/td][td]2[/td][td]Liquid starts damaging walls above this many full tiles of mass (water hurts a sandstone wall from 2000 kg).[/td][/tr]
+[tr][td]GasPressureKg[/td][td]100[/td][td]Gas starts damaging walls above this many kg in a tile.[/td][/tr]
+[tr][td]DamagePerSecond[/td][td]0.02[/td][td]How fast a wall breaks right at the limit (about 50 seconds), up to 5 times faster when far over it.[/td][/tr]
+[/table]
+
+The pressure limits are scaled by the wall's material, from 0.75× to 2× sandstone, and up to 3× more for bunker-style tiles.
+
+[b]Back up your config.json[/b] if you've changed it: a Workshop update may replace the mod's folder and reset it.
 
 [hr][/hr]
 
 [h2]Compatibility[/h2]
 [list]
-[*]The geyser, pressure and fluid rules work in the base game and in Spaced Out. The Relentless Swamp start needs Spaced Out.
+[*]Tested in Spaced Out. It should work in the base game, since nothing in it is DLC-specific, but that hasn't been tested. The Relentless Swamp start needs Spaced Out.
 [*]Adding this to an existing save takes effect straight away, and walls already holding a lot of pressure will start to break.
-[*]The pressure check scans the whole map once a second. Very large maps may notice it.
-[*]Likely to conflict with other mods that change geyser pressure, entombment or liquid pressure damage.
+[*]Removing it from an existing save should be safe, since it saves nothing of its own. A colony started on the Relentless Swamp cluster may not load without it (untested).
+[*]Performance: the pressure check scans the whole map once a second, each flooded erupting gas vent searches up to 20,000 tiles a second, and each door closing searches up to 4,000 tiles. These are normally small, but very large maps may notice them.
+[*][b]Known issue:[/b] at the start of each eruption the game briefly reports the geyser as blocked, which may make it chip tiles right next to its outlet. Over many eruptions that can break tiles built hard against a geyser. Leave a one-tile gap for now.
+[*]Conflicts with other mods that change geyser over-pressure, wall pressure damage, how the game displaces liquid and gas when tiles turn solid, or worldgen template placement.
 [/list]
 
 [hr][/hr]
 
 [h2]Credits[/h2]
 [list]
-[*]The Relentless Swamp start is built from the game's own swamp start and Spaced Out world pieces by Klei.
+[*]The Relentless Swamp start is built from Klei's Metallic Swampy cluster and swamp start base from Spaced Out.
 [*]Written with the help of [b]Claude[/b], Anthropic's AI assistant, which wrote and checked the code, preview image and this description with me.
 [/list]
 
@@ -66,7 +96,7 @@ Please report bugs on [url=https://github.com/andocromn/oni-mods/issues]GitHub[/
 
 [b]Always include your full Player.log.[/b] You'll find it at:
 [code]%USERPROFILE%\AppData\LocalLow\Klei\Oxygen Not Included\Player.log[/code]
-Upload it somewhere like [url=https://pastebin.com]Pastebin[/url] or attach it to the GitHub issue, then post the link. For a wall that should or shouldn't have broken, a screenshot and your config.json also help.
+The game overwrites it every launch, so copy it before restarting, or send [b]Player-prev.log[/b] from the same folder if you already have. It includes your Steam name and ID, so share it only where you're comfortable. Upload it somewhere like [url=https://pastebin.com]Pastebin[/url] or attach it to the GitHub issue, then post the link. For a wall that should or shouldn't have broken, a screenshot and your config.json also help.
 
 [hr][/hr]
 

@@ -60,7 +60,7 @@ Please report bugs on [url=https://github.com/andocromn/oni-mods/issues]GitHub[/
 
 [b]Always include your full Player.log.[/b] You'll find it at:
 [code]%USERPROFILE%\AppData\LocalLow\Klei\Oxygen Not Included\Player.log[/code]
-Upload it somewhere like [url=https://pastebin.com]Pastebin[/url] or attach it to the GitHub issue, then post the link. A screenshot of the geyser's panel also helps with wrong-looking numbers.
+The game overwrites it every launch, so copy it before restarting, or send [b]Player-prev.log[/b] from the same folder if you already have. It includes your Steam name and ID, so share it only where you're comfortable. Upload it somewhere like [url=https://pastebin.com]Pastebin[/url] or attach it to the GitHub issue, then post the link. A screenshot of the geyser's panel also helps with wrong-looking numbers.
 
 [hr][/hr]
 
