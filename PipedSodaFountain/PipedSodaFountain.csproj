@@ -37,7 +37,7 @@
   <!-- Copies the built mod into the game's Dev mods folder. Skip with -p:InstallMod=false -->
   <Target Name="InstallMod" AfterTargets="Build" Condition="'$(InstallMod)' != 'false'">
     <ItemGroup>
-      <ModFiles Include="$(OutDir)PipedSodaFountain.dll;$(OutDir)mod.yaml;$(OutDir)mod_info.yaml" />
+      <ModFiles Include="$(OutDir)PipedSodaFountain.dll;$(OutDir)mod.yaml;$(OutDir)mod_info.yaml;preview.png" />
     </ItemGroup>
     <Copy SourceFiles="@(ModFiles)" DestinationFolder="$(InstallDir)" />
     <Message Importance="high" Text="Installed mod to $(InstallDir)" />

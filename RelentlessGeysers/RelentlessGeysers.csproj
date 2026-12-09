@@ -38,7 +38,7 @@
   <!-- Copies the built mod into the game's Dev mods folder. Skip with -p:InstallMod=false -->
   <Target Name="InstallMod" AfterTargets="Build" Condition="'$(InstallMod)' != 'false'">
     <ItemGroup>
-      <ModFiles Include="$(OutDir)RelentlessGeysers.dll;$(OutDir)mod.yaml;$(OutDir)mod_info.yaml" />
+      <ModFiles Include="$(OutDir)RelentlessGeysers.dll;$(OutDir)mod.yaml;$(OutDir)mod_info.yaml;preview.png" />
     </ItemGroup>
     <ItemGroup>
       <!-- Custom start: these folders are layered over the game's StreamingAssets -->
