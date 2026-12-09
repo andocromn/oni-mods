@@ -1,0 +1,57 @@
+[h1]Flexible Water Cooler[/h1]
+The Water Cooler gets a liquid input. Pipe in whatever you like, and your duplicants will drink it, whether or not they should. [b]Pipes are optional:[/b] without one, duplicants deliver the chosen beverage by hand as usual.
+
+[b]Current version: 1.0.0[/b] (requires game build 766087 or later)
+
+[hr][/hr]
+
+[h2]Features[/h2]
+[list]
+[*][b]Liquid input[/b] in the cooler's bottom-left corner.
+[*][b]Any liquid.[/b] A piped cooler serves whatever liquid it holds the most of, not just water, milk and ink.
+[*][b]Hand delivery still works.[/b] Connect a pipe and deliveries stop; remove it and duplicants bring the chosen beverage again.
+[/list]
+
+[h2]What duplicants get from each drink[/h2]
+[list]
+[*][b]Water, milk, ink:[/b] same as vanilla.
+[*][b]Polluted water:[/b] vomiting and food poisoning.
+[*][b]Salt water, brine:[/b] Thirsty.
+[*][b]Murky brine:[/b] vomiting, food poisoning and Thirsty.
+[*][b]Ethanol:[/b] Tipsy, +2 morale and -3 athletics for half a cycle.
+[*][b]Sugar water:[/b] Sugar Rush, +2 athletics for half a cycle.
+[*][b]Fish milk:[/b] the milk effect.
+[*][b]Anything else[/b] (oil, petroleum, mercury, molten metal...): vomiting and Drank Something Awful, extra stress and -3 athletics for a cycle.
+[*][b]Too hot or too cold:[/b] drinks above 60 °C scald, drinks below -10 °C give brain freeze. Either way they cost 1 HP per 10 °C beyond the limit, up to 50 HP. Mind the magma.
+[/list]
+Germs in the liquid still infect duplicants, as in vanilla. Bionic duplicants are not affected.
+
+[hr][/hr]
+
+[h2]Compatibility[/h2]
+[list]
+[*]Base game and all DLCs.
+[*]Works on existing saves. Coolers you've already built get the input when the game loads.
+[*]Conflicts with other mods that change the Water Cooler's inputs, such as Drink Buildings Tweaked, or a Piped Everything config that adds a Water Cooler port.
+[/list]
+
+[hr][/hr]
+
+[h2]Credits[/h2]
+[list]
+[*]Written with the help of [b]Claude[/b], Anthropic's AI assistant, which wrote and checked the code and this description with me.
+[/list]
+
+[hr][/hr]
+
+[h2]Bug reports[/h2]
+Please report bugs on [url=https://github.com/andocromn/oni-mods/issues]GitHub[/url] or in the comments below.
+
+[b]Always include your full Player.log.[/b] You'll find it at:
+[code]%USERPROFILE%\AppData\LocalLow\Klei\Oxygen Not Included\Player.log[/code]
+The game overwrites it every launch, so copy it before restarting, or send [b]Player-prev.log[/b] from the same folder if you already have. It includes your Steam name and ID, so share it only where you're comfortable.
+
+[hr][/hr]
+
+[h2]Source[/h2]
+The code is open on [url=https://github.com/andocromn/oni-mods]GitHub[/url] under the MIT license.

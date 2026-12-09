@@ -1,0 +1,3 @@
+title: "Flexible Water Cooler"
+description: "Adds a liquid input to the Water Cooler. A piped cooler serves whatever liquid arrives, and duplicants feel the consequences: polluted water makes them vomit and gives them food poisoning, salt water and brine make them thirsty, and so on. Without a pipe, duplicants deliver the chosen beverage by hand as usual."
+staticID: FlexibleWaterCooler

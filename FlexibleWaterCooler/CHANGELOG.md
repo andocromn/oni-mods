@@ -1,0 +1,23 @@
+# Changelog: Flexible Water Cooler
+
+Each version's entry is what goes in the Steam Workshop change notes when it's uploaded.
+
+## 1.0.0 (unreleased)
+
+First release.
+
+- Adds a liquid input to the Water Cooler's bottom-left corner.
+- With a pipe connected, the cooler takes any liquid and serves whichever liquid it holds the most of. Without one, duplicants deliver the chosen beverage by hand as usual.
+- Drinks have consequences:
+  - Water, milk and ink: unchanged.
+  - Polluted water: vomiting and food poisoning.
+  - Salt water and brine: Thirsty.
+  - Murky brine: vomiting, food poisoning and Thirsty.
+  - Ethanol: Tipsy (+2 morale, -3 athletics for half a cycle).
+  - Sugar water: Sugar Rush (+2 athletics for half a cycle).
+  - Fish milk: the milk effect.
+  - Anything else: vomiting and Drank Something Awful (stress and -3 athletics for a cycle).
+  - Drinks above 60 °C scald and drinks below -10 °C cause brain freeze, with 1 HP of damage per 10 °C beyond the limit, up to 50 HP.
+- Germs in the liquid still infect duplicants as in vanilla.
+- Bionic duplicants are unaffected by drink effects.
+- Requires game build 766087 or later.
