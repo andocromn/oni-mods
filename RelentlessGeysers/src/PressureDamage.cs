@@ -236,9 +236,9 @@ namespace RelentlessGeysers
 	}
 
 	/// <summary>
-	/// While its geyser is erupting, breaks any solid sitting on the outlet. If the sim reports
-	/// the emitter as blocked (which, with unlimited pressure, can only mean it is walled in),
-	/// it also breaks everything solid on and around the geyser body.
+	/// While its geyser is erupting, breaks any solid sitting on the outlet. If the sim keeps
+	/// reporting the emitter as blocked for a few seconds (which, with unlimited pressure, can
+	/// only mean it is walled in), it also breaks everything solid on and around the geyser body.
 	///
 	/// It also keeps drowned gas vents going. The sim's emitter silently emits nothing when a
 	/// gas vent's outlet is a full tile of liquid (the geyser still shows as erupting), so for
@@ -253,6 +253,13 @@ namespace RelentlessGeysers
 		/// <summary>A drowned vent's output each second is split over this many bubbles.</summary>
 		private const int BUBBLES_PER_SECOND = 3;
 
+		/// <summary>
+		/// Seconds the emitter must stay blocked before the geyser counts as walled in. The sim
+		/// reports a brief block (about a second) at the start of every eruption even in open
+		/// space, which must not be mistaken for entombment.
+		/// </summary>
+		private const float BLOCKED_SECONDS_BEFORE_BREAKOUT = 3f;
+
 		private static readonly MethodInfo emitterUnblocked = AccessTools.Method(typeof(ElementEmitter), "OnEmitterUnblocked");
 		private static readonly Queue<int> searchQueue = new Queue<int>();
 		private static readonly HashSet<int> searched = new HashSet<int>();
@@ -263,6 +270,9 @@ namespace RelentlessGeysers
 
 		/// <summary>True while this component, not the sim, is emitting the current eruption.</summary>
 		private bool drowned;
+
+		/// <summary>How long the emitter has been reported blocked without a break.</summary>
+		private float blockedSeconds;
 
 		protected override void OnSpawn()
 		{
@@ -278,6 +288,7 @@ namespace RelentlessGeysers
 			{
 				// The geyser turns its own emitter back on when the next eruption starts.
 				drowned = false;
+				blockedSeconds = 0f;
 				return;
 			}
 			float amount = Config.Instance.EntombmentDamagePerSecond * dt;
@@ -289,12 +300,20 @@ namespace RelentlessGeysers
 			}
 			if (EmitIfDrowned(outlet, dt))
 			{
+				blockedSeconds = 0f;
 				Break(outlet, outlet, amount);
 				return;
 			}
-			bool blocked = emitter.isEmitterBlocked;
-			if (!blocked)
+			if (!emitter.isEmitterBlocked)
 			{
+				blockedSeconds = 0f;
+				Break(outlet, outlet, amount);
+				return;
+			}
+			blockedSeconds += dt;
+			if (blockedSeconds < BLOCKED_SECONDS_BEFORE_BREAKOUT)
+			{
+				// Probably just the start-of-eruption blip: only clear the outlet itself for now.
 				Break(outlet, outlet, amount);
 				return;
 			}

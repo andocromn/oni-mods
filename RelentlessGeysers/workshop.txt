@@ -25,7 +25,7 @@ This mod closes all of those. Every geyser becomes a problem you have to solve, 
 [b]Geysers[/b]
 [list]
 [*][b]No over-pressure.[/b] Geysers keep erupting however much has built up around them. Geotuners still boost output and temperature, but can't make a geyser over-pressure.
-[*][b]No entombing them.[/b] While erupting, a geyser breaks whatever solid sits on its outlet (about 5 seconds per tile by default). If it's sealed in, it also breaks the tiles around its outlet and over its body. With pressure damage on, its output then breaks through the walls further out.
+[*][b]No entombing them.[/b] While erupting, a geyser breaks whatever solid sits on its outlet (about 5 seconds per tile by default). If it stays sealed in for more than a few seconds, it also breaks the tiles around its outlet and over its body. With pressure damage on, its output then breaks through the walls further out.
 [*][b]Flooded gas vents still erupt.[/b] Normally a gas vent whose outlet is fully under liquid silently emits nothing. Here its gas rises through the liquid as bubbles and becomes gas again at the surface. Bubbles don't exchange heat on the way up, so steam only starts condensing once it surfaces. If the liquid has no surface at all, the vent pushes it aside and starts a gas pocket.
 [/list]
 
@@ -77,7 +77,6 @@ The pressure limits are scaled by the wall's material, from 0.75× to 2× sandst
 [*]Adding this to an existing save takes effect straight away, and walls already holding a lot of pressure will start to break.
 [*]Removing it from an existing save should be safe, since it saves nothing of its own. A colony started on the Relentless Swamp cluster may not load without it (untested).
 [*]Performance: the pressure check scans the whole map once a second, each flooded erupting gas vent searches up to 20,000 tiles a second, and each door closing searches up to 4,000 tiles. These are normally small, but very large maps may notice them.
-[*][b]Known issue:[/b] at the start of each eruption the game briefly reports the geyser as blocked, which may make it chip tiles right next to its outlet. Over many eruptions that can break tiles built hard against a geyser. Leave a one-tile gap for now.
 [*]Conflicts with other mods that change geyser over-pressure, wall pressure damage, how the game displaces liquid and gas when tiles turn solid, or worldgen template placement.
 [/list]
 

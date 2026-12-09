@@ -24,7 +24,7 @@ defaultsOverrides:
   startingWorldElements: [] # remove the algae check
 
 startSubworldName: subworlds/swamp/RelentlessSwampStart
-startingBaseTemplate: bases/relentlessSwampBase # swampBase plus an infected polluted water geyser sealed behind oxylite, up and to the right of the pod
+startingBaseTemplate: bases/relentlessSwampBase # swampBase plus an infected polluted water geyser sealed behind oxylite, 22 tiles left of and 13 tiles above the pod
 startingBasePositionHorizontal:
   min: 0.5
   max: 0.5
