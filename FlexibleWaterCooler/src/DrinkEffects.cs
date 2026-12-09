@@ -9,8 +9,12 @@ namespace FlexibleWaterCooler
 	/// <summary>What happens to a duplicant who drinks a given liquid.</summary>
 	public class DrinkOutcome
 	{
+		/// <summary>Throws up polluted water and the drink itself, both carrying <see cref="Germs"/>.</summary>
 		public bool Vomit;
-		public bool FoodPoisoning;
+		/// <summary>Sickness caught from the drink, or null.</summary>
+		public string Sickness;
+		/// <summary>Germs in the vomit: food poisoning unless the drink brings something else.</summary>
+		public string Germs = DrinkEffects.FOOD_GERMS;
 		/// <summary>Radiation absorbed, in rads. Radiation sickness and its vomiting follow on their own.</summary>
 		public float Rads;
 		public string[] Effects = new string[0];
@@ -29,6 +33,12 @@ namespace FlexibleWaterCooler
 		public const string POISONED = "FlexibleWaterCooler_Poisoned";
 		public const string SCALDED = "FlexibleWaterCooler_Scalded";
 		public const string BRAIN_FREEZE = "FlexibleWaterCooler_BrainFreeze";
+		public const string GLOWING = "FlexibleWaterCooler_Glowing";
+
+		public const string FOOD_GERMS = "FoodPoisoning"; // Disease ids
+		public const string SLIME_GERMS = "SlimeLung";
+		/// <summary>Germs in each kilogram of vomit.</summary>
+		public const int VOMIT_GERMS_PER_KG = 100000;
 
 		private const float CYCLE = 600f;
 
@@ -52,17 +62,18 @@ namespace FlexibleWaterCooler
 			{ SimHashes.Water, DrinkOutcome.Nothing },
 			{ SimHashes.Milk, DrinkOutcome.Nothing },
 			{ SimHashes.Ink, DrinkOutcome.Nothing },
-			{ SimHashes.DirtyWater, new DrinkOutcome { Vomit = true, FoodPoisoning = true } },
+			{ SimHashes.DirtyWater, new DrinkOutcome { Vomit = true, Sickness = FoodSickness.ID } },
 			{ SimHashes.SaltWater, new DrinkOutcome { Effects = new[] { THIRSTY } } },
 			{ SimHashes.Brine, new DrinkOutcome { Effects = new[] { THIRSTY } } },
-			{ SimHashes.MurkyBrine, new DrinkOutcome { Vomit = true, FoodPoisoning = true, Effects = new[] { THIRSTY } } },
+			{ SimHashes.MurkyBrine, new DrinkOutcome { Vomit = true, Sickness = FoodSickness.ID, Effects = new[] { THIRSTY } } },
 			{ SimHashes.FishMilk, new DrinkOutcome { Effects = new[] { MILK } } },
 			{ SimHashes.SugarWater, new DrinkOutcome { Effects = new[] { SUGAR_RUSH } } }, // Nectar
 			{ SimHashes.Resin, new DrinkOutcome { Effects = new[] { SUGAR_RUSH, STICKY_MOUTH } } }, // Sap, called Resin before Frosty Planet
 			{ SimHashes.NaturalResin, new DrinkOutcome { Effects = new[] { STICKY_MOUTH } } }, // Resin
-			// Drank Something Awful keeps the drinker away from the cooler while the rads wear off.
-			{ SimHashes.NuclearWaste, new DrinkOutcome { Rads = NUCLEAR_WASTE_RADS, Effects = new[] { POISONED } } },
-			{ SimHashes.PhytoOil, new DrinkOutcome { Effects = new[] { DIARRHEA } } },
+			// Drank Something Awful keeps the drinker away from the cooler while the rads wear off,
+			// and for a cycle they glow like a Glow Stick duplicant (see WasteGlow).
+			{ SimHashes.NuclearWaste, new DrinkOutcome { Rads = NUCLEAR_WASTE_RADS, Effects = new[] { POISONED, GLOWING } } },
+			{ SimHashes.PhytoOil, new DrinkOutcome { Vomit = true, Sickness = SlimeSickness.ID, Germs = SLIME_GERMS, Effects = new[] { DIARRHEA } } },
 			{ SimHashes.CrudeOil, new DrinkOutcome { Vomit = true, Effects = new[] { DIARRHEA, POISONED } } },
 			{ SimHashes.Petroleum, new DrinkOutcome { Vomit = true, Effects = new[] { DIARRHEA, POISONED } } },
 			{ SimHashes.Ethanol, new DrinkOutcome { Effects = new[] { TIPSY } } },
@@ -105,6 +116,10 @@ namespace FlexibleWaterCooler
 			Add(db, BRAIN_FREEZE, "Brain Freeze", "This Duplicant drank something far too cold.",
 				CYCLE / 4f, true,
 				new AttributeModifier("QualityOfLife", -1f, "Brain Freeze"));
+			// The light, radiation and radiation resistance come from the Glow Stick trait's own
+			// component, which WasteGlow attaches while this lasts.
+			Add(db, GLOWING, "Glowing", "This Duplicant drank liquid nuclear waste and glows like a Glow Stick, lighting up and irradiating everything around them.",
+				CYCLE, true);
 		}
 
 		/// <summary>
@@ -134,7 +149,7 @@ namespace FlexibleWaterCooler
 		}
 
 		/// <summary>Applies the consequences of drinking <paramref name="element"/> at <paramref name="temperature"/>.</summary>
-		public static void Apply(GameObject duplicant, SimHashes element, float temperature)
+		public static void Apply(GameObject duplicant, SimHashes element, float temperature, float mass)
 		{
 			if (duplicant == null)
 			{
@@ -171,21 +186,22 @@ namespace FlexibleWaterCooler
 				}
 			}
 
-			if (outcome.FoodPoisoning)
+			if (outcome.Sickness != null)
 			{
 				Sicknesses sicknesses = duplicant.GetSicknesses();
-				Sickness foodSickness = Db.Get().Sicknesses.FoodSickness;
-				if (sicknesses != null && !sicknesses.Has(foodSickness))
+				Sickness sickness = Db.Get().Sicknesses.TryGet(outcome.Sickness);
+				if (sicknesses != null && sickness != null && !sicknesses.Has(sickness))
 				{
-					sicknesses.Infect(new SicknessExposureInfo(foodSickness.Id, Strings.Get("STRINGS.BUILDINGS.PREFABS.WATERCOOLER.NAME")));
+					sicknesses.Infect(new SicknessExposureInfo(sickness.Id, Strings.Get("STRINGS.BUILDINGS.PREFABS.WATERCOOLER.NAME")));
 				}
 			}
 
 			if (outcome.Vomit)
 			{
-				Vomit(duplicant);
+				Vomit(duplicant, new VomitContents { Element = element, Mass = mass, Germs = outcome.Germs });
 			}
 
+			duplicant.GetComponent<WasteGlow>()?.Refresh();
 			ApplyTemperature(duplicant, effects, temperature);
 		}
 
@@ -233,8 +249,11 @@ namespace FlexibleWaterCooler
 			return true;
 		}
 
-		/// <summary>Makes the duplicant throw up, the same way radiation sickness does.</summary>
-		private static void Vomit(GameObject duplicant)
+		/// <summary>
+		/// Makes the duplicant throw up, the same way radiation sickness does, bringing up
+		/// <paramref name="contents"/> along with the usual polluted water.
+		/// </summary>
+		private static void Vomit(GameObject duplicant, VomitContents contents)
 		{
 			KPrefabID target = duplicant.GetComponent<KPrefabID>();
 			if (target == null)
@@ -243,7 +262,8 @@ namespace FlexibleWaterCooler
 			}
 			Notification notification = new Notification("Drank something nasty", NotificationType.Bad,
 				(list, _) => "A Duplicant drank something from a Water Cooler that disagreed with them.");
-			new VomitChore(Db.Get().ChoreTypes.Vomit, target, Db.Get().DuplicantStatusItems.Vomiting, notification, null);
+			VomitChore chore = new VomitChore(Db.Get().ChoreTypes.Vomit, target, Db.Get().DuplicantStatusItems.Vomiting, notification, null);
+			VomitContents.Attach(chore.smi, contents);
 		}
 	}
 
@@ -312,7 +332,8 @@ namespace FlexibleWaterCooler
 			{
 				return; // Nothing was drunk.
 			}
-			DrinkEffects.Apply(__0, __state.Element, __state.Temperature);
+			float drunk = __state.MassBefore - __state.Storage.MassStored();
+			DrinkEffects.Apply(__0, __state.Element, __state.Temperature, drunk);
 		}
 	}
 }
