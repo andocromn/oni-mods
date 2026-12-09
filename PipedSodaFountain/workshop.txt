@@ -1,12 +1,21 @@
 [h1]Piped Soda Fountain[/h1]
-The Soda Fountain gets a gas input for carbon dioxide, so you can pipe in both of its ingredients and stop duplicants hauling bottles of CO2 across the base.
+The Soda Fountain gets a gas input for carbon dioxide, so you can pipe in both of its ingredients. [b]Pipes are optional:[/b] whichever ingredient has no pipe connected, carbon dioxide or water, duplicants still deliver by hand.
 
 [b]Current version: 1.0.0[/b] (requires game build 699077 or later)
 
 [hr][/hr]
 
 [h2]Why this mod exists[/h2]
-The Soda Fountain takes water from a pipe, but its carbon dioxide has to be bottled and carried over by hand. Most bases already have CO2 in a pipe somewhere, so this mod lets the fountain use it. It also keeps hand delivery for either ingredient, so a fountain with no pipes still works.
+The Soda Fountain takes water from a pipe, but its carbon dioxide has to be bottled and carried over by hand. Most bases already have CO2 in a pipe somewhere, so this mod lets the fountain use it.
+
+The tricky part is keeping hand delivery working too. Normally a building with a pipe input refuses to run until a pipe is attached, even if duplicants have filled it by hand. This mod switches each ingredient between piped and hand-delivered as you connect or remove its pipe, so the fountain works with both pipes, one, or none.
+
+[h2]How it differs from similar mods[/h2]
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2900275864]Drink Buildings Tweaked[/url] (Dazz Aephiex) makes CO2 pipe-only, with no hand delivery. Recent comments there report crashes.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3792532797]Piped Soda Fountain[/url] (cybran704) adds a separate building that needs a CO2 pipe, and leaves the normal fountain unchanged.
+[*][b]This mod[/b] changes the normal Soda Fountain itself, so fountains you've already built get the new input, and either ingredient can be piped or carried.
+[/list]
 
 [hr][/hr]
 
