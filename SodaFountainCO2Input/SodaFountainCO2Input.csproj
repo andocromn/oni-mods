@@ -3,8 +3,8 @@
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
     <LangVersion>latest</LangVersion>
-    <AssemblyName>PipedSodaFountain</AssemblyName>
-    <RootNamespace>PipedSodaFountain</RootNamespace>
+    <AssemblyName>SodaFountainCO2Input</AssemblyName>
+    <RootNamespace>SodaFountainCO2Input</RootNamespace>
     <Version>1.0.0</Version>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <DebugType>none</DebugType>
@@ -14,7 +14,7 @@
     <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\OxygenNotIncluded</GameDir>
     <ManagedDir>$(GameDir)\OxygenNotIncluded_Data\Managed</ManagedDir>
     <ModsDir Condition="'$(ModsDir)' == ''">$([System.Environment]::GetFolderPath(SpecialFolder.MyDocuments))\Klei\OxygenNotIncluded\mods</ModsDir>
-    <InstallDir>$(ModsDir)\Dev\PipedSodaFountain</InstallDir>
+    <InstallDir>$(ModsDir)\Dev\SodaFountainCO2Input</InstallDir>
   </PropertyGroup>
 
   <ItemGroup>
@@ -37,7 +37,7 @@
   <!-- Copies the built mod into the game's Dev mods folder. Skip with -p:InstallMod=false -->
   <Target Name="InstallMod" AfterTargets="Build" Condition="'$(InstallMod)' != 'false'">
     <ItemGroup>
-      <ModFiles Include="$(OutDir)PipedSodaFountain.dll;$(OutDir)mod.yaml;$(OutDir)mod_info.yaml;preview.png" />
+      <ModFiles Include="$(OutDir)SodaFountainCO2Input.dll;$(OutDir)mod.yaml;$(OutDir)mod_info.yaml;preview.png" />
     </ItemGroup>
     <Copy SourceFiles="@(ModFiles)" DestinationFolder="$(InstallDir)" />
     <Message Importance="high" Text="Installed mod to $(InstallDir)" />

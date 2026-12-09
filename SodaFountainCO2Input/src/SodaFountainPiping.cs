@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace PipedSodaFountain
+namespace SodaFountainCO2Input
 {
 	/// <summary>
 	/// Owns the fountain's extra gas port and switches each ingredient between piped and

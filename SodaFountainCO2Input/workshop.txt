@@ -1,4 +1,4 @@
-[h1]Piped Soda Fountain[/h1]
+[h1]Soda Fountain CO2 Input[/h1]
 The Soda Fountain gets a gas input for carbon dioxide, so you can pipe in both of its ingredients. [b]Pipes are optional:[/b] whichever ingredient has no pipe connected, carbon dioxide or water, duplicants still deliver by hand.
 
 [b]Current version: 1.0.0[/b] (requires game build 699077 or later)
@@ -12,7 +12,7 @@ The tricky part is keeping hand delivery working too. Normally a building with a
 
 [h2]How it differs from similar mods[/h2]
 [list]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2900275864]Drink Buildings Tweaked[/url] (Dazz Aephiex) makes CO2 pipe-only, with no hand delivery. Recent comments there report crashes.
+[*]Drink Buildings Tweaked (Dazz Aephiex), an older mod no longer on the Workshop, made CO2 pipe-only, with no hand delivery.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3792532797]Piped Soda Fountain[/url] (cybran704) adds a separate building that needs a CO2 pipe, and leaves the normal fountain unchanged.
 [*][b]This mod[/b] changes the normal Soda Fountain itself, so fountains you've already built get the new input, and either ingredient can be piped or carried.
 [/list]
@@ -26,7 +26,7 @@ The tricky part is keeping hand delivery working too. Normally a building with a
 [*][b]No more needless shutdowns.[/b] Normally the fountain switches off whenever its water pipe is briefly empty, even with water still in its tank. Now it keeps serving from the tank.
 [/list]
 
-Any gas other than carbon dioxide that reaches the CO2 input is dumped out of the fountain, so filter the pipe if it carries anything else.
+Any gas other than carbon dioxide that reaches the CO2 input is dumped out of the fountain and damages it, like any building fed the wrong element. Filter the pipe if it carries anything else.
 
 [hr][/hr]
 
