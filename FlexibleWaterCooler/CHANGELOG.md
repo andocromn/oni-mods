@@ -15,7 +15,10 @@ First release.
   - Murky brine: vomiting, food poisoning and Thirsty.
   - Ethanol: Tipsy (+2 morale, -3 athletics for half a cycle).
   - Nectar: Sugar Rush (+2 athletics for half a cycle).
-  - Sap: Sticky Mouth (+1 morale, -3 athletics for half a cycle).
+  - Sap: Sugar Rush and Sticky Mouth (-2 morale for half a cycle).
+  - Resin: Sticky Mouth.
+  - Phyto oil: Diarrhea (bladder fills much faster, slower toilet use, for half a cycle).
+  - Crude oil and petroleum: vomiting, Diarrhea and Drank Something Awful.
   - Fish milk: the milk effect.
   - Anything else: vomiting and Drank Something Awful (stress and -3 athletics for a cycle).
   - Drinks above 60 °C scald and drinks below -10 °C cause brain freeze, with 1 HP of damage per 10 °C beyond the limit, up to 50 HP.

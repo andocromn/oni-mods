@@ -20,9 +20,12 @@ The Water Cooler gets a liquid input. Pipe in whatever you like, and your duplic
 [*][b]Murky brine:[/b] vomiting, food poisoning and Thirsty.
 [*][b]Ethanol:[/b] Tipsy, +2 morale and -3 athletics for half a cycle.
 [*][b]Nectar:[/b] Sugar Rush, +2 athletics for half a cycle.
-[*][b]Sap:[/b] Sticky Mouth, +1 morale and -3 athletics for half a cycle.
+[*][b]Sap:[/b] Sugar Rush and Sticky Mouth, -2 morale for half a cycle.
+[*][b]Resin:[/b] Sticky Mouth.
+[*][b]Phyto oil:[/b] Diarrhea. Their bladder fills much faster and toilet visits take longer, for half a cycle.
+[*][b]Crude oil, petroleum:[/b] vomiting, Diarrhea and Drank Something Awful.
 [*][b]Fish milk:[/b] the milk effect.
-[*][b]Anything else[/b] (oil, petroleum, mercury, molten metal...): vomiting and Drank Something Awful, extra stress and -3 athletics for a cycle.
+[*][b]Anything else[/b] (naphtha, mercury, molten metal...): vomiting and Drank Something Awful, extra stress and -3 athletics for a cycle.
 [*][b]Too hot or too cold:[/b] drinks above 60 °C scald, drinks below -10 °C give brain freeze. Either way they cost 1 HP per 10 °C beyond the limit, up to 50 HP. Mind the magma.
 [/list]
 Germs in the liquid still infect duplicants, as in vanilla. Bionic duplicants are not affected.

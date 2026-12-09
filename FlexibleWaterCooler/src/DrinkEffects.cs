@@ -23,6 +23,7 @@ namespace FlexibleWaterCooler
 		public const string TIPSY = "FlexibleWaterCooler_Tipsy";
 		public const string SUGAR_RUSH = "FlexibleWaterCooler_SugarRush";
 		public const string STICKY_MOUTH = "FlexibleWaterCooler_StickyMouth";
+		public const string DIARRHEA = "FlexibleWaterCooler_Diarrhea";
 		public const string POISONED = "FlexibleWaterCooler_Poisoned";
 		public const string SCALDED = "FlexibleWaterCooler_Scalded";
 		public const string BRAIN_FREEZE = "FlexibleWaterCooler_BrainFreeze";
@@ -51,7 +52,11 @@ namespace FlexibleWaterCooler
 			{ SimHashes.MurkyBrine, new DrinkOutcome { Vomit = true, FoodPoisoning = true, Effects = new[] { THIRSTY } } },
 			{ SimHashes.FishMilk, new DrinkOutcome { Effects = new[] { MILK } } },
 			{ SimHashes.SugarWater, new DrinkOutcome { Effects = new[] { SUGAR_RUSH } } }, // Nectar
-			{ SimHashes.Resin, new DrinkOutcome { Effects = new[] { STICKY_MOUTH } } }, // Sap
+			{ SimHashes.Resin, new DrinkOutcome { Effects = new[] { SUGAR_RUSH, STICKY_MOUTH } } }, // Sap, called Resin before Frosty Planet
+			{ SimHashes.NaturalResin, new DrinkOutcome { Effects = new[] { STICKY_MOUTH } } }, // Resin
+			{ SimHashes.PhytoOil, new DrinkOutcome { Effects = new[] { DIARRHEA } } },
+			{ SimHashes.CrudeOil, new DrinkOutcome { Vomit = true, Effects = new[] { DIARRHEA, POISONED } } },
+			{ SimHashes.Petroleum, new DrinkOutcome { Vomit = true, Effects = new[] { DIARRHEA, POISONED } } },
 			{ SimHashes.Ethanol, new DrinkOutcome { Effects = new[] { TIPSY } } },
 		};
 
@@ -72,10 +77,14 @@ namespace FlexibleWaterCooler
 			Add(db, SUGAR_RUSH, "Sugar Rush", "This Duplicant drank nectar from the Water Cooler and can't sit still.",
 				CYCLE / 2f, false,
 				new AttributeModifier("Athletics", 2f, "Sugar Rush"));
-			Add(db, STICKY_MOUTH, "Sticky Mouth", "This Duplicant drank sap from the Water Cooler. Sweet, but it gums up everything.",
-				CYCLE / 2f, false,
-				new AttributeModifier("QualityOfLife", 1f, "Sticky Mouth"),
-				new AttributeModifier("Athletics", -3f, "Sticky Mouth"));
+			Add(db, STICKY_MOUTH, "Sticky Mouth", "This Duplicant drank something gummy from the Water Cooler and can't get the taste out.",
+				CYCLE / 2f, true,
+				new AttributeModifier("QualityOfLife", -2f, "Sticky Mouth"));
+			// Food poisoning's own bladder and toilet modifiers, without the sickness.
+			Add(db, DIARRHEA, "Diarrhea", "This Duplicant drank oil from the Water Cooler and needs the bathroom. Often.",
+				CYCLE / 2f, true,
+				new AttributeModifier("BladderDelta", 0.33333334f, "Diarrhea"),
+				new AttributeModifier("ToiletEfficiency", -0.2f, "Diarrhea"));
 			Add(db, POISONED, "Drank Something Awful", "This Duplicant drank a liquid that was never meant to be drunk.",
 				CYCLE, true,
 				new AttributeModifier("StressDelta", 0.0333f, "Drank Something Awful"),
