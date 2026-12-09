@@ -1,20 +1,51 @@
+[h1]Piped Soda Fountain[/h1]
 The Soda Fountain gets a gas input for carbon dioxide, so you can pipe in both of its ingredients and stop duplicants hauling bottles of CO2 across the base.
 
-[h2]What changes[/h2]
+[b]Current version: 1.0.0[/b] (requires game build 699077 or later)
+
+[hr][/hr]
+
+[h2]Why this mod exists[/h2]
+The Soda Fountain takes water from a pipe, but its carbon dioxide has to be bottled and carried over by hand. Most bases already have CO2 in a pipe somewhere, so this mod lets the fountain use it. It also keeps hand delivery for either ingredient, so a fountain with no pipes still works.
+
+[hr][/hr]
+
+[h2]Features[/h2]
 [list]
 [*][b]New CO2 input[/b] in the fountain's top-left corner. It shows in the placement preview and while the fountain is being built.
-[*][b]Either ingredient can be piped or hand-delivered.[/b] Connect a pipe to an input and deliveries of that ingredient stop. Remove the pipe and duplicants deliver it again. Water now has a hand-delivery fallback too, so the fountain works with no pipes at all.
+[*][b]Either ingredient can be piped or hand-delivered.[/b] Connect a pipe to an input and deliveries of that ingredient stop. Remove the pipe and duplicants deliver it again. Water gets a hand-delivery option for the first time.
 [*][b]No more needless shutdowns.[/b] Normally the fountain switches off whenever its water pipe is briefly empty, even with water still in its tank. Now it keeps serving from the tank.
 [/list]
 
 Any gas other than carbon dioxide that reaches the CO2 input is dumped out of the fountain, so filter the pipe if it carries anything else.
 
-[h2]Good to know[/h2]
+[hr][/hr]
+
+[h2]Compatibility[/h2]
 [list]
+[*]Base game and all DLCs.
 [*]Works on existing saves. Fountains you've already built get the new input when the game loads.
 [*]Uses the fountain's normal amounts: 4 kg of CO2 storage, 20 kg of water storage, 5 kg of water per drink.
-[*]Works with the base game and all DLCs.
+[*]May conflict with other mods that change the Soda Fountain's inputs.
 [/list]
 
+[hr][/hr]
+
+[h2]Credits[/h2]
+[list]
+[*]Written with the help of [b]Claude[/b], Anthropic's AI assistant, which wrote and checked the code, preview image and this description with me.
+[/list]
+
+[hr][/hr]
+
+[h2]Bug reports[/h2]
+Please report bugs on [url=https://github.com/andocromn/oni-mods/issues]GitHub[/url] or in the comments below.
+
+[b]Always include your full Player.log.[/b] You'll find it at:
+[code]%USERPROFILE%\AppData\LocalLow\Klei\Oxygen Not Included\Player.log[/code]
+Upload it somewhere like [url=https://pastebin.com]Pastebin[/url] or attach it to the GitHub issue, then post the link. A screenshot of the fountain and its pipes also helps.
+
+[hr][/hr]
+
 [h2]Source[/h2]
-[url=https://github.com/andocromn/oni-mods]github.com/andocromn/oni-mods[/url]. Bug reports welcome in the comments or on GitHub.
+The code is open on [url=https://github.com/andocromn/oni-mods]GitHub[/url] under the MIT license.
