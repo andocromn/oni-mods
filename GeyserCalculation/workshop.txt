@@ -1,0 +1,34 @@
+Select a geyser and its information panel now shows the numbers you'd otherwise work out with a calculator: how much it really puts out, how big a tank you need, and how much heat or cooling it brings.
+
+[i]A replacement for Automatic Geyser Calculation, which stopped working with the late-2026 Quality of Life update. This is new code, not a re-upload of the original.[/i]
+
+[h2]Flow[/h2]
+[list]
+[*][b]Average Active Flow[/b]: average output while the geyser is active (not dormant).
+[*][b]Eruption Buffer[/b]: how much to store to keep that flow steady through the idle gaps between eruptions.
+[*][b]Total Average Flow[/b]: average output over its whole life, dormancy included.
+[*][b]Dormancy Buffer[/b]: how much to store to keep the lifetime average flowing all the way through dormancy.
+[/list]
+
+[h2]Heat and cooling[/h2]
+For outputs hotter than 95 °C (where a steam turbine returns its water), you get the heat they carry above that. For outputs colder than 20 °C, you get the cooling they provide up to that.
+[list]
+[*]Heat or cooling while erupting, on average while active, and on average over the geyser's whole life
+[*]Total heat or cooling in a single eruption
+[*]How many steam turbines that heat could run at full power
+[/list]
+Only temperature change is counted, not melting or boiling, so volcano heat figures are on the low side.
+
+[h2]Steam turbines[/h2]
+For steam geysers and vents: how many turbines the steam can feed directly at 2 kg/s each, plus a warning if the steam is too cold for a turbine (below 125 °C) or hotter than it can use (above 200 °C).
+
+[h2]Good to know[/h2]
+[list]
+[*]Geotuner boosts are included in every figure.
+[*]Figures that depend on dormancy show "(Requires Analysis)" until a duplicant analyzes the geyser, the same as the game's own dormancy figures.
+[*]It only adds information, so you can add or remove it on an existing save at any time.
+[*]Works with the base game and all DLCs.
+[/list]
+
+[h2]Source[/h2]
+[url=https://github.com/andocromn/oni-mods]github.com/andocromn/oni-mods[/url]. Bug reports welcome in the comments or on GitHub.

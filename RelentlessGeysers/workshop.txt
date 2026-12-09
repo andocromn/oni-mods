@@ -1,0 +1,37 @@
+Geysers never stop. Walls give way. Deal with every geyser, or the planet floods and melts.
+
+In the base game a geyser simply stops once the pressure around it builds up, a wall two tiles thick holds back any amount of liquid, and gas never breaks anything. This mod takes all of that away.
+
+[h2]Geysers[/h2]
+[list]
+[*][b]No over-pressure.[/b] Geysers keep erupting however much has built up around them. This overrides geotuners as well.
+[*][b]No entombing them.[/b] An erupting geyser breaks whatever solid is plugging its outlet. If it's walled in completely, it breaks out through the walls around it.
+[*][b]Flooded gas vents still erupt.[/b] Normally a gas vent under liquid silently emits nothing. Here its gas bubbles up through the liquid and comes out at the surface.
+[/list]
+
+[h2]Pressure breaks walls[/h2]
+Any tile holding too much liquid [i]or gas[/i] damages every wall it touches until the wall fails:
+[list]
+[*]Thick walls only buy time: each time a layer breaks, the next one becomes the wall.
+[*]Natural tiles, built tiles, airflow tiles and doors all take damage. Stronger materials and bunker-style tiles hold out longer.
+[*]Only neutronium and the sealed doors of points of interest are unbreakable.
+[/list]
+
+[h2]No deleting liquids and gases[/h2]
+A door closing on liquid or gas, or a tile built in it, no longer deletes it. The same mass, temperature and germs move to the nearest open tile, through walls if they have to. Door crushers and similar deletion tricks no longer work.
+
+[h2]Relentless Swamp start (Spaced Out only)[/h2]
+A new starting cluster built for this mod: a metal-rich swamp world that always has Geoactive, Subsurface Ocean and Slime Molds, extra water geysers and three volcanoes in its core. An infected polluted water geyser, full of food poisoning germs, erupts right beside the Printing Pod.
+
+[h2]Settings[/h2]
+All settings are in [b]config.json[/b] in the mod's folder, which the game creates on first launch. Edit it and restart the game. You can switch each feature on or off and tune how much pressure walls hold and how fast they break.
+
+[h2]Good to know[/h2]
+[list]
+[*]The geyser, pressure and fluid rules work in the base game and in Spaced Out. The Relentless Swamp start needs Spaced Out.
+[*]Adding this to an existing save takes effect straight away, and walls already holding a lot of pressure will start to break.
+[*]The pressure check scans the whole map once a second. Very large maps may notice it.
+[/list]
+
+[h2]Source[/h2]
+[url=https://github.com/andocromn/oni-mods]github.com/andocromn/oni-mods[/url]. Bug reports welcome in the comments or on GitHub.

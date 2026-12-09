@@ -1,0 +1,20 @@
+The Soda Fountain gets a gas input for carbon dioxide, so you can pipe in both of its ingredients and stop duplicants hauling bottles of CO2 across the base.
+
+[h2]What changes[/h2]
+[list]
+[*][b]New CO2 input[/b] in the fountain's top-left corner. It shows in the placement preview and while the fountain is being built.
+[*][b]Either ingredient can be piped or hand-delivered.[/b] Connect a pipe to an input and deliveries of that ingredient stop. Remove the pipe and duplicants deliver it again. Water now has a hand-delivery fallback too, so the fountain works with no pipes at all.
+[*][b]No more needless shutdowns.[/b] Normally the fountain switches off whenever its water pipe is briefly empty, even with water still in its tank. Now it keeps serving from the tank.
+[/list]
+
+Any gas other than carbon dioxide that reaches the CO2 input is dumped out of the fountain, so filter the pipe if it carries anything else.
+
+[h2]Good to know[/h2]
+[list]
+[*]Works on existing saves. Fountains you've already built get the new input when the game loads.
+[*]Uses the fountain's normal amounts: 4 kg of CO2 storage, 20 kg of water storage, 5 kg of water per drink.
+[*]Works with the base game and all DLCs.
+[/list]
+
+[h2]Source[/h2]
+[url=https://github.com/andocromn/oni-mods]github.com/andocromn/oni-mods[/url]. Bug reports welcome in the comments or on GitHub.
