@@ -1,8 +1,21 @@
-Select a geyser and its information panel now shows the numbers you'd otherwise work out with a calculator: how much it really puts out, how big a tank you need, and how much heat or cooling it brings.
+[h1]Geyser Calculation[/h1]
+Select a geyser and its information panel shows the numbers you'd otherwise work out with a calculator: what it really puts out on average, how big a tank you need, and how much heat or cooling it brings.
 
-[i]A replacement for Automatic Geyser Calculation, which stopped working with the late-2026 Quality of Life update. This is new code, not a re-upload of the original.[/i]
+[b]Current version: 1.0.0[/b] (requires game build 766087 or later)
 
-[h2]Flow[/h2]
+[hr][/hr]
+
+[h2]Why this mod exists[/h2]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2631833478]Automatic Geyser Calculation[/url] by [b]mesi[/b] has been the go-to geyser mod since 2021, but it stopped working with the late-2026 Quality of Life update. The game changed how it builds a geyser's information panel, and the old mod no longer hooks into it.
+
+Geyser Calculation brings those figures back for the current game. It's a new mod written from scratch, not a re-upload, with the same goal and a few additions (geotuner support, clearer heat units).
+
+[b]Don't run it together with Automatic Geyser Calculation.[/b] Unsubscribe from or disable the old mod first.
+
+[hr][/hr]
+
+[h2]Features[/h2]
+[b]Flow[/b]
 [list]
 [*][b]Average Active Flow[/b]: average output while the geyser is active (not dormant).
 [*][b]Eruption Buffer[/b]: how much to store to keep that flow steady through the idle gaps between eruptions.
@@ -10,25 +23,46 @@ Select a geyser and its information panel now shows the numbers you'd otherwise 
 [*][b]Dormancy Buffer[/b]: how much to store to keep the lifetime average flowing all the way through dormancy.
 [/list]
 
-[h2]Heat and cooling[/h2]
+[b]Heat and cooling[/b]
 For outputs hotter than 95 °C (where a steam turbine returns its water), you get the heat they carry above that. For outputs colder than 20 °C, you get the cooling they provide up to that.
 [list]
 [*]Heat or cooling while erupting, on average while active, and on average over the geyser's whole life
 [*]Total heat or cooling in a single eruption
-[*]How many steam turbines that heat could run at full power
+[*]In the tooltip: how many steam turbines that heat could run at full power
 [/list]
 Only temperature change is counted, not melting or boiling, so volcano heat figures are on the low side.
 
-[h2]Steam turbines[/h2]
+[b]Steam turbines[/b]
 For steam geysers and vents: how many turbines the steam can feed directly at 2 kg/s each, plus a warning if the steam is too cold for a turbine (below 125 °C) or hotter than it can use (above 200 °C).
 
-[h2]Good to know[/h2]
+[hr][/hr]
+
+[h2]Compatibility[/h2]
 [list]
+[*]Base game and all DLCs.
 [*]Geotuner boosts are included in every figure.
 [*]Figures that depend on dormancy show "(Requires Analysis)" until a duplicant analyzes the geyser, the same as the game's own dormancy figures.
 [*]It only adds information, so you can add or remove it on an existing save at any time.
-[*]Works with the base game and all DLCs.
 [/list]
 
+[hr][/hr]
+
+[h2]Credits[/h2]
+[list]
+[*][b]mesi[/b], for the original [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2631833478]Automatic Geyser Calculation[/url]: the idea, the panel layout and the choice of figures all come from that mod. The original was released into the public domain.
+[*]Written with the help of [b]Claude[/b], Anthropic's AI assistant, which wrote and checked the code, preview image and this description with me.
+[/list]
+
+[hr][/hr]
+
+[h2]Bug reports[/h2]
+Please report bugs on [url=https://github.com/andocromn/oni-mods/issues]GitHub[/url] or in the comments below.
+
+[b]Always include your full Player.log.[/b] You'll find it at:
+[code]%USERPROFILE%\AppData\LocalLow\Klei\Oxygen Not Included\Player.log[/code]
+Upload it somewhere like [url=https://pastebin.com]Pastebin[/url] or attach it to the GitHub issue, then post the link. A screenshot of the geyser's panel also helps with wrong-looking numbers.
+
+[hr][/hr]
+
 [h2]Source[/h2]
-[url=https://github.com/andocromn/oni-mods]github.com/andocromn/oni-mods[/url]. Bug reports welcome in the comments or on GitHub.
+The code is open on [url=https://github.com/andocromn/oni-mods]GitHub[/url] under the MIT license.

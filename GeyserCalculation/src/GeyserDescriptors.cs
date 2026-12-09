@@ -197,8 +197,31 @@ namespace GeyserCalculation
 
 		private static string Temp(float kelvin) => GameUtil.GetFormattedTemperature(kelvin);
 
-		private static string HeatRate(float dtuPerSecond) => GameUtil.GetFormattedHeatEnergyRate(dtuPerSecond);
+		// The game's own heat formatters print rates with four decimals and never group digits
+		// (337.5753 kDTU/s, 109799.8 kDTU), which is hard to read at geyser scale. Same units,
+		// rounded and with thousands separators instead.
 
-		private static string Heat(float dtu) => GameUtil.GetFormattedHeatEnergy(dtu);
+		/// <summary>e.g. 337.6 kDTU/s, 4,221.7 kDTU/s, 850.5 DTU/s.</summary>
+		private static string HeatRate(float dtuPerSecond)
+		{
+			return Math.Abs(dtuPerSecond) >= 1000f
+				? (dtuPerSecond / 1000f).ToString("#,##0.0") + STRINGS.UI.UNITSUFFIXES.HEAT.KDTU_S
+				: dtuPerSecond.ToString("#,##0.0") + STRINGS.UI.UNITSUFFIXES.HEAT.DTU_S;
+		}
+
+		/// <summary>e.g. 109,800 kDTU, 52.3 kDTU, 850 DTU.</summary>
+		private static string Heat(float dtu)
+		{
+			float kdtu = dtu / 1000f;
+			if (Math.Abs(kdtu) >= 100f)
+			{
+				return kdtu.ToString("#,##0") + STRINGS.UI.UNITSUFFIXES.HEAT.KDTU;
+			}
+			if (Math.Abs(kdtu) >= 1f)
+			{
+				return kdtu.ToString("#,##0.0") + STRINGS.UI.UNITSUFFIXES.HEAT.KDTU;
+			}
+			return dtu.ToString("#,##0") + STRINGS.UI.UNITSUFFIXES.HEAT.DTU;
+		}
 	}
 }
