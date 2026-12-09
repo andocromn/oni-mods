@@ -22,6 +22,7 @@ namespace FlexibleWaterCooler
 		public const string MILK = "DuplicantGotMilk"; // Vanilla milk effect.
 		public const string TIPSY = "FlexibleWaterCooler_Tipsy";
 		public const string SUGAR_RUSH = "FlexibleWaterCooler_SugarRush";
+		public const string STICKY_MOUTH = "FlexibleWaterCooler_StickyMouth";
 		public const string POISONED = "FlexibleWaterCooler_Poisoned";
 		public const string SCALDED = "FlexibleWaterCooler_Scalded";
 		public const string BRAIN_FREEZE = "FlexibleWaterCooler_BrainFreeze";
@@ -50,6 +51,7 @@ namespace FlexibleWaterCooler
 			{ SimHashes.MurkyBrine, new DrinkOutcome { Vomit = true, FoodPoisoning = true, Effects = new[] { THIRSTY } } },
 			{ SimHashes.FishMilk, new DrinkOutcome { Effects = new[] { MILK } } },
 			{ SimHashes.SugarWater, new DrinkOutcome { Effects = new[] { SUGAR_RUSH } } }, // Nectar
+			{ SimHashes.Resin, new DrinkOutcome { Effects = new[] { STICKY_MOUTH } } }, // Sap
 			{ SimHashes.Ethanol, new DrinkOutcome { Effects = new[] { TIPSY } } },
 		};
 
@@ -70,6 +72,10 @@ namespace FlexibleWaterCooler
 			Add(db, SUGAR_RUSH, "Sugar Rush", "This Duplicant drank nectar from the Water Cooler and can't sit still.",
 				CYCLE / 2f, false,
 				new AttributeModifier("Athletics", 2f, "Sugar Rush"));
+			Add(db, STICKY_MOUTH, "Sticky Mouth", "This Duplicant drank sap from the Water Cooler. Sweet, but it gums up everything.",
+				CYCLE / 2f, false,
+				new AttributeModifier("QualityOfLife", 1f, "Sticky Mouth"),
+				new AttributeModifier("Athletics", -3f, "Sticky Mouth"));
 			Add(db, POISONED, "Drank Something Awful", "This Duplicant drank a liquid that was never meant to be drunk.",
 				CYCLE, true,
 				new AttributeModifier("StressDelta", 0.0333f, "Drank Something Awful"),
