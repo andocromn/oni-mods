@@ -105,6 +105,26 @@ namespace FlexibleWaterCooler
 		}
 	}
 
+	/// <summary>
+	/// A piped cooler serves whatever the pipe brings, so its beverage picker would do nothing:
+	/// hide it while a pipe is attached.
+	/// </summary>
+	[HarmonyPatch(typeof(FewOptionSideScreen), nameof(FewOptionSideScreen.IsValidForTarget))]
+	public static class FewOptionSideScreen_IsValidForTarget_Patch
+	{
+		public static void Postfix(GameObject target, ref bool __result)
+		{
+			if (__result && target != null && target.GetComponent<WaterCooler>() != null)
+			{
+				WaterCoolerPiping piping = target.GetComponent<WaterCoolerPiping>();
+				if (piping != null && piping.IsPiped)
+				{
+					__result = false;
+				}
+			}
+		}
+	}
+
 	/// <summary>The beverage picker keeps showing the player's choice for hand delivery.</summary>
 	[HarmonyPatch(typeof(WaterCooler), nameof(WaterCooler.GetSelectedOption))]
 	public static class WaterCooler_GetSelectedOption_Patch

@@ -8,7 +8,7 @@ The Water Cooler gets a liquid input. Pipe in whatever you like, and your duplic
 [h2]Features[/h2]
 [list]
 [*][b]Liquid input[/b] in the cooler's bottom-left corner.
-[*][b]Any liquid.[/b] A piped cooler serves whatever liquid it holds the most of, not just water, milk and ink.
+[*][b]Any liquid.[/b] A piped cooler serves whatever liquid it holds the most of, not just water, milk and ink. Its beverage picker is hidden while piped, since the pipe decides.
 [*][b]Hand delivery still works.[/b] Connect a pipe and deliveries stop; remove it and duplicants bring the chosen beverage again.
 [/list]
 
@@ -25,7 +25,7 @@ The Water Cooler gets a liquid input. Pipe in whatever you like, and your duplic
 [*][b]Phyto oil:[/b] Diarrhea. Their bladder fills much faster and toilet visits take longer, for half a cycle.
 [*][b]Crude oil, petroleum:[/b] vomiting, Diarrhea and Drank Something Awful.
 [*][b]Fish milk:[/b] the milk effect.
-[*][b]Liquid nuclear waste:[/b] 350 rads per drink, enough for major radiation sickness and the vomiting that comes with it. Three drinks are deadly. In games without radiation it counts as anything else, below.
+[*][b]Liquid nuclear waste:[/b] 350 rads per drink, enough for major radiation sickness and the vomiting that comes with it, plus Drank Something Awful so they don't come back for seconds. In games without radiation it counts as anything else, below.
 [*][b]Anything else[/b] (naphtha, mercury, molten metal...): vomiting and Drank Something Awful.
 [*][b]Too hot or too cold:[/b] drinks above 60 °C scald, drinks below -10 °C give brain freeze. Either way they cost 1 HP per 10 °C beyond the limit, up to 50 HP. Mind the magma.
 [/list]
