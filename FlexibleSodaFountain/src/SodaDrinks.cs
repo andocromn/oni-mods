@@ -82,7 +82,16 @@ namespace FlexibleSodaFountain
 			{
 				return true;
 			}
-			return DrinkLibrary.Available && element.IsLiquid &&
+			if (!DrinkLibrary.Available || !element.IsLiquid)
+			{
+				return false;
+			}
+			// Freezes at 27 °C, but close enough.
+			if (element.id == SimHashes.NuclearWaste)
+			{
+				return true;
+			}
+			return
 				element.lowTemp <= ROOM_TEMPERATURE_K && element.highTemp > ROOM_TEMPERATURE_K;
 		}
 
