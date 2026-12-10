@@ -54,7 +54,8 @@ namespace FlexibleWaterCooler
 
 	/// <summary>
 	/// Overheated duplicants look for the nearest cooling station, which includes the cooler.
-	/// Make the cooler unreachable for anyone avoiding it so they pick another.
+	/// Make the cooler unreachable for anyone avoiding it, and for everyone while it holds
+	/// something that wouldn't cool them down, so they pick another.
 	/// </summary>
 	[HarmonyPatch]
 	public static class HeatImmunityProvider_GetBestAvailableCell_Patch
@@ -67,7 +68,8 @@ namespace FlexibleWaterCooler
 		public static bool Prefix(StateMachine.Instance __instance, Navigator __0, ref int __1, ref int __result)
 		{
 			GameObject station = __instance.GetMaster()?.gameObject;
-			if (station == null || station.GetComponent<WaterCooler>() == null || __0 == null || !AvoidCooler.ShouldAvoid(__0.gameObject))
+			if (station == null || station.GetComponent<WaterCooler>() == null || __0 == null ||
+				(!AvoidCooler.ShouldAvoid(__0.gameObject) && DrinkEffects.ServesRefreshing(station)))
 			{
 				return true;
 			}

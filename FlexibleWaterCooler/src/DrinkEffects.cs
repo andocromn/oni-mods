@@ -140,6 +140,31 @@ namespace FlexibleWaterCooler
 			return outcomes.TryGetValue(element, out DrinkOutcome outcome) ? outcome : unfit;
 		}
 
+		/// <summary>The cooler's Refreshing Touch only comes from a drink cooler than this, 35 °C.</summary>
+		public const float REFRESHING_BELOW_K = 308.15f;
+
+		/// <summary>
+		/// Whether a drink earns the cooler's heat-resistance buff (vanilla's Refreshing Touch):
+		/// it must be cool, and not something that makes them throw up or Drink Something Awful.
+		/// </summary>
+		public static bool IsRefreshing(SimHashes element, float temperature)
+		{
+			if (temperature >= REFRESHING_BELOW_K)
+			{
+				return false;
+			}
+			DrinkOutcome outcome = For(element);
+			return !outcome.Vomit && System.Array.IndexOf(outcome.Effects, POISONED) < 0;
+		}
+
+		/// <summary>Whether what <paramref name="cooler"/> would serve next earns Refreshing Touch.</summary>
+		public static bool ServesRefreshing(GameObject cooler)
+		{
+			GameObject drink = WaterCoolerPiping.NextDrink(cooler != null ? cooler.GetComponent<Storage>() : null);
+			PrimaryElement pe = drink != null ? drink.GetComponent<PrimaryElement>() : null;
+			return pe == null || IsRefreshing(pe.ElementID, pe.Temperature);
+		}
+
 		/// <summary>Registers this mod's effects, plus Thirsty if the game didn't define it.</summary>
 		public static void Register(ModifierSet db)
 		{
@@ -435,6 +460,13 @@ namespace FlexibleWaterCooler
 				return; // Nothing was drunk.
 			}
 			float drunk = __state.MassBefore - __state.Storage.MassStored();
+			WaterCoolerPiping piping = __state.Storage.GetComponent<WaterCoolerPiping>();
+			if (piping != null)
+			{
+				piping.LastDrinkValid = true;
+				piping.LastDrinkElement = __state.Element;
+				piping.LastDrinkTemperature = __state.Temperature;
+			}
 			DrinkEffects.Apply(__0, __state.Element, __state.Temperature, drunk);
 		}
 	}

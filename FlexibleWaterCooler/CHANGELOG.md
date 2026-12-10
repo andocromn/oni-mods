@@ -42,6 +42,7 @@ First release.
 - Vomit is the usual polluted water plus the drink itself, both full of food poisoning germs (slimelung germs for phyto oil).
 - Drank Something Awful lasts 3 cycles: about 20% extra stress in total and -3 athletics. Until it wears off, the duplicant won't use any Water Cooler, either to drink or to cool down.
 - Drinks above 60 °C scald and drinks below -10 °C cause brain freeze, with 1 HP of damage per 10 °C beyond the limit, up to 50 HP.
+- The cooler's Refreshing Touch (heat resistance) only comes from a drink under 35 °C that doesn't cause vomiting or Drank Something Awful. Overheated duplicants won't use a cooler as a cooling station while it holds anything else.
 - Germs in the liquid still infect duplicants as in vanilla.
 - Bionic duplicants are unaffected by drink effects.
 - Requires game build 766087 or later.

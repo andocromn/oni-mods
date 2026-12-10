@@ -52,6 +52,7 @@ While a buff lasts (for lead, while Lead-Lined lasts), the duplicant won't use a
 
 [b]Vomit[/b] is the usual polluted water plus whatever they drank, both full of food poisoning germs, or slimelung germs for phyto oil. Mop accordingly.
 [b]Drank Something Awful[/b] lasts 3 cycles: about 20% extra stress in total and -3 athletics. Until it wears off, the duplicant won't go near a Water Cooler, either to drink or to cool down, so they have time to recover.
+[b]Refreshing Touch[/b], the cooler's heat resistance, only comes from a drink under 35 °C that doesn't make them sick. Overheated duplicants won't use a cooler as a cooling station while it holds anything else.
 Germs in the liquid still infect duplicants, as in vanilla. Bionic duplicants are not affected.
 
 [hr][/hr]

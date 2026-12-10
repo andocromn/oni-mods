@@ -17,6 +17,11 @@ namespace FlexibleWaterCooler
 
 		public bool IsPiped { get; private set; }
 
+		/// <summary>What was last drunk here, for when that drink emptied the cooler.</summary>
+		public bool LastDrinkValid;
+		public SimHashes LastDrinkElement;
+		public float LastDrinkTemperature;
+
 		protected override void OnSpawn()
 		{
 			base.OnSpawn();
