@@ -1,7 +1,7 @@
 [h1]Flexible Soda Fountain[/h1]
 The Soda Fountain gets a gas input for carbon dioxide, so you can pipe in both of its ingredients. [b]Pipes are optional:[/b] whichever ingredient has no pipe connected, carbon dioxide or water, duplicants still deliver by hand.
 
-Add [b]Flexible Water Cooler[/b] and the fountain makes sodas from other gases and liquids too. A hydrogen soda lets them fly for a minute.
+Add [b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854106690]Flexible Water Cooler[/url][/b] and the fountain makes sodas from other gases and liquids too. A hydrogen soda lets them fly for a minute.
 
 [b]Current version: 1.0.0 beta[/b] (requires game build 766087 or later)
 
@@ -33,7 +33,7 @@ The tricky part is keeping hand delivery working too. Normally a building with a
 Any gas other than carbon dioxide that reaches the CO2 input is dumped out of the fountain and damages it, like any building fed the wrong element. The same goes for any liquid other than water at the water input. Filter the pipes if they carry anything else. With Flexible Water Cooler installed, more gases and liquids are accepted, as below.
 
 [h2]Sodas with Flexible Water Cooler[/h2]
-If you also use [b]Flexible Water Cooler[/b], the fountain makes sodas from more than water and CO2, and duplicants feel the effects. Hand delivery still brings water and CO2; anything else has to be piped in.
+If you also use [b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854106690]Flexible Water Cooler[/url][/b], the fountain makes sodas from more than water and CO2, and duplicants feel the effects. Hand delivery still brings water and CO2; anything else has to be piped in.
 [list]
 [*][b]Liquid:[/b] any liquid that is liquid at 20 °C can replace the water: polluted water, brine, ethanol, nectar, sap, resin, milk, phyto oil, crude oil, petroleum, visco-gel, mercury, super coolant, liquid nuclear waste and so on. Each soda has the same effects as drinking that liquid from a Flexible Water Cooler, including scalds and brain freeze if it's too hot or cold.
 [*][b]Hydrogen:[/b] Floaty. They fly as if wearing a Jet Suit for 60 seconds, no fuel needed. If it wears off mid-air, down they come.
@@ -53,7 +53,7 @@ Any other gas, or a liquid that would be solid or gas at 20 °C (apart from nucl
 [*]Works on existing saves. Fountains you've already built get the new input when the game loads.
 [*]Uses the fountain's normal amounts: 4 kg of CO2 storage, 20 kg of water storage, 5 kg of water per drink.
 [*]Removing it from a save should be safe, since it saves nothing of its own. Fountains go back to normal: the CO2 input disappears, any gas pipe on it is left unconnected, and the fountain needs a water pipe again.
-[*]Optional: Flexible Water Cooler, for sodas made from other gases and liquids. Without it, the fountain takes only water and CO2.
+[*]Optional: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854106690]Flexible Water Cooler[/url], for sodas made from other gases and liquids. Without it, the fountain takes only water and CO2.
 [*]Conflicts with other mods that change the Soda Fountain's inputs, such as Drink Buildings Tweaked. Don't use both.
 [/list]
 

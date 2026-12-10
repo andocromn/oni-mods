@@ -61,7 +61,7 @@ While a buff lasts (for lead, while Lead-Lined lasts), the duplicant won't use a
 [b]Refreshing Touch[/b], the cooler's heat resistance, only comes from a drink under 35 °C that doesn't make them sick. Overheated duplicants won't use a cooler as a cooling station while it holds anything else.
 Germs in the liquid still infect duplicants, as in vanilla. Only food poisoning spreads by drinking, so slimelung and zombie spores in a drink do nothing. Bionic duplicants are not affected.
 
-[b]With Flexible Soda Fountain:[/b] sodas made from other liquids have the same effects as those liquids here, and sodas made with other gases have effects of their own. See that mod's page.
+[b]With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854105199]Flexible Soda Fountain[/url]:[/b] sodas made from other liquids have the same effects as those liquids here, and sodas made with other gases have effects of their own. See that mod's page.
 
 [hr][/hr]
 
