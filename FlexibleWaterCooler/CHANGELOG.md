@@ -28,7 +28,7 @@ First release.
   - Liquid chlorine: Chlorinated for 3 cycles. Toilets, accidents and vomit carry no food poisoning germs from them.
   - Molten steel: Dupe of Steel, immune to heat damage for half a cycle, including the steel's own burn. When it ends they take 90 damage.
   - Magma: Magma Skin for half a cycle. Standing in magma doesn't scald them; other hot liquids and gases still do. They still can't breathe in it. The magma's own burn (50 HP) only lands when Magma Skin wears off.
-  - Molten iron: Iron Dupe, heat doesn't hurt them up to 1000 °C for 1 cycle. Molten iron itself is hotter than that, so it still burns going down.
+  - Molten iron: Iron Dupe, heat doesn't hurt them up to 1000 °C for 1 cycle. The iron's own burn (50 HP) only lands when Iron Dupe wears off.
   - Super coolant: Chilled to the Core for 10 seconds, then Super-Frostproof, immune to cold damage for 1 cycle.
   - Molten lead: Lead Poisoning (-10 science for 10 cycles) and Lead-Lined (full radiation resistance for 1 cycle).
   - Molten gold: Gilded, +50 decor for 1 cycle.

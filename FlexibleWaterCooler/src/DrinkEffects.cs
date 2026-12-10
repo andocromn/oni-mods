@@ -186,7 +186,7 @@ namespace FlexibleWaterCooler
 				new AttributeModifier("ScaldingThreshold", 10000f, "Dupe of Steel"));
 			Add(db, MAGMA_WALKER, "Magma Skin", "This Duplicant drank magma and can stand in it unharmed. Other hot liquids and gases still burn. The magma's own burn catches up with them when this wears off.",
 				CYCLE / 2f, false);
-			Add(db, IRON_DUPE, "Iron Dupe", "This Duplicant drank molten iron and shrugs off heat up to 1000 °C.",
+			Add(db, IRON_DUPE, "Iron Dupe", "This Duplicant drank molten iron and shrugs off heat up to 1000 °C. The iron's own burn catches up with them when this wears off.",
 				CYCLE, false,
 				new AttributeModifier("ScaldingThreshold", IRON_DUPE_SCALD_K - VANILLA_SCALD_K, "Iron Dupe"));
 			Add(db, SUPER_CHILL, "Chilled to the Core", "This Duplicant drank super coolant. Once it settles they will be immune to the cold.",
@@ -316,9 +316,9 @@ namespace FlexibleWaterCooler
 			{
 				return;
 			}
-			// Dupe of Steel covers the molten steel's own heat; Super-Frostproof any cold.
-			// Magma's burn is held back until Magma Skin wears off (see DrinkAftereffects).
-			if ((effect == SCALDED && effects != null && (effects.HasEffect(STEEL) || effects.HasEffect(MAGMA_WALKER))) ||
+			// Steel, magma and molten iron burn only when their buff wears off (see
+			// DrinkAftereffects). Super-Frostproof covers any cold.
+			if ((effect == SCALDED && effects != null && (effects.HasEffect(STEEL) || effects.HasEffect(MAGMA_WALKER) || effects.HasEffect(IRON_DUPE))) ||
 				(effect == BRAIN_FREEZE && effects != null && effects.HasEffect(FROSTPROOF)))
 			{
 				return;

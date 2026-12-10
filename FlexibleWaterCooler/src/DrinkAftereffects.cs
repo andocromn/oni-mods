@@ -14,8 +14,8 @@ namespace FlexibleWaterCooler
 	/// gives Flatulence. Duplicants who have the trait already are left alone.</item>
 	/// <item>Lighter Than Air: flight, granted the way a Jet Suit grants it.</item>
 	/// <item>Gilded and Rotten Breath: the duplicant's own decor.</item>
-	/// <item>Dupe of Steel: the damage it saved comes due when it ends.</item>
-	/// <item>Magma Skin: the magma's own burn, held back at drinking time, lands when it ends.</item>
+	/// <item>Dupe of Steel, Magma Skin and Iron Dupe: the burn held back at drinking time lands
+	/// when the buff ends.</item>
 	/// <item>Chilled to the Core turns into Super-Frostproof when it ends.</item>
 	/// <item>Mad Hatter: random stress spikes.</item>
 	/// </list>
@@ -34,6 +34,18 @@ namespace FlexibleWaterCooler
 		private static readonly AttributeModifier rottenBreathDecor =
 			new AttributeModifier("Decor", DrinkEffects.ROTTEN_BREATH_DECOR, "Rotten Breath");
 
+		/// <summary>
+		/// Buffs whose burn is held back until they end, and how much it is. Magma and molten
+		/// iron are always far past the scald limit, so theirs is the maximum; steel's is its
+		/// bigger payback.
+		/// </summary>
+		private static readonly KeyValuePair<string, float>[] delayedBurns =
+		{
+			new KeyValuePair<string, float>(DrinkEffects.STEEL, DrinkEffects.STEEL_PAYBACK_DAMAGE),
+			new KeyValuePair<string, float>(DrinkEffects.MAGMA_WALKER, DrinkEffects.MAX_TEMPERATURE_DAMAGE),
+			new KeyValuePair<string, float>(DrinkEffects.IRON_DUPE, DrinkEffects.MAX_TEMPERATURE_DAMAGE),
+		};
+
 		private const string HOVER_ANIM = "anim_loco_hover_kanim";
 
 		private readonly Dictionary<Type, Component> lent = new Dictionary<Type, Component>();
@@ -41,8 +53,7 @@ namespace FlexibleWaterCooler
 		private bool rottenBreathApplied;
 		private bool flightGranted;
 		private bool hoverAnimAdded;
-		private bool wasSteel;
-		private bool wasMagma;
+		private readonly HashSet<string> burnsPending = new HashSet<string>();
 		private bool wasChilled;
 		private bool started;
 
@@ -90,21 +101,19 @@ namespace FlexibleWaterCooler
 
 			// Effects that hand over to something else when they end. On the first check after
 			// spawning there is no "before", so nothing is handed over.
-			bool steel = effects.HasEffect(DrinkEffects.STEEL);
-			if (started && wasSteel && !steel)
+			foreach (KeyValuePair<string, float> burn in delayedBurns)
 			{
-				GetComponent<Health>()?.Damage(DrinkEffects.STEEL_PAYBACK_DAMAGE);
+				bool active = effects.HasEffect(burn.Key);
+				if (active)
+				{
+					burnsPending.Add(burn.Key);
+				}
+				else if (burnsPending.Remove(burn.Key) && started)
+				{
+					effects.Add(DrinkEffects.SCALDED, true);
+					GetComponent<Health>()?.Damage(burn.Value);
+				}
 			}
-			wasSteel = steel;
-
-			// Magma is always far past the scald limit, so its burn is the maximum.
-			bool magma = effects.HasEffect(DrinkEffects.MAGMA_WALKER);
-			if (started && wasMagma && !magma)
-			{
-				effects.Add(DrinkEffects.SCALDED, true);
-				GetComponent<Health>()?.Damage(DrinkEffects.MAX_TEMPERATURE_DAMAGE);
-			}
-			wasMagma = magma;
 
 			bool chilled = effects.HasEffect(DrinkEffects.SUPER_CHILL);
 			if (started && wasChilled && !chilled && !effects.HasEffect(DrinkEffects.FROSTPROOF))
