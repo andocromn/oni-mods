@@ -106,6 +106,7 @@ namespace FlexibleWaterCooler
 			{ SimHashes.MurkyBrine, new DrinkOutcome { Vomit = true, Sickness = FoodSickness.ID, Effects = new[] { THIRSTY } } },
 			{ SimHashes.FishMilk, new DrinkOutcome { Effects = new[] { MILK } } },
 			{ SimHashes.SugarWater, new DrinkOutcome { Effects = new[] { SUGAR_RUSH } } }, // Nectar
+			{ SimHashes.MoltenSucrose, new DrinkOutcome { Effects = new[] { SUGAR_RUSH } } }, // Liquid sucrose, hot enough to scald as well
 			{ SimHashes.Resin, new DrinkOutcome { Effects = new[] { SUGAR_RUSH, STICKY_MOUTH } } }, // Sap, called Resin before Frosty Planet
 			{ SimHashes.NaturalResin, new DrinkOutcome { Effects = new[] { STICKY_MOUTH } } }, // Resin
 			// Drank Something Awful keeps the drinker away from the cooler while the rads wear off,

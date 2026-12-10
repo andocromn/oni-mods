@@ -20,6 +20,7 @@ The Water Cooler gets a liquid input. Pipe in whatever you like, and your duplic
 [*][b]Murky brine:[/b] vomiting, food poisoning and Thirsty.
 [*][b]Ethanol:[/b] Tipsy, +2 morale and -3 athletics for half a cycle.
 [*][b]Nectar:[/b] Sugar Rush, +2 athletics for half a cycle.
+[*][b]Liquid sucrose:[/b] Sugar Rush, and a scalded mouth, since it's at least 186 °C.
 [*][b]Sap:[/b] Sugar Rush and Sticky Mouth, -2 morale for half a cycle.
 [*][b]Resin:[/b] Sticky Mouth.
 [*][b]Phyto oil:[/b] vomiting, slimelung and Diarrhea. Their bladder fills much faster, toilet visits take longer and they pass natural gas like a Flatulent duplicant, for half a cycle.

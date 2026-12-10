@@ -15,6 +15,7 @@ First release.
   - Murky brine: vomiting, food poisoning and Thirsty.
   - Ethanol: Tipsy (+2 morale, -3 athletics for half a cycle).
   - Nectar: Sugar Rush (+2 athletics for half a cycle).
+  - Liquid sucrose: Sugar Rush. It melts at 186 °C, so it scalds too.
   - Sap: Sugar Rush and Sticky Mouth (-2 morale for half a cycle).
   - Resin: Sticky Mouth.
   - Phyto oil: vomiting, slimelung and Diarrhea (bladder fills much faster, slower toilet use and Flatulence, for half a cycle).
