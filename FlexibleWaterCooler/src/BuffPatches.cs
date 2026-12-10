@@ -52,6 +52,38 @@ namespace FlexibleWaterCooler
 	}
 
 	/// <summary>
+	/// Toasty Surroundings is judged apart from scalding, by how much heat the duplicant takes in.
+	/// Dupe of Steel and Iron Dupe shrug it off anywhere; Magma Skin only while standing in magma.
+	/// </summary>
+	[HarmonyPatch]
+	public static class ExternalTemperatureMonitor_IsTooHot_Patch
+	{
+		public static MethodBase TargetMethod()
+		{
+			return AccessTools.Method(typeof(ExternalTemperatureMonitor.Instance), "IsTooHot");
+		}
+
+		public static void Postfix(ExternalTemperatureMonitor.Instance __instance, ref bool __result)
+		{
+			if (!__result)
+			{
+				return;
+			}
+			GameObject duplicant = __instance.gameObject;
+			if (BuffChecks.Has(duplicant, DrinkEffects.STEEL) || BuffChecks.Has(duplicant, DrinkEffects.IRON_DUPE))
+			{
+				__result = false;
+				return;
+			}
+			int cell = Grid.PosToCell(duplicant);
+			if (Grid.IsValidCell(cell) && Grid.Element[cell].id == SimHashes.Magma && BuffChecks.Has(duplicant, DrinkEffects.MAGMA_WALKER))
+			{
+				__result = false;
+			}
+		}
+	}
+
+	/// <summary>
 	/// Chlorinated: toilets add no food poisoning germs to the waste or to the duplicant's hands
 	/// after a chlorinated duplicant uses them. Patched by blanking the toilet's germ counts for
 	/// the length of the call.
