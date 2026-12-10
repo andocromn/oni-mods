@@ -81,9 +81,10 @@ namespace FlexibleWaterCooler
 
 		private const float CYCLE = 600f;
 
-		// Steel, magma, iron and hydrogen buffs: a little over a cycle, so a duplicant who drinks it
-		// again every day stays buffed and never takes the held-back hit.
-		public const float HABIT_BUFF = 1.1f * CYCLE;
+		// Steel, magma, iron and hydrogen buffs: a cycle and a half, so a duplicant who drinks it
+		// again every day stays buffed and never takes the held-back hit, even if they get to the
+		// cooler later one day than the last.
+		public const float HABIT_BUFF = 1.5f * CYCLE;
 
 		// Drinks hotter or colder than this hurt; damage grows with the difference.
 		public const float SCALD_ABOVE_K = 333.15f; // 60 °C

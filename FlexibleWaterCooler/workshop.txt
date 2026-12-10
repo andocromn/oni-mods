@@ -35,11 +35,11 @@ The Water Cooler gets a liquid input. Pipe in whatever you like, and your duplic
 Some liquids are worth the risk. They still scald or freeze, but don't cause vomiting.
 [list]
 [*][b]Liquid oxygen:[/b] Deep Diver's Lungs. Half the oxygen use for a cycle.
-[*][b]Liquid hydrogen:[/b] Lighter Than Air. They fly as if wearing a Jet Suit for a little over a cycle, no fuel needed. The chill from drinking it (50 HP) catches up with them when it wears off. If it wears off mid-air, down they come.
+[*][b]Liquid hydrogen:[/b] Lighter Than Air. They fly as if wearing a Jet Suit for a cycle and a half, no fuel needed. The chill from drinking it (50 HP) catches up with them when it wears off. If it wears off mid-air, down they come.
 [*][b]Liquid chlorine:[/b] Chlorinated. For 3 cycles nothing that comes out of them carries food poisoning germs.
-[*][b]Molten steel:[/b] Dupe of Steel. Immune to heat damage for a little over a cycle, even from the steel itself, and no Toasty Surroundings. When it wears off, they take 90 damage all at once.
-[*][b]Magma:[/b] Magma Skin for a little over a cycle: they can stand in magma unharmed: no Toasty Surroundings, no Sopping Wet, no holding their breath. Other hot liquids and gases still burn. The burn from drinking it (50 HP) catches up with them when it wears off.
-[*][b]Molten iron:[/b] Iron Dupe. Heat doesn't hurt them up to 1000 °C for a little over a cycle, and no Toasty Surroundings. The burn from drinking it (50 HP) catches up with them when it wears off.
+[*][b]Molten steel:[/b] Dupe of Steel. Immune to heat damage for a cycle and a half, even from the steel itself, and no Toasty Surroundings. When it wears off, they take 90 damage all at once.
+[*][b]Magma:[/b] Magma Skin for a cycle and a half: they can stand in magma unharmed: no Toasty Surroundings, no Sopping Wet, no holding their breath. Other hot liquids and gases still burn. The burn from drinking it (50 HP) catches up with them when it wears off.
+[*][b]Molten iron:[/b] Iron Dupe. Heat doesn't hurt them up to 1000 °C for a cycle and a half, and no Toasty Surroundings. The burn from drinking it (50 HP) catches up with them when it wears off.
 [*][b]Super coolant:[/b] cold damage as usual, then after 10 seconds Super-Frostproof: no cold damage at all for a cycle.
 [*][b]Molten lead:[/b] Lead Poisoning, -10 science for 10 cycles, but Lead-Lined for 1 cycle: full radiation resistance. It scalds the mouth but costs no HP.
 [*][b]Molten gold:[/b] Gilded, +50 decor for a cycle. It scalds the mouth but costs no HP.
@@ -48,7 +48,7 @@ Some liquids are worth the risk. They still scald or freeze, but don't cause vom
 [*][b]Liquid sulfur:[/b] Rotten Breath, -25 decor for a cycle.
 [*][b]Liquid phosphorus:[/b] Phosphorescent. A soft glow for a cycle, no radiation.
 [/list]
-While a buff lasts (for lead, while Lead-Lined lasts), the duplicant won't use a Water Cooler. Steel, magma, iron and hydrogen are the exception: each buff lasts a little over a cycle and drinking again restarts it, so a duplicant who keeps it up never pays the price. Miss a day and it all catches up with them.
+While a buff lasts (for lead, while Lead-Lined lasts), the duplicant won't use a Water Cooler. Steel, magma, iron and hydrogen are the exception: each buff lasts a cycle and a half and drinking again restarts it, so a duplicant who keeps it up never pays the price. Miss a day and it all catches up with them.
 
 [b]Vomit[/b] is the usual polluted water plus whatever they drank, both full of food poisoning germs, or slimelung germs for phyto oil. Mop accordingly.
 [b]Drank Something Awful[/b] lasts 3 cycles: about 20% extra stress in total and -3 athletics. Until it wears off, the duplicant won't go near a Water Cooler, either to drink or to cool down, so they have time to recover.
