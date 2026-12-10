@@ -31,7 +31,7 @@ First release.
   - Molten steel: Dupe of Steel, immune to heat damage for 1.5 cycles, including the steel's own burn, and they don't get Toasty Surroundings. When it ends they take 90 damage.
   - Magma: Magma Skin for 1.5 cycles. Standing in magma doesn't scald them, make them Toasty or Sopping Wet, or make them hold their breath; other hot liquids and gases still burn. The magma's own burn (50 HP) only lands when Magma Skin wears off.
   - Molten iron: Iron Dupe, heat doesn't hurt them up to 1000 °C for 1.5 cycles, and they don't get Toasty Surroundings. The iron's own burn (50 HP) only lands when Iron Dupe wears off.
-  - Super coolant: Chilled to the Core for 10 seconds, then Super-Frostproof, immune to cold damage for 1 cycle.
+  - Super coolant: Chilled to the Core for 10 seconds, then Super-Frostproof, immune to cold damage and Chilly Surroundings for 1 cycle.
   - Molten lead: Lead Poisoning (-10 science for 10 cycles) and Lead-Lined (full radiation resistance for 1 cycle). Scalded Mouth, but no HP lost to the heat.
   - Molten gold: Gilded, +50 decor for 1 cycle. Scalded Mouth, but no HP lost to the heat.
   - Mercury: Mad Hatter for 3 cycles: -5 science, random 5% stress spikes, and errands picked at random instead of by priority (needs and emergencies still come first).

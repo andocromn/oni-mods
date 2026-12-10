@@ -92,6 +92,27 @@ namespace FlexibleWaterCooler
 	}
 
 	/// <summary>
+	/// Chilly Surroundings, like Toasty, is judged by heat flow rather than the cold-damage limit,
+	/// so Super-Frostproof blocks it separately.
+	/// </summary>
+	[HarmonyPatch]
+	public static class ExternalTemperatureMonitor_IsTooCold_Patch
+	{
+		public static MethodBase TargetMethod()
+		{
+			return AccessTools.Method(typeof(ExternalTemperatureMonitor.Instance), "IsTooCold");
+		}
+
+		public static void Postfix(ExternalTemperatureMonitor.Instance __instance, ref bool __result)
+		{
+			if (__result && BuffChecks.Has(__instance.gameObject, DrinkEffects.FROSTPROOF))
+			{
+				__result = false;
+			}
+		}
+	}
+
+	/// <summary>
 	/// Magma Skin: magma doesn't soak them, so no Sopping Wet or Wet Feet while standing in it.
 	/// </summary>
 	[HarmonyPatch]

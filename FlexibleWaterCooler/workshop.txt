@@ -40,7 +40,7 @@ Some liquids are worth the risk. They still scald or freeze, but don't cause vom
 [*][b]Molten steel:[/b] Dupe of Steel. Immune to heat damage for a cycle and a half, even from the steel itself, and no Toasty Surroundings. When it wears off, they take 90 damage all at once.
 [*][b]Magma:[/b] Magma Skin for a cycle and a half: they can stand in magma unharmed: no Toasty Surroundings, no Sopping Wet, no holding their breath. Other hot liquids and gases still burn. The burn from drinking it (50 HP) catches up with them when it wears off.
 [*][b]Molten iron:[/b] Iron Dupe. Heat doesn't hurt them up to 1000 °C for a cycle and a half, and no Toasty Surroundings. The burn from drinking it (50 HP) catches up with them when it wears off.
-[*][b]Super coolant:[/b] cold damage as usual, then after 10 seconds Super-Frostproof: no cold damage at all for a cycle.
+[*][b]Super coolant:[/b] cold damage as usual, then after 10 seconds Super-Frostproof: no cold damage and no Chilly Surroundings for a cycle.
 [*][b]Molten lead:[/b] Lead Poisoning, -10 science for 10 cycles, but Lead-Lined for 1 cycle: full radiation resistance. It scalds the mouth but costs no HP.
 [*][b]Molten gold:[/b] Gilded, +50 decor for a cycle. It scalds the mouth but costs no HP.
 [*][b]Mercury:[/b] Mad Hatter for 3 cycles. -5 science, random stress spikes, and they ignore your priorities, picking errands at random. Needs and emergencies still come first.
