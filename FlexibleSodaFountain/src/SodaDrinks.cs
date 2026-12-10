@@ -54,7 +54,10 @@ namespace FlexibleSodaFountain
 	/// <summary>What the fountain accepts, and which of what it holds goes into the next soda.</summary>
 	public static class SodaIngredients
 	{
-		/// <summary>20 °C. A liquid must stay liquid here to go into a soda.</summary>
+		/// <summary>
+		/// 20 °C. A liquid must be liquid here to go into a soda. Sap and resin freeze at exactly
+		/// this temperature and count as liquid.
+		/// </summary>
 		public const float ROOM_TEMPERATURE_K = 293.15f;
 
 		public struct Pick
@@ -80,7 +83,7 @@ namespace FlexibleSodaFountain
 				return true;
 			}
 			return DrinkLibrary.Available && element.IsLiquid &&
-				element.lowTemp < ROOM_TEMPERATURE_K && element.highTemp > ROOM_TEMPERATURE_K;
+				element.lowTemp <= ROOM_TEMPERATURE_K && element.highTemp > ROOM_TEMPERATURE_K;
 		}
 
 		public static bool PickGas(Storage storage, float minimum, out Pick pick)

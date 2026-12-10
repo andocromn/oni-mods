@@ -33,7 +33,7 @@ Any gas other than carbon dioxide that reaches the CO2 input is dumped out of th
 [h2]Sodas with Flexible Water Cooler[/h2]
 If you also use [b]Flexible Water Cooler[/b], the fountain makes sodas from more than water and CO2, and duplicants feel the effects. Hand delivery still brings water and CO2; anything else has to be piped in.
 [list]
-[*][b]Liquid:[/b] any liquid that is still liquid at 20 °C can replace the water: polluted water, brine, ethanol, nectar, milk, oils, visco-gel, mercury, super coolant and so on. Each soda has the same effects as drinking that liquid from a Flexible Water Cooler, including scalds and brain freeze if it's too hot or cold. Sap and resin freeze at exactly 20 °C, so they don't count.
+[*][b]Liquid:[/b] any liquid that is liquid at 20 °C can replace the water: polluted water, brine, ethanol, nectar, sap, resin, milk, phyto oil, crude oil, petroleum, visco-gel, mercury, super coolant and so on. Each soda has the same effects as drinking that liquid from a Flexible Water Cooler, including scalds and brain freeze if it's too hot or cold.
 [*][b]Hydrogen:[/b] Floaty. They fly as if wearing a Jet Suit for 60 seconds, no fuel needed. If it wears off mid-air, down they come.
 [*][b]Oxygen:[/b] Oxygen Bar. +2 athletics and half the oxygen use for 2 minutes.
 [*][b]Polluted oxygen:[/b] Flat Soda, -1 morale for half a cycle. Slimelung germs in the gas still infect them.
@@ -41,7 +41,7 @@ If you also use [b]Flexible Water Cooler[/b], the fountain makes sodas from more
 [*][b]Chlorine:[/b] Disinfected. Nothing that comes out of them carries food poisoning germs for half a cycle, but -1 morale: it tastes like a swimming pool.
 [*][b]Sour gas:[/b] vomiting and Rotten Breath, -25 decor for half a cycle.
 [/list]
-Any other gas, or a liquid that would freeze or boil at 20 °C, is still dumped and damages the fountain. When the fountain holds several gases or liquids, each soda uses the one it holds the most of.
+Any other gas, or a liquid that would be solid or gas at 20 °C, is still dumped and damages the fountain. When the fountain holds several gases or liquids, each soda uses the one it holds the most of.
 
 [hr][/hr]
 
