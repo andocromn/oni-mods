@@ -26,7 +26,7 @@ The Water Cooler gets a liquid input. Pipe in whatever you like, and your duplic
 [*][b]Crude oil, petroleum:[/b] vomiting, Diarrhea and Drank Something Awful.
 [*][b]Fish milk:[/b] the milk effect.
 [*][b]Liquid nuclear waste, liquid uranium:[/b] 350 rads per drink, enough for major radiation sickness and the vomiting that comes with it, plus Drank Something Awful so they don't come back for seconds. For a cycle they also glow like a Glow Stick duplicant, lighting up and irradiating everything around them. In games without radiation it counts as anything else, below.
-[*][b]Anything else[/b] (naphtha, molten iron, molten glass...): vomiting and Drank Something Awful.
+[*][b]Anything else[/b] (naphtha, molten copper, molten glass...): vomiting and Drank Something Awful.
 [*][b]Too hot or too cold:[/b] drinks above 60 °C scald, drinks below -10 °C give brain freeze. Either way they cost 1 HP per 10 °C beyond the limit, up to 50 HP. Mind the magma.
 [/list]
 [h2]Exotic drinks[/h2]
@@ -36,7 +36,8 @@ Some liquids are worth the risk. They still scald or freeze, but don't cause vom
 [*][b]Liquid hydrogen:[/b] Lighter Than Air. They fly as if wearing a Jet Suit for half a cycle, no fuel needed. If it wears off mid-air, down they come.
 [*][b]Liquid chlorine:[/b] Chlorinated. For 3 cycles nothing that comes out of them carries food poisoning germs.
 [*][b]Molten steel:[/b] Dupe of Steel. Immune to heat damage for half a cycle, even from the steel itself. When it wears off, they take 90 damage all at once.
-[*][b]Magma:[/b] burns going down, then Magma Skin for half a cycle: they can stand in magma unharmed. Other hot liquids and gases still burn, and they still can't breathe in it.
+[*][b]Magma:[/b] Magma Skin for half a cycle: they can stand in magma unharmed. Other hot liquids and gases still burn, and they still can't breathe in it. The burn from drinking it (50 HP) catches up with them when it wears off.
+[*][b]Molten iron:[/b] Iron Dupe. Heat doesn't hurt them up to 1000 °C for a cycle. Molten iron is hotter than that, so drinking it still burns.
 [*][b]Super coolant:[/b] cold damage as usual, then after 10 seconds Super-Frostproof: no cold damage at all for a cycle.
 [*][b]Molten lead:[/b] Lead Poisoning, -10 science for 10 cycles, but Lead-Lined for 1 cycle: full radiation resistance.
 [*][b]Molten gold:[/b] Gilded, +50 decor for a cycle.

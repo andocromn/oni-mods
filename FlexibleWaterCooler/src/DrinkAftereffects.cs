@@ -15,6 +15,7 @@ namespace FlexibleWaterCooler
 	/// <item>Lighter Than Air: flight, granted the way a Jet Suit grants it.</item>
 	/// <item>Gilded and Rotten Breath: the duplicant's own decor.</item>
 	/// <item>Dupe of Steel: the damage it saved comes due when it ends.</item>
+	/// <item>Magma Skin: the magma's own burn, held back at drinking time, lands when it ends.</item>
 	/// <item>Chilled to the Core turns into Super-Frostproof when it ends.</item>
 	/// <item>Mad Hatter: random stress spikes.</item>
 	/// </list>
@@ -41,6 +42,7 @@ namespace FlexibleWaterCooler
 		private bool flightGranted;
 		private bool hoverAnimAdded;
 		private bool wasSteel;
+		private bool wasMagma;
 		private bool wasChilled;
 		private bool started;
 
@@ -94,6 +96,15 @@ namespace FlexibleWaterCooler
 				GetComponent<Health>()?.Damage(DrinkEffects.STEEL_PAYBACK_DAMAGE);
 			}
 			wasSteel = steel;
+
+			// Magma is always far past the scald limit, so its burn is the maximum.
+			bool magma = effects.HasEffect(DrinkEffects.MAGMA_WALKER);
+			if (started && wasMagma && !magma)
+			{
+				effects.Add(DrinkEffects.SCALDED, true);
+				GetComponent<Health>()?.Damage(DrinkEffects.MAX_TEMPERATURE_DAMAGE);
+			}
+			wasMagma = magma;
 
 			bool chilled = effects.HasEffect(DrinkEffects.SUPER_CHILL);
 			if (started && wasChilled && !chilled && !effects.HasEffect(DrinkEffects.FROSTPROOF))

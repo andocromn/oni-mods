@@ -41,6 +41,7 @@ namespace FlexibleWaterCooler
 		public const string CHLORINATED = "FlexibleWaterCooler_Chlorinated";
 		public const string STEEL = "FlexibleWaterCooler_DupeOfSteel";
 		public const string MAGMA_WALKER = "FlexibleWaterCooler_MagmaWalker";
+		public const string IRON_DUPE = "FlexibleWaterCooler_IronDupe";
 		public const string SUPER_CHILL = "FlexibleWaterCooler_SuperChill";
 		public const string FROSTPROOF = "FlexibleWaterCooler_SuperFrostproof";
 		public const string LEAD_POISONING = "FlexibleWaterCooler_LeadPoisoning";
@@ -52,6 +53,9 @@ namespace FlexibleWaterCooler
 		public const string PHOSPHORESCENT = "FlexibleWaterCooler_Phosphorescent";
 
 		public const float STEEL_PAYBACK_DAMAGE = 90f;
+		/// <summary>Iron Dupe: heat doesn't hurt below this, 1000 °C. Vanilla's limit is 345 K.</summary>
+		public const float IRON_DUPE_SCALD_K = 1273.15f;
+		private const float VANILLA_SCALD_K = 345f;
 		public const float GILDED_DECOR = 50f;
 		public const float ROTTEN_BREATH_DECOR = -25f;
 		/// <summary>Mad Hatter: chance per second of a stress spike, and its size in percent.</summary>
@@ -65,7 +69,7 @@ namespace FlexibleWaterCooler
 		/// </summary>
 		public static readonly HashSet<string> AvoidCoolerWhile = new HashSet<string>
 		{
-			POISONED, DEEP_LUNGS, HYDROGEN_FLIGHT, CHLORINATED, STEEL, MAGMA_WALKER, SUPER_CHILL,
+			POISONED, DEEP_LUNGS, HYDROGEN_FLIGHT, CHLORINATED, STEEL, MAGMA_WALKER, IRON_DUPE, SUPER_CHILL,
 			FROSTPROOF, LEAD_LINED, GILDED, MAD_HATTER, FIZZY, ROTTEN_BREATH, PHOSPHORESCENT,
 		};
 
@@ -117,6 +121,7 @@ namespace FlexibleWaterCooler
 			{ SimHashes.Chlorine, new DrinkOutcome { Effects = new[] { CHLORINATED } } }, // Liquid chlorine
 			{ SimHashes.MoltenSteel, new DrinkOutcome { Effects = new[] { STEEL } } },
 			{ SimHashes.Magma, new DrinkOutcome { Effects = new[] { MAGMA_WALKER } } },
+			{ SimHashes.MoltenIron, new DrinkOutcome { Effects = new[] { IRON_DUPE } } },
 			{ SimHashes.SuperCoolant, new DrinkOutcome { Effects = new[] { SUPER_CHILL } } },
 			{ SimHashes.MoltenLead, new DrinkOutcome { Effects = new[] { LEAD_POISONING, LEAD_LINED } } },
 			{ SimHashes.MoltenGold, new DrinkOutcome { Effects = new[] { GILDED } } },
@@ -179,8 +184,11 @@ namespace FlexibleWaterCooler
 			Add(db, STEEL, "Dupe of Steel", "This Duplicant drank molten steel and can't be burned. When it wears off, they take " + STEEL_PAYBACK_DAMAGE + " damage all at once.",
 				CYCLE / 2f, false,
 				new AttributeModifier("ScaldingThreshold", 10000f, "Dupe of Steel"));
-			Add(db, MAGMA_WALKER, "Magma Skin", "This Duplicant drank magma and can stand in it unharmed. Other hot liquids and gases still burn.",
+			Add(db, MAGMA_WALKER, "Magma Skin", "This Duplicant drank magma and can stand in it unharmed. Other hot liquids and gases still burn. The magma's own burn catches up with them when this wears off.",
 				CYCLE / 2f, false);
+			Add(db, IRON_DUPE, "Iron Dupe", "This Duplicant drank molten iron and shrugs off heat up to 1000 °C.",
+				CYCLE, false,
+				new AttributeModifier("ScaldingThreshold", IRON_DUPE_SCALD_K - VANILLA_SCALD_K, "Iron Dupe"));
 			Add(db, SUPER_CHILL, "Chilled to the Core", "This Duplicant drank super coolant. Once it settles they will be immune to the cold.",
 				10f, true);
 			Add(db, FROSTPROOF, "Super-Frostproof", "This Duplicant drank super coolant and can't be hurt by cold.",
@@ -309,7 +317,8 @@ namespace FlexibleWaterCooler
 				return;
 			}
 			// Dupe of Steel covers the molten steel's own heat; Super-Frostproof any cold.
-			if ((effect == SCALDED && effects != null && effects.HasEffect(STEEL)) ||
+			// Magma's burn is held back until Magma Skin wears off (see DrinkAftereffects).
+			if ((effect == SCALDED && effects != null && (effects.HasEffect(STEEL) || effects.HasEffect(MAGMA_WALKER))) ||
 				(effect == BRAIN_FREEZE && effects != null && effects.HasEffect(FROSTPROOF)))
 			{
 				return;
