@@ -4,8 +4,10 @@ import random
 import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-# Usage: python tools/make_previews.py .   (run from the repo root; needs Pillow)
+# Usage: python tools/make_previews.py . [name ...]   (run from the repo root; needs Pillow)
+# With names (e.g. flexible_water_cooler), draws only those; otherwise all of them.
 OUT = sys.argv[1]  # repo root
+ONLY = set(sys.argv[2:])
 S = 1024           # draw at 2x, save at 512
 FONTS = "C:/Windows/Fonts/"
 
@@ -212,6 +214,79 @@ def relentless_geysers():
     finish(img, OUT + "/RelentlessGeysers/preview.png")
 
 
-geyser_calculation()
-flexible_soda_fountain()
-relentless_geysers()
+# ---------------------------------------------------------------- Flexible Water Cooler
+def flexible_water_cooler():
+    rnd = random.Random(5)
+    img = gradient((16, 60, 70), (6, 22, 30))
+    glow(img, (250, -40, 900, 560), (90, 230, 210, 80), 100)
+    d = ImageDraw.Draw(img)
+
+    # a pipe carrying a jumble of liquids into the cooler's bottom-left corner
+    blobs = [(110, 190, 255), (120, 160, 70), (140, 255, 80), (255, 120, 30), (240, 240, 250), (90, 70, 60)]
+    py = 560
+    pts = [(-40, py), (340, py)]
+    d.line(pts, fill=(30, 30, 40), width=86)
+    d.line(pts, fill=(130, 140, 150), width=70)
+    d.line(pts, fill=(60, 64, 72), width=40)
+    x = -30
+    while x < 300:
+        w = rnd.randint(34, 60)
+        d.rounded_rectangle([x, py - 14, x + w, py + 14], 12, fill=blobs[rnd.randrange(len(blobs))])
+        x += w + 10
+
+    # cooler body and stand
+    bx0, bx1 = 330, 700
+    d.rectangle([bx0 + 30, 630, bx0 + 70, 668], fill=(120, 130, 140))
+    d.rectangle([bx1 - 70, 630, bx1 - 30, 668], fill=(120, 130, 140))
+    d.rounded_rectangle([bx0, 300, bx1, 640], 36, fill=(232, 238, 242), outline=(150, 200, 210), width=8)
+    d.rounded_rectangle([bx0 + 40, 335, bx1 - 40, 425], 20, fill=(196, 210, 218))
+    # tap
+    d.rounded_rectangle([490, 450, 560, 488], 10, fill=(80, 90, 100))
+    d.rectangle([515, 488, 535, 512], fill=(80, 90, 100))
+    # neck, then the bottle, filled with bands of very different liquids
+    d.rectangle([475, 262, 555, 305], fill=(180, 220, 235))
+    bottle = [400, 20, 630, 272]
+    mask = Image.new("L", img.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle(bottle, 70, fill=255)
+    fill = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    f = ImageDraw.Draw(fill)
+    # magma, nuclear waste, polluted water, water
+    bands = [(115, (255, 110, 30)), (165, (140, 240, 70)), (215, (120, 150, 70)), (272, (110, 190, 255))]
+    top = 70
+    for bottom, col in bands:
+        f.rectangle([bottle[0], top, bottle[2], bottom], fill=col + (255,))
+        top = bottom
+    f.rectangle([bottle[0], 20, bottle[2], 70], fill=(220, 240, 250, 120))
+    for _ in range(14):
+        cx, cy, r = rnd.uniform(420, 610), rnd.uniform(85, 260), rnd.uniform(6, 13)
+        f.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(255, 255, 255, 200), width=4)
+    img.paste(fill, (0, 0), Image.composite(fill, Image.new("RGBA", img.size), mask).split()[3])
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle(bottle, 70, outline=(220, 245, 255), width=8)
+    d.line([(432, 80), (432, 240)], fill=(255, 255, 255, 255), width=10)  # shine
+
+    # a little glow off the nuclear waste band
+    glow(img, (380, 100, 650, 190), (140, 255, 80, 60), 40)
+    d = ImageDraw.Draw(img)
+
+    # cup under the tap, filling with something hot and questionable
+    cx = 525
+    d.rectangle([518, 512, 532, 600], fill=(255, 130, 40))
+    d.polygon([(cx - 78, 560), (cx + 78, 560), (cx + 60, 672), (cx - 60, 672)], fill=(245, 248, 252))
+    d.polygon([(cx - 68, 586), (cx + 68, 586), (cx + 56, 664), (cx - 56, 664)], fill=(255, 120, 30))
+    for _ in range(7):
+        bx, by, r = cx + rnd.uniform(-50, 50), rnd.uniform(600, 650), rnd.uniform(5, 10)
+        d.ellipse([bx - r, by - r, bx + r, by + r], outline=(255, 225, 160), width=4)
+
+    # warning sign
+    d.polygon([(840, 380), (955, 580), (725, 580)], fill=(255, 205, 50), outline=(40, 30, 10))
+    d.rectangle([831, 440, 849, 520], fill=(40, 30, 10))
+    d.ellipse([828, 535, 852, 559], fill=(40, 30, 10))
+
+    title(img, ["FLEXIBLE", "WATER COOLER"], (90, 230, 210))
+    finish(img, OUT + "/FlexibleWaterCooler/preview.png")
+
+
+for draw in (geyser_calculation, flexible_soda_fountain, relentless_geysers, flexible_water_cooler):
+    if not ONLY or draw.__name__ in ONLY:
+        draw()
