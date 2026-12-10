@@ -15,6 +15,17 @@ namespace FlexibleWaterCooler
 		}
 
 		public static bool Chlorinated(GameObject duplicant) => Has(duplicant, DrinkEffects.CHLORINATED);
+
+		/// <summary>Standing in magma with Magma Skin.</summary>
+		public static bool InMagmaWithSkin(GameObject duplicant)
+		{
+			if (duplicant == null)
+			{
+				return false;
+			}
+			int cell = Grid.PosToCell(duplicant);
+			return Grid.IsValidCell(cell) && Grid.Element[cell].id == SimHashes.Magma && Has(duplicant, DrinkEffects.MAGMA_WALKER);
+		}
 	}
 
 	/// <summary>
@@ -34,9 +45,7 @@ namespace FlexibleWaterCooler
 
 		public static bool Prefix(ScaldingMonitor.Instance __instance, ref bool __result)
 		{
-			GameObject duplicant = __instance.gameObject;
-			int cell = Grid.PosToCell(duplicant);
-			if (!Grid.IsValidCell(cell) || Grid.Element[cell].id != SimHashes.Magma || !BuffChecks.Has(duplicant, DrinkEffects.MAGMA_WALKER))
+			if (!BuffChecks.InMagmaWithSkin(__instance.gameObject))
 			{
 				return true;
 			}
@@ -75,8 +84,60 @@ namespace FlexibleWaterCooler
 				__result = false;
 				return;
 			}
-			int cell = Grid.PosToCell(duplicant);
-			if (Grid.IsValidCell(cell) && Grid.Element[cell].id == SimHashes.Magma && BuffChecks.Has(duplicant, DrinkEffects.MAGMA_WALKER))
+			if (BuffChecks.InMagmaWithSkin(duplicant))
+			{
+				__result = false;
+			}
+		}
+	}
+
+	/// <summary>
+	/// Magma Skin: magma doesn't soak them, so no Sopping Wet or Wet Feet while standing in it.
+	/// </summary>
+	[HarmonyPatch]
+	public static class SteppedInMonitor_IsEffectAllowed_Patch
+	{
+		public static MethodBase TargetMethod()
+		{
+			return AccessTools.Method(typeof(SteppedInMonitor.Instance), "IsEffectAllowed");
+		}
+
+		public static void Postfix(SteppedInMonitor.Instance __instance, string effectName, ref bool __result)
+		{
+			if (__result && (effectName == "SoakingWet" || effectName == "WetFeet") && BuffChecks.InMagmaWithSkin(__instance.gameObject))
+			{
+				__result = false;
+			}
+		}
+	}
+
+	/// <summary>
+	/// Magma Skin: no Holding Breath while standing in magma. Their breath doesn't run down there,
+	/// the same way it doesn't in a transit tube.
+	/// </summary>
+	[HarmonyPatch]
+	public static class SuffocationMonitor_CanBreath_Patch
+	{
+		public static MethodBase TargetMethod()
+		{
+			return AccessTools.Method(typeof(SuffocationMonitor.Instance), "CanBreath");
+		}
+
+		public static void Postfix(SuffocationMonitor.Instance __instance, ref bool __result)
+		{
+			if (!__result && BuffChecks.InMagmaWithSkin(__instance.gameObject))
+			{
+				__result = true;
+			}
+		}
+	}
+
+	[HarmonyPatch(typeof(OxygenBreather), nameof(OxygenBreather.IsLowOxygen))]
+	public static class OxygenBreather_IsLowOxygen_Patch
+	{
+		public static void Postfix(OxygenBreather __instance, ref bool __result)
+		{
+			if (__result && BuffChecks.InMagmaWithSkin(__instance.gameObject))
 			{
 				__result = false;
 			}

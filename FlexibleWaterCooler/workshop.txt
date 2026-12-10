@@ -38,7 +38,7 @@ Some liquids are worth the risk. They still scald or freeze, but don't cause vom
 [*][b]Liquid hydrogen:[/b] Lighter Than Air. They fly as if wearing a Jet Suit for half a cycle, no fuel needed. If it wears off mid-air, down they come.
 [*][b]Liquid chlorine:[/b] Chlorinated. For 3 cycles nothing that comes out of them carries food poisoning germs.
 [*][b]Molten steel:[/b] Dupe of Steel. Immune to heat damage for half a cycle, even from the steel itself, and no Toasty Surroundings. When it wears off, they take 90 damage all at once.
-[*][b]Magma:[/b] Magma Skin for half a cycle: they can stand in magma unharmed and without getting Toasty. Other hot liquids and gases still burn, and they still can't breathe in it. The burn from drinking it (50 HP) catches up with them when it wears off.
+[*][b]Magma:[/b] Magma Skin for half a cycle: they can stand in magma unharmed: no Toasty Surroundings, no Sopping Wet, no holding their breath. Other hot liquids and gases still burn. The burn from drinking it (50 HP) catches up with them when it wears off.
 [*][b]Molten iron:[/b] Iron Dupe. Heat doesn't hurt them up to 1000 °C for a cycle, and no Toasty Surroundings. The burn from drinking it (50 HP) catches up with them when it wears off.
 [*][b]Super coolant:[/b] cold damage as usual, then after 10 seconds Super-Frostproof: no cold damage at all for a cycle.
 [*][b]Molten lead:[/b] Lead Poisoning, -10 science for 10 cycles, but Lead-Lined for 1 cycle: full radiation resistance.

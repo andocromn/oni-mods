@@ -29,7 +29,7 @@ First release.
   - Liquid hydrogen: Lighter Than Air, flight as if in a Jet Suit (no fuel, no visible jets) for half a cycle. If it ends mid-air, they drop.
   - Liquid chlorine: Chlorinated for 3 cycles. Toilets, accidents and vomit carry no food poisoning germs from them.
   - Molten steel: Dupe of Steel, immune to heat damage for half a cycle, including the steel's own burn, and they don't get Toasty Surroundings. When it ends they take 90 damage.
-  - Magma: Magma Skin for half a cycle. Standing in magma doesn't scald them or make them Toasty; other hot liquids and gases still do. They still can't breathe in it. The magma's own burn (50 HP) only lands when Magma Skin wears off.
+  - Magma: Magma Skin for half a cycle. Standing in magma doesn't scald them, make them Toasty or Sopping Wet, or make them hold their breath; other hot liquids and gases still burn. The magma's own burn (50 HP) only lands when Magma Skin wears off.
   - Molten iron: Iron Dupe, heat doesn't hurt them up to 1000 °C for 1 cycle, and they don't get Toasty Surroundings. The iron's own burn (50 HP) only lands when Iron Dupe wears off.
   - Super coolant: Chilled to the Core for 10 seconds, then Super-Frostproof, immune to cold damage for 1 cycle.
   - Molten lead: Lead Poisoning (-10 science for 10 cycles) and Lead-Lined (full radiation resistance for 1 cycle).
