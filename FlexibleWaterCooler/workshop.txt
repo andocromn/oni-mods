@@ -1,7 +1,9 @@
 [h1]Flexible Water Cooler[/h1]
 The Water Cooler gets a liquid input. Pipe in whatever you like, and your duplicants will drink it, whether or not they should. [b]Pipes are optional:[/b] without one, duplicants deliver the chosen beverage by hand as usual.
 
-[b]Current version: 1.0.0[/b] (requires game build 766087 or later)
+[b]Current version: 1.0.0 beta[/b] (requires game build 766087 or later)
+
+[b]This mod is in beta.[/b] The liquid input and hand delivery are settled, but drink effects may change depending on feedback: durations, strengths, side effects and which liquids do what. Tell me what you think in the comments, see [b]Feedback and suggestions[/b] below.
 
 [hr][/hr]
 
@@ -75,6 +77,16 @@ Germs in the liquid still infect duplicants, as in vanilla. Only food poisoning 
 [h2]Credits[/h2]
 [list]
 [*]Written with the help of [b]Claude[/b], Anthropic's AI assistant, which wrote and checked the code and this description with me.
+[/list]
+
+[hr][/hr]
+
+[h2]Feedback and suggestions[/h2]
+While the mod is in beta, feedback shapes what it becomes. Leave a comment, or open an issue on [url=https://github.com/andocromn/oni-mods/issues]GitHub[/url]:
+[list]
+[*]Is a drink too strong, too weak, too long or too short? Is a buff worth its price?
+[*]Ideas for liquids that deserve their own effect, or effects that should work differently.
+[*]Anything confusing on this page or in the game.
 [/list]
 
 [hr][/hr]

@@ -3,7 +3,9 @@ The Soda Fountain gets a gas input for carbon dioxide, so you can pipe in both o
 
 Add [b]Flexible Water Cooler[/b] and the fountain makes sodas from other gases and liquids too. A hydrogen soda lets them fly for a minute.
 
-[b]Current version: 1.0.0[/b] (requires game build 766087 or later)
+[b]Current version: 1.0.0 beta[/b] (requires game build 766087 or later)
+
+[b]This mod is in beta.[/b] The CO2 input and hand delivery are settled, but the soda effects (with Flexible Water Cooler) may change depending on feedback: durations, strengths, which gases and liquids are accepted. Tell me what you think in the comments, see [b]Feedback and suggestions[/b] below.
 
 [hr][/hr]
 
@@ -67,6 +69,16 @@ Any other gas, or a liquid that would be solid or gas at 20 °C (apart from nucl
 [h2]Credits[/h2]
 [list]
 [*]Written with the help of [b]Claude[/b], Anthropic's AI assistant, which wrote and checked the code, preview image and this description with me.
+[/list]
+
+[hr][/hr]
+
+[h2]Feedback and suggestions[/h2]
+While the mod is in beta, feedback shapes what it becomes. Leave a comment, or open an issue on [url=https://github.com/andocromn/oni-mods/issues]GitHub[/url]:
+[list]
+[*]Is a soda too strong, too weak, too long or too short?
+[*]Ideas for gases or liquids that deserve their own effect, or effects that should work differently.
+[*]Anything confusing on this page or in the game.
 [/list]
 
 [hr][/hr]

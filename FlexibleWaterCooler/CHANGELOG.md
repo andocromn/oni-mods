@@ -2,9 +2,9 @@
 
 Each version's entry is what goes in the Steam Workshop change notes when it's uploaded.
 
-## 1.0.0 (unreleased)
+## 1.0.0 beta (unreleased)
 
-First release.
+First release, as a beta. Effects may change depending on feedback; comments and suggestions are welcome.
 
 - Adds a liquid input to the Water Cooler's bottom-left corner.
 - With a pipe connected, the cooler takes any liquid and serves whichever liquid it holds the most of, and the beverage picker is hidden. Without one, duplicants deliver the chosen beverage by hand as usual.
