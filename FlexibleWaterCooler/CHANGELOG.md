@@ -31,7 +31,7 @@ First release.
   - Super coolant: Chilled to the Core for 10 seconds, then Super-Frostproof, immune to cold damage for 1 cycle.
   - Molten lead: Lead Poisoning (-10 science for 10 cycles) and Lead-Lined (full radiation resistance for 1 cycle).
   - Molten gold: Gilded, +50 decor for 1 cycle.
-  - Mercury: Mad Hatter for 3 cycles, -5 science and random 5% stress spikes.
+  - Mercury: Mad Hatter for 3 cycles: -5 science, random 5% stress spikes, and errands picked at random instead of by priority (needs and emergencies still come first).
   - Liquid carbon dioxide: Fizzy, +1 morale for half a cycle.
   - Liquid sulfur: Rotten Breath, -25 decor for 1 cycle.
   - Liquid phosphorus: Phosphorescent, a soft light for 1 cycle.

@@ -194,7 +194,7 @@ namespace FlexibleWaterCooler
 				new AttributeModifier("RadiationResistance", 1f, "Lead-Lined"));
 			Add(db, GILDED, "Gilded", "This Duplicant drank molten gold and is a delight to look at. +" + GILDED_DECOR + " decor.",
 				CYCLE, false);
-			Add(db, MAD_HATTER, "Mad Hatter", "This Duplicant drank mercury. Their thoughts wander, and every so often something sets them off.",
+			Add(db, MAD_HATTER, "Mad Hatter", "This Duplicant drank mercury. They pick errands at random, ignoring priorities, and every so often something sets them off.",
 				3f * CYCLE, true,
 				new AttributeModifier("Learning", -5f, "Mad Hatter"));
 			Add(db, FIZZY, "Fizzy", "This Duplicant drank liquid carbon dioxide. Like a soda, only worse.",

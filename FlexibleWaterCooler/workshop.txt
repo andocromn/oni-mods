@@ -40,7 +40,7 @@ Some liquids are worth the risk. They still scald or freeze, but don't cause vom
 [*][b]Super coolant:[/b] cold damage as usual, then after 10 seconds Super-Frostproof: no cold damage at all for a cycle.
 [*][b]Molten lead:[/b] Lead Poisoning, -10 science for 10 cycles, but Lead-Lined for 1 cycle: full radiation resistance.
 [*][b]Molten gold:[/b] Gilded, +50 decor for a cycle.
-[*][b]Mercury:[/b] Mad Hatter. -5 science and random stress spikes for 3 cycles.
+[*][b]Mercury:[/b] Mad Hatter for 3 cycles. -5 science, random stress spikes, and they ignore your priorities, picking errands at random. Needs and emergencies still come first.
 [*][b]Liquid carbon dioxide:[/b] Fizzy, +1 morale for half a cycle. Like a soda, only worse.
 [*][b]Liquid sulfur:[/b] Rotten Breath, -25 decor for a cycle.
 [*][b]Liquid phosphorus:[/b] Phosphorescent. A soft glow for a cycle, no radiation.
