@@ -14,7 +14,8 @@ namespace FlexibleWaterCooler
 			return effects != null && effects.HasEffect(effect);
 		}
 
-		public static bool Chlorinated(GameObject duplicant) => Has(duplicant, DrinkEffects.CHLORINATED);
+		/// <summary>Chlorinated from the cooler, or Disinfected from a chlorine soda.</summary>
+		public static bool Chlorinated(GameObject duplicant) => Has(duplicant, DrinkEffects.CHLORINATED) || Has(duplicant, DrinkEffects.DISINFECTED);
 
 		/// <summary>Standing in magma with Magma Skin.</summary>
 		public static bool InMagmaWithSkin(GameObject duplicant)

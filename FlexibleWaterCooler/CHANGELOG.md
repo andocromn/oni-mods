@@ -22,6 +22,9 @@ First release.
   - Phyto oil: vomiting, slimelung and Diarrhea (bladder fills much faster, slower toilet use and Flatulence, for half a cycle).
   - Crude oil and petroleum: vomiting, Diarrhea and Drank Something Awful.
   - Fish milk: the milk effect.
+  - Naphtha: vomiting, Diarrhea and Drank Something Awful, like petroleum.
+  - Mucus: vomiting and slimelung, with slimelung germs in the vomit.
+  - Latex: Sticky Mouth.
   - Liquid nuclear waste and liquid uranium: 350 rads, enough for major radiation sickness and its vomiting, plus Drank Something Awful so they don't come back for more. For a cycle the drinker also glows like a Glow Stick duplicant: light, a radiation aura and the trait's radiation resistance. Without radiation in the game, it counts as "anything else".
   - Anything else: vomiting and Drank Something Awful.
 - Some exotic liquids give buffs, often with a price. They still scald or freeze, but don't cause vomiting:
@@ -38,6 +41,8 @@ First release.
   - Liquid carbon dioxide: Fizzy, +1 morale for half a cycle.
   - Liquid sulfur: Rotten Breath, -25 decor for 1 cycle.
   - Liquid phosphorus: Phosphorescent, a soft light for 1 cycle.
+  - Visco-gel: Plugged Up, no bladder need for 1 cycle, then Diarrhea when it wears off.
+  - Biodiesel: Greased Lightning, +3 athletics for half a cycle, then Diarrhea when it wears off.
   - While a buff lasts (Lead-Lined, for lead), the duplicant won't use a Water Cooler. Steel, magma, iron and hydrogen are the exception: drinking again restarts the buff, so a duplicant who keeps drinking it every cycle never takes the held-back hit.
 - Vomit is the usual polluted water plus the drink itself, both full of food poisoning germs (slimelung germs for phyto oil).
 - Drank Something Awful lasts 3 cycles: about 20% extra stress in total and -3 athletics. Until it wears off, the duplicant won't use any Water Cooler, either to drink or to cool down.
@@ -45,4 +50,5 @@ First release.
 - The cooler's Refreshing Touch (heat resistance) only comes from a drink under 35 °C that doesn't cause vomiting or Drank Something Awful. Overheated duplicants won't use a cooler as a cooling station while it holds anything else.
 - Germs in the liquid still infect duplicants as in vanilla.
 - Bionic duplicants are unaffected by drink effects.
+- With Flexible Soda Fountain installed, sodas made from other liquids carry the same effects as those liquids from the cooler, and sodas made with hydrogen, oxygen, polluted oxygen, natural gas, chlorine or sour gas give their own effects (see that mod's page).
 - Requires game build 766087 or later.

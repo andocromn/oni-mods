@@ -51,6 +51,24 @@ namespace FlexibleWaterCooler
 		public const string FIZZY = "FlexibleWaterCooler_Fizzy";
 		public const string ROTTEN_BREATH = "FlexibleWaterCooler_RottenBreath";
 		public const string PHOSPHORESCENT = "FlexibleWaterCooler_Phosphorescent";
+		public const string PLUGGED_UP = "FlexibleWaterCooler_PluggedUp";
+		public const string GREASED = "FlexibleWaterCooler_GreasedLightning";
+
+		// Sodas made with something other than carbon dioxide (Flexible Soda Fountain, see DrinkApi).
+		public const string FLOATY = "FlexibleWaterCooler_Floaty";
+		public const string OXYGEN_BAR = "FlexibleWaterCooler_OxygenBar";
+		public const string FLAT_SODA = "FlexibleWaterCooler_FlatSoda";
+		public const string GASSY = "FlexibleWaterCooler_Gassy";
+		public const string DISINFECTED = "FlexibleWaterCooler_Disinfected";
+		public const string SOUR_BREATH = "FlexibleWaterCooler_SourBreath";
+
+		/// <summary>Effects that hand over to another when they wear off.</summary>
+		public static readonly KeyValuePair<string, string>[] Handovers =
+		{
+			new KeyValuePair<string, string>(SUPER_CHILL, FROSTPROOF),
+			new KeyValuePair<string, string>(PLUGGED_UP, DIARRHEA),
+			new KeyValuePair<string, string>(GREASED, DIARRHEA),
+		};
 
 		public const float STEEL_PAYBACK_DAMAGE = 90f;
 		/// <summary>Iron Dupe: heat doesn't hurt below this, 1000 °C. Vanilla's limit is 345 K.</summary>
@@ -72,6 +90,7 @@ namespace FlexibleWaterCooler
 		{
 			POISONED, DEEP_LUNGS, CHLORINATED, SUPER_CHILL,
 			FROSTPROOF, LEAD_LINED, GILDED, MAD_HATTER, FIZZY, ROTTEN_BREATH, PHOSPHORESCENT,
+			PLUGGED_UP, GREASED,
 		};
 
 		public const string FOOD_GERMS = "FoodPoisoning"; // Disease ids
@@ -137,6 +156,26 @@ namespace FlexibleWaterCooler
 			{ SimHashes.LiquidCarbonDioxide, new DrinkOutcome { Effects = new[] { FIZZY } } },
 			{ SimHashes.LiquidSulfur, new DrinkOutcome { Effects = new[] { ROTTEN_BREATH } } },
 			{ SimHashes.LiquidPhosphorus, new DrinkOutcome { Effects = new[] { PHOSPHORESCENT } } },
+			{ SimHashes.ViscoGel, new DrinkOutcome { Effects = new[] { PLUGGED_UP } } }, // Diarrhea follows when it ends
+			{ SimHashes.RefinedLipid, new DrinkOutcome { Effects = new[] { GREASED } } }, // Biodiesel; Diarrhea follows when it ends
+			{ SimHashes.Naphtha, new DrinkOutcome { Vomit = true, Effects = new[] { DIARRHEA, POISONED } } }, // Like petroleum
+			{ SimHashes.Mucus, new DrinkOutcome { Vomit = true, Sickness = SlimeSickness.ID, Germs = SLIME_GERMS } },
+			{ SimHashes.Latex, new DrinkOutcome { Effects = new[] { STICKY_MOUTH } } },
+		};
+
+		/// <summary>
+		/// What the gas in a soda adds. Carbon dioxide is the vanilla soda, with nothing extra.
+		/// Any other gas never reaches a duplicant: the fountain refuses it (see Flexible Soda Fountain).
+		/// </summary>
+		public static readonly Dictionary<SimHashes, DrinkOutcome> SodaGases = new Dictionary<SimHashes, DrinkOutcome>
+		{
+			{ SimHashes.CarbonDioxide, DrinkOutcome.Nothing },
+			{ SimHashes.Hydrogen, new DrinkOutcome { Effects = new[] { FLOATY } } },
+			{ SimHashes.Oxygen, new DrinkOutcome { Effects = new[] { OXYGEN_BAR } } },
+			{ SimHashes.ContaminatedOxygen, new DrinkOutcome { Effects = new[] { FLAT_SODA } } },
+			{ SimHashes.Methane, new DrinkOutcome { Effects = new[] { GASSY } } }, // Natural gas
+			{ SimHashes.ChlorineGas, new DrinkOutcome { Effects = new[] { DISINFECTED } } },
+			{ SimHashes.SourGas, new DrinkOutcome { Vomit = true, Effects = new[] { SOUR_BREATH } } },
 		};
 
 		private static readonly DrinkOutcome unfit = new DrinkOutcome { Vomit = true, Effects = new[] { POISONED } };
@@ -246,6 +285,30 @@ namespace FlexibleWaterCooler
 			Add(db, PHOSPHORESCENT, "Phosphorescent", "This Duplicant drank liquid phosphorus and gives off a soft light.",
 				CYCLE, false,
 				new AttributeModifier("Luminescence", 300f, "Phosphorescent"));
+			Add(db, PLUGGED_UP, "Plugged Up", "This Duplicant drank visco-gel and doesn't need the bathroom at all. It won't last, and when it lets go, it all lets go.",
+				CYCLE, false,
+				new AttributeModifier("BladderDelta", -1f, "Plugged Up", true));
+			Add(db, GREASED, "Greased Lightning", "This Duplicant drank biodiesel and is running on it. Their stomach will have something to say about it later.",
+				CYCLE / 2f, false,
+				new AttributeModifier("Athletics", 3f, "Greased Lightning"));
+
+			Add(db, FLOATY, "Floaty", "This Duplicant drank a hydrogen soda and can fly as if wearing a Jet Suit for a minute, no fuel needed. If it wears off mid-air, down they come.",
+				60f, false);
+			Add(db, OXYGEN_BAR, "Oxygen Bar", "This Duplicant drank an oxygen soda. Brisk, and they breathe half as much for a while.",
+				120f, false,
+				new AttributeModifier("Athletics", 2f, "Oxygen Bar"),
+				new AttributeModifier("AirConsumptionRate", -0.5f, "Oxygen Bar", true));
+			Add(db, FLAT_SODA, "Flat Soda", "This Duplicant drank a soda made with polluted oxygen. It tasted stale.",
+				CYCLE / 2f, true,
+				new AttributeModifier("QualityOfLife", -1f, "Flat Soda"));
+			// The Flatulence trait comes along while it lasts (see DrinkAftereffects).
+			Add(db, GASSY, "Gassy", "This Duplicant drank a natural gas soda and is passing it back out. Stand upwind.",
+				CYCLE / 2f, true);
+			Add(db, DISINFECTED, "Disinfected", "This Duplicant drank a chlorine soda. Nothing that comes out of them carries food poisoning germs, but it tasted like a swimming pool.",
+				CYCLE / 2f, false,
+				new AttributeModifier("QualityOfLife", -1f, "Disinfected"));
+			Add(db, SOUR_BREATH, "Rotten Breath", "This Duplicant drank a sour gas soda and nobody wants to stand near them. " + ROTTEN_BREATH_DECOR + " decor.",
+				CYCLE / 2f, true);
 		}
 
 		/// <summary>
@@ -282,9 +345,7 @@ namespace FlexibleWaterCooler
 				return;
 			}
 
-			// Bionic duplicants neither get sick nor vomit.
-			MinionIdentity identity = duplicant.GetComponent<MinionIdentity>();
-			if (identity != null && identity.model == BionicMinionConfig.MODEL)
+			if (IsBionic(duplicant))
 			{
 				return;
 			}
@@ -296,7 +357,43 @@ namespace FlexibleWaterCooler
 				outcome = unfit;
 			}
 			Effects effects = duplicant.GetComponent<Effects>();
+			ApplyOutcome(duplicant, effects, outcome, element, mass);
+			duplicant.GetComponent<DrinkAftereffects>()?.Refresh();
+			ApplyTemperature(duplicant, effects, element, temperature);
+		}
 
+		/// <summary>
+		/// A soda from Flexible Soda Fountain: the liquid counts the same as from the cooler, and
+		/// the gas adds its own effect from <see cref="SodaGases"/>. Only one vomit per soda.
+		/// </summary>
+		public static void ApplySoda(GameObject duplicant, SimHashes liquid, float liquidTemperature, float liquidMass, SimHashes gas)
+		{
+			if (duplicant == null || IsBionic(duplicant))
+			{
+				return;
+			}
+			Apply(duplicant, liquid, liquidTemperature, liquidMass);
+			if (SodaGases.TryGetValue(gas, out DrinkOutcome outcome) && outcome != DrinkOutcome.Nothing)
+			{
+				if (outcome.Vomit && For(liquid).Vomit)
+				{
+					outcome = new DrinkOutcome { Effects = outcome.Effects };
+				}
+				// The gas itself doesn't come back up: no mass, only the usual polluted water.
+				ApplyOutcome(duplicant, duplicant.GetComponent<Effects>(), outcome, gas, 0f);
+				duplicant.GetComponent<DrinkAftereffects>()?.Refresh();
+			}
+		}
+
+		/// <summary>Bionic duplicants neither get sick nor vomit.</summary>
+		private static bool IsBionic(GameObject duplicant)
+		{
+			MinionIdentity identity = duplicant.GetComponent<MinionIdentity>();
+			return identity != null && identity.model == BionicMinionConfig.MODEL;
+		}
+
+		private static void ApplyOutcome(GameObject duplicant, Effects effects, DrinkOutcome outcome, SimHashes element, float mass)
+		{
 			if (effects != null)
 			{
 				foreach (string id in outcome.Effects)
@@ -326,9 +423,6 @@ namespace FlexibleWaterCooler
 			{
 				Vomit(duplicant, new VomitContents { Element = element, Mass = mass, Germs = outcome.Germs });
 			}
-
-			duplicant.GetComponent<DrinkAftereffects>()?.Refresh();
-			ApplyTemperature(duplicant, effects, element, temperature);
 		}
 
 		private static void ApplyTemperature(GameObject duplicant, Effects effects, SimHashes element, float temperature)

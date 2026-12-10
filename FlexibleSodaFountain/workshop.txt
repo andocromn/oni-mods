@@ -1,6 +1,8 @@
 [h1]Flexible Soda Fountain[/h1]
 The Soda Fountain gets a gas input for carbon dioxide, so you can pipe in both of its ingredients. [b]Pipes are optional:[/b] whichever ingredient has no pipe connected, carbon dioxide or water, duplicants still deliver by hand.
 
+Add [b]Flexible Water Cooler[/b] and the fountain makes sodas from other gases and liquids too. A hydrogen soda lets them fly for a minute.
+
 [b]Current version: 1.0.0[/b] (requires game build 766087 or later)
 
 [hr][/hr]
@@ -26,7 +28,20 @@ The tricky part is keeping hand delivery working too. Normally a building with a
 [*][b]No more needless shutdowns.[/b] Normally the fountain switches off whenever its water pipe is briefly empty, even with water still in its tank. Now it keeps serving from the tank.
 [/list]
 
-Any gas other than carbon dioxide that reaches the CO2 input is dumped out of the fountain and damages it, like any building fed the wrong element. Filter the pipe if it carries anything else.
+Any gas other than carbon dioxide that reaches the CO2 input is dumped out of the fountain and damages it, like any building fed the wrong element. The same goes for any liquid other than water at the water input. Filter the pipes if they carry anything else. With Flexible Water Cooler installed, more gases and liquids are accepted, as below.
+
+[h2]Sodas with Flexible Water Cooler[/h2]
+If you also use [b]Flexible Water Cooler[/b], the fountain makes sodas from more than water and CO2, and duplicants feel the effects. Hand delivery still brings water and CO2; anything else has to be piped in.
+[list]
+[*][b]Liquid:[/b] any liquid that is still liquid at 20 °C can replace the water: polluted water, brine, ethanol, nectar, milk, oils, visco-gel, mercury, super coolant and so on. Each soda has the same effects as drinking that liquid from a Flexible Water Cooler, including scalds and brain freeze if it's too hot or cold. Sap and resin freeze at exactly 20 °C, so they don't count.
+[*][b]Hydrogen:[/b] Floaty. They fly as if wearing a Jet Suit for 60 seconds, no fuel needed. If it wears off mid-air, down they come.
+[*][b]Oxygen:[/b] Oxygen Bar. +2 athletics and half the oxygen use for 2 minutes.
+[*][b]Polluted oxygen:[/b] Flat Soda, -1 morale for half a cycle. Slimelung germs in the gas still infect them.
+[*][b]Natural gas:[/b] Gassy. They pass natural gas like a Flatulent duplicant for half a cycle.
+[*][b]Chlorine:[/b] Disinfected. Nothing that comes out of them carries food poisoning germs for half a cycle, but -1 morale: it tastes like a swimming pool.
+[*][b]Sour gas:[/b] vomiting and Rotten Breath, -25 decor for half a cycle.
+[/list]
+Any other gas, or a liquid that would freeze or boil at 20 °C, is still dumped and damages the fountain. When the fountain holds several gases or liquids, each soda uses the one it holds the most of.
 
 [hr][/hr]
 
@@ -36,12 +51,15 @@ Any gas other than carbon dioxide that reaches the CO2 input is dumped out of th
 [*]Works on existing saves. Fountains you've already built get the new input when the game loads.
 [*]Uses the fountain's normal amounts: 4 kg of CO2 storage, 20 kg of water storage, 5 kg of water per drink.
 [*]Removing it from a save should be safe, since it saves nothing of its own. Fountains go back to normal: the CO2 input disappears, any gas pipe on it is left unconnected, and the fountain needs a water pipe again.
+[*]Optional: Flexible Water Cooler, for sodas made from other gases and liquids. Without it, the fountain takes only water and CO2.
 [*]Conflicts with other mods that change the Soda Fountain's inputs, such as Drink Buildings Tweaked. Don't use both.
 [/list]
 
 [h2]Known issues[/h2]
 [list]
 [*]When the water pipe is connected but runs dry, the fountain no longer shows a "pipe empty" warning. It keeps serving from its tank and goes idle once the tank is empty.
+[*]With Flexible Water Cooler, even a plain water soda follows the cooler's temperature rules: water above 60 °C scalds. Vanilla ignores the water's temperature.
+[*]The fountain's info panel still lists water and carbon dioxide as its ingredients, whatever it's using.
 [/list]
 
 [hr][/hr]

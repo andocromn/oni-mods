@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace FlexibleSodaFountain
@@ -19,6 +20,10 @@ namespace FlexibleSodaFountain
 		private ManualDeliveryKG co2Delivery;
 		private RequireInputs requireInputs;
 		private int connectionChangedHandle = -1;
+		private ConduitConsumer[] consumers = new ConduitConsumer[0];
+
+		/// <summary>Every soda fountain's pipe consumers, for <see cref="ConduitConsumer_Consume_Patch"/>.</summary>
+		public static readonly HashSet<ConduitConsumer> Consumers = new HashSet<ConduitConsumer>();
 
 		public bool HasSecondaryConduitType(ConduitType type)
 		{
@@ -41,6 +46,12 @@ namespace FlexibleSodaFountain
 			// Register the port as a sink so gas in the pipe network actually flows towards it.
 			co2NetworkItem = new FlowUtilityNetwork.NetworkItem(Ports.CO2Input.conduitType, Endpoint.Sink, co2Cell, gameObject);
 			Conduit.GetNetworkManager(Ports.CO2Input.conduitType).AddToNetworks(co2Cell, co2NetworkItem, true);
+
+			consumers = GetComponents<ConduitConsumer>();
+			foreach (ConduitConsumer consumer in consumers)
+			{
+				Consumers.Add(consumer);
+			}
 
 			foreach (ManualDeliveryKG delivery in GetComponents<ManualDeliveryKG>())
 			{
@@ -77,6 +88,10 @@ namespace FlexibleSodaFountain
 			if (co2NetworkItem != null)
 			{
 				Conduit.GetNetworkManager(Ports.CO2Input.conduitType).RemoveFromNetworks(co2Cell, co2NetworkItem, true);
+			}
+			foreach (ConduitConsumer consumer in consumers)
+			{
+				Consumers.Remove(consumer);
 			}
 			base.OnCleanUp();
 		}

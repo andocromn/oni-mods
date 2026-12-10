@@ -11,6 +11,12 @@ namespace FlexibleSodaFountain
 			base.OnLoad(harmony);
 			Debug.Log("[FlexibleSodaFountain] Loaded");
 		}
+
+		public override void OnAllModsLoaded(Harmony harmony, System.Collections.Generic.IReadOnlyList<KMod.Mod> mods)
+		{
+			base.OnAllModsLoaded(harmony, mods);
+			DrinkLibrary.Find();
+		}
 	}
 
 	public static class Ports

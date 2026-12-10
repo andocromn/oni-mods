@@ -11,22 +11,24 @@ namespace FlexibleWaterCooler
 	/// a second and again right after each drink:
 	/// <list type="bullet">
 	/// <item>Lends a trait's component while an effect lasts: Glowing gives Glow Stick, Diarrhea
-	/// gives Flatulence. Duplicants who have the trait already are left alone.</item>
-	/// <item>Lighter Than Air: flight, granted the way a Jet Suit grants it.</item>
+	/// and Gassy give Flatulence. Duplicants who have the trait already are left alone.</item>
+	/// <item>Lighter Than Air and Floaty: flight, granted the way a Jet Suit grants it.</item>
 	/// <item>Gilded and Rotten Breath: the duplicant's own decor.</item>
 	/// <item>Dupe of Steel, Magma Skin and Iron Dupe: the burn held back at drinking time lands
 	/// when the buff ends.</item>
-	/// <item>Chilled to the Core turns into Super-Frostproof when it ends.</item>
+	/// <item>Effects that hand over when they end (<see cref="DrinkEffects.Handovers"/>):
+	/// Chilled to the Core to Super-Frostproof, Plugged Up and Greased Lightning to Diarrhea.</item>
 	/// <item>Mad Hatter: random stress spikes.</item>
 	/// </list>
 	/// Effects are saved with the duplicant, so all of this resumes after loading.
 	/// </summary>
 	public class DrinkAftereffects : KMonoBehaviour, ISim1000ms
 	{
-		private static readonly KeyValuePair<string, Type>[] lentTraits =
+		/// <summary>Trait components lent while any of the listed effects lasts.</summary>
+		private static readonly KeyValuePair<Type, string[]>[] lentTraits =
 		{
-			new KeyValuePair<string, Type>(DrinkEffects.GLOWING, typeof(GlowStick)),
-			new KeyValuePair<string, Type>(DrinkEffects.DIARRHEA, typeof(Flatulence)),
+			new KeyValuePair<Type, string[]>(typeof(GlowStick), new[] { DrinkEffects.GLOWING }),
+			new KeyValuePair<Type, string[]>(typeof(Flatulence), new[] { DrinkEffects.DIARRHEA, DrinkEffects.GASSY }),
 		};
 
 		private static readonly AttributeModifier gildedDecor =
@@ -69,7 +71,7 @@ namespace FlexibleWaterCooler
 		private bool flightGranted;
 		private bool hoverAnimAdded;
 		private readonly HashSet<string> hitsPending = new HashSet<string>();
-		private bool wasChilled;
+		private readonly HashSet<string> handoversPending = new HashSet<string>();
 		private bool started;
 
 		protected override void OnSpawn()
@@ -105,14 +107,20 @@ namespace FlexibleWaterCooler
 				return;
 			}
 
-			foreach (KeyValuePair<string, Type> pair in lentTraits)
+			foreach (KeyValuePair<Type, string[]> pair in lentTraits)
 			{
-				LendTrait(pair.Value, effects.HasEffect(pair.Key));
+				bool any = false;
+				foreach (string effect in pair.Value)
+				{
+					any |= effects.HasEffect(effect);
+				}
+				LendTrait(pair.Key, any);
 			}
 
 			SetDecor(ref gildedApplied, gildedDecor, effects.HasEffect(DrinkEffects.GILDED));
-			SetDecor(ref rottenBreathApplied, rottenBreathDecor, effects.HasEffect(DrinkEffects.ROTTEN_BREATH));
-			Flight(effects.HasEffect(DrinkEffects.HYDROGEN_FLIGHT));
+			SetDecor(ref rottenBreathApplied, rottenBreathDecor,
+				effects.HasEffect(DrinkEffects.ROTTEN_BREATH) || effects.HasEffect(DrinkEffects.SOUR_BREATH));
+			Flight(effects.HasEffect(DrinkEffects.HYDROGEN_FLIGHT) || effects.HasEffect(DrinkEffects.FLOATY));
 
 			// Effects that hand over to something else when they end. On the first check after
 			// spawning there is no "before", so nothing is handed over.
@@ -135,12 +143,19 @@ namespace FlexibleWaterCooler
 				}
 			}
 
-			bool chilled = effects.HasEffect(DrinkEffects.SUPER_CHILL);
-			if (started && wasChilled && !chilled && !effects.HasEffect(DrinkEffects.FROSTPROOF))
+			// Chilled to the Core turns into Super-Frostproof; Plugged Up and Greased Lightning into
+			// Diarrhea. Not if the next effect is already running.
+			foreach (KeyValuePair<string, string> handover in DrinkEffects.Handovers)
 			{
-				effects.Add(DrinkEffects.FROSTPROOF, true);
+				if (effects.HasEffect(handover.Key))
+				{
+					handoversPending.Add(handover.Key);
+				}
+				else if (handoversPending.Remove(handover.Key) && started && !effects.HasEffect(handover.Value))
+				{
+					effects.Add(handover.Value, true);
+				}
 			}
-			wasChilled = chilled;
 
 			started = true;
 		}

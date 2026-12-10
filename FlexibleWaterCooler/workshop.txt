@@ -25,7 +25,9 @@ The Water Cooler gets a liquid input. Pipe in whatever you like, and your duplic
 [*][b]Sap:[/b] Sugar Rush and Sticky Mouth, -2 morale for half a cycle.
 [*][b]Resin:[/b] Sticky Mouth.
 [*][b]Phyto oil:[/b] vomiting, slimelung and Diarrhea. Their bladder fills much faster, toilet visits take longer and they pass natural gas like a Flatulent duplicant, for half a cycle.
-[*][b]Crude oil, petroleum:[/b] vomiting, Diarrhea and Drank Something Awful.
+[*][b]Crude oil, petroleum, naphtha:[/b] vomiting, Diarrhea and Drank Something Awful.
+[*][b]Mucus:[/b] vomiting and slimelung.
+[*][b]Latex:[/b] Sticky Mouth.
 [*][b]Fish milk:[/b] the milk effect.
 [*][b]Liquid nuclear waste, liquid uranium:[/b] 350 rads per drink, enough for major radiation sickness and the vomiting that comes with it, plus Drank Something Awful so they don't come back for seconds. For a cycle they also glow like a Glow Stick duplicant, lighting up and irradiating everything around them. In games without radiation it counts as anything else, below.
 [*][b]Anything else[/b] (naphtha, molten copper, molten glass...): vomiting and Drank Something Awful.
@@ -47,6 +49,8 @@ Some liquids are worth the risk. They still scald or freeze, but don't cause vom
 [*][b]Liquid carbon dioxide:[/b] Fizzy, +1 morale for half a cycle. Like a soda, only worse.
 [*][b]Liquid sulfur:[/b] Rotten Breath, -25 decor for a cycle.
 [*][b]Liquid phosphorus:[/b] Phosphorescent. A soft glow for a cycle, no radiation.
+[*][b]Visco-gel:[/b] Plugged Up. No bladder need for a cycle, then Diarrhea when it lets go.
+[*][b]Biodiesel:[/b] Greased Lightning, +3 athletics for half a cycle, then Diarrhea.
 [/list]
 While a buff lasts (for lead, while Lead-Lined lasts), the duplicant won't use a Water Cooler. Steel, magma, iron and hydrogen are the exception: each buff lasts a cycle and a half and drinking again restarts it, so a duplicant who keeps it up never pays the price. Miss a day and it all catches up with them.
 
@@ -54,6 +58,8 @@ While a buff lasts (for lead, while Lead-Lined lasts), the duplicant won't use a
 [b]Drank Something Awful[/b] lasts 3 cycles: about 20% extra stress in total and -3 athletics. Until it wears off, the duplicant won't go near a Water Cooler, either to drink or to cool down, so they have time to recover.
 [b]Refreshing Touch[/b], the cooler's heat resistance, only comes from a drink under 35 °C that doesn't make them sick. Overheated duplicants won't use a cooler as a cooling station while it holds anything else.
 Germs in the liquid still infect duplicants, as in vanilla. Bionic duplicants are not affected.
+
+[b]With Flexible Soda Fountain:[/b] sodas made from other liquids have the same effects as those liquids here, and sodas made with other gases have effects of their own. See that mod's page.
 
 [hr][/hr]
 
