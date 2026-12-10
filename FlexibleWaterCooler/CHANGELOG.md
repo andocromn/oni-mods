@@ -48,7 +48,7 @@ First release.
 - Drank Something Awful lasts 3 cycles: about 20% extra stress in total and -3 athletics. Until it wears off, the duplicant won't use any Water Cooler, either to drink or to cool down.
 - Drinks above 60 °C scald and drinks below -10 °C cause brain freeze, with 1 HP of damage per 10 °C beyond the limit, up to 50 HP.
 - The cooler's Refreshing Touch (heat resistance) only comes from a drink under 35 °C that doesn't cause vomiting or Drank Something Awful. Overheated duplicants won't use a cooler as a cooling station while it holds anything else.
-- Germs in the liquid still infect duplicants as in vanilla.
+- Germs in the liquid still infect duplicants as in vanilla. Only food poisoning spreads by drinking; slimelung and zombie spores in a drink do nothing.
 - Bionic duplicants are unaffected by drink effects.
 - With Flexible Soda Fountain installed, sodas made from other liquids carry the same effects as those liquids from the cooler, and sodas made with hydrogen, oxygen, polluted oxygen, natural gas, chlorine or sour gas give their own effects (see that mod's page).
 - Requires game build 766087 or later.
