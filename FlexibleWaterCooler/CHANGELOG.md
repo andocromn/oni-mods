@@ -12,6 +12,7 @@ First release.
   - Water, milk and ink: unchanged.
   - Polluted water: vomiting and food poisoning.
   - Salt water and brine: Thirsty.
+  - Molten salt: Thirsty. At 801 °C or more it also scalds for the full 50 HP.
   - Murky brine: vomiting, food poisoning and Thirsty.
   - Ethanol: Tipsy (+2 morale, -3 athletics for half a cycle).
   - Nectar: Sugar Rush (+2 athletics for half a cycle).

@@ -17,6 +17,7 @@ The Water Cooler gets a liquid input. Pipe in whatever you like, and your duplic
 [*][b]Water, milk, ink:[/b] same as vanilla.
 [*][b]Polluted water:[/b] vomiting and food poisoning.
 [*][b]Salt water, brine:[/b] Thirsty.
+[*][b]Molten salt:[/b] Thirsty, and a 50 HP scald, since it's at least 801 °C.
 [*][b]Murky brine:[/b] vomiting, food poisoning and Thirsty.
 [*][b]Ethanol:[/b] Tipsy, +2 morale and -3 athletics for half a cycle.
 [*][b]Nectar:[/b] Sugar Rush, +2 athletics for half a cycle.

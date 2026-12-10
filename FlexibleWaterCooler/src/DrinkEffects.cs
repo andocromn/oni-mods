@@ -103,6 +103,7 @@ namespace FlexibleWaterCooler
 			{ SimHashes.DirtyWater, new DrinkOutcome { Vomit = true, Sickness = FoodSickness.ID } },
 			{ SimHashes.SaltWater, new DrinkOutcome { Effects = new[] { THIRSTY } } },
 			{ SimHashes.Brine, new DrinkOutcome { Effects = new[] { THIRSTY } } },
+			{ SimHashes.MoltenSalt, new DrinkOutcome { Effects = new[] { THIRSTY } } }, // Scalds as well, being at least 801 °C
 			{ SimHashes.MurkyBrine, new DrinkOutcome { Vomit = true, Sickness = FoodSickness.ID, Effects = new[] { THIRSTY } } },
 			{ SimHashes.FishMilk, new DrinkOutcome { Effects = new[] { MILK } } },
 			{ SimHashes.SugarWater, new DrinkOutcome { Effects = new[] { SUGAR_RUSH } } }, // Nectar
