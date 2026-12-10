@@ -35,16 +35,31 @@ namespace FlexibleWaterCooler
 			new AttributeModifier("Decor", DrinkEffects.ROTTEN_BREATH_DECOR, "Rotten Breath");
 
 		/// <summary>
-		/// Buffs whose burn is held back until they end, and how much it is. Magma and molten
-		/// iron are always far past the scald limit, so theirs is the maximum; steel's is its
-		/// bigger payback.
+		/// Buffs whose burn (or chill) is held back until they end, and how much it is. Magma,
+		/// molten iron and liquid hydrogen are always far past the limit, so theirs is the maximum;
+		/// steel's is its bigger payback.
 		/// </summary>
-		private static readonly KeyValuePair<string, float>[] delayedBurns =
+		private static readonly DelayedHit[] delayedHits =
 		{
-			new KeyValuePair<string, float>(DrinkEffects.STEEL, DrinkEffects.STEEL_PAYBACK_DAMAGE),
-			new KeyValuePair<string, float>(DrinkEffects.MAGMA_WALKER, DrinkEffects.MAX_TEMPERATURE_DAMAGE),
-			new KeyValuePair<string, float>(DrinkEffects.IRON_DUPE, DrinkEffects.MAX_TEMPERATURE_DAMAGE),
+			new DelayedHit(DrinkEffects.STEEL, DrinkEffects.SCALDED, DrinkEffects.STEEL_PAYBACK_DAMAGE),
+			new DelayedHit(DrinkEffects.MAGMA_WALKER, DrinkEffects.SCALDED, DrinkEffects.MAX_TEMPERATURE_DAMAGE),
+			new DelayedHit(DrinkEffects.IRON_DUPE, DrinkEffects.SCALDED, DrinkEffects.MAX_TEMPERATURE_DAMAGE),
+			new DelayedHit(DrinkEffects.HYDROGEN_FLIGHT, DrinkEffects.BRAIN_FREEZE, DrinkEffects.MAX_TEMPERATURE_DAMAGE),
 		};
+
+		private struct DelayedHit
+		{
+			public readonly string Buff;
+			public readonly string Debuff;
+			public readonly float Damage;
+
+			public DelayedHit(string buff, string debuff, float damage)
+			{
+				Buff = buff;
+				Debuff = debuff;
+				Damage = damage;
+			}
+		}
 
 		private const string HOVER_ANIM = "anim_loco_hover_kanim";
 
@@ -53,7 +68,7 @@ namespace FlexibleWaterCooler
 		private bool rottenBreathApplied;
 		private bool flightGranted;
 		private bool hoverAnimAdded;
-		private readonly HashSet<string> burnsPending = new HashSet<string>();
+		private readonly HashSet<string> hitsPending = new HashSet<string>();
 		private bool wasChilled;
 		private bool started;
 
@@ -101,17 +116,22 @@ namespace FlexibleWaterCooler
 
 			// Effects that hand over to something else when they end. On the first check after
 			// spawning there is no "before", so nothing is handed over.
-			foreach (KeyValuePair<string, float> burn in delayedBurns)
+			foreach (DelayedHit hit in delayedHits)
 			{
-				bool active = effects.HasEffect(burn.Key);
+				bool active = effects.HasEffect(hit.Buff);
 				if (active)
 				{
-					burnsPending.Add(burn.Key);
+					hitsPending.Add(hit.Buff);
 				}
-				else if (burnsPending.Remove(burn.Key) && started)
+				else if (hitsPending.Remove(hit.Buff) && started)
 				{
-					effects.Add(DrinkEffects.SCALDED, true);
-					GetComponent<Health>()?.Damage(burn.Value);
+					// Super-Frostproof covers the cold, as it does for any cold drink.
+					if (hit.Debuff == DrinkEffects.BRAIN_FREEZE && effects.HasEffect(DrinkEffects.FROSTPROOF))
+					{
+						continue;
+					}
+					effects.Add(hit.Debuff, true);
+					GetComponent<Health>()?.Damage(hit.Damage);
 				}
 			}
 

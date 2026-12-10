@@ -65,11 +65,12 @@ namespace FlexibleWaterCooler
 		/// <summary>
 		/// While a duplicant has any of these, they won't use a Water Cooler (see AvoidCooler), so
 		/// they can't drink the same thing again and again. Lead Poisoning is left out: it lasts
-		/// 10 cycles, and the lead drinker stays away for the cycle Lead-Lined lasts.
+		/// 10 cycles, and the lead drinker stays away for the cycle Lead-Lined lasts. Steel, magma,
+		/// iron and hydrogen are left out too: drinking again keeps the buff going.
 		/// </summary>
 		public static readonly HashSet<string> AvoidCoolerWhile = new HashSet<string>
 		{
-			POISONED, DEEP_LUNGS, HYDROGEN_FLIGHT, CHLORINATED, STEEL, MAGMA_WALKER, IRON_DUPE, SUPER_CHILL,
+			POISONED, DEEP_LUNGS, CHLORINATED, SUPER_CHILL,
 			FROSTPROOF, LEAD_LINED, GILDED, MAD_HATTER, FIZZY, ROTTEN_BREATH, PHOSPHORESCENT,
 		};
 
@@ -79,6 +80,10 @@ namespace FlexibleWaterCooler
 		public const int VOMIT_GERMS_PER_KG = 100000;
 
 		private const float CYCLE = 600f;
+
+		// Steel, magma, iron and hydrogen buffs: a little over a cycle, so a duplicant who drinks it
+		// again every day stays buffed and never takes the held-back hit.
+		public const float HABIT_BUFF = 1.1f * CYCLE;
 
 		// Drinks hotter or colder than this hurt; damage grows with the difference.
 		public const float SCALD_ABOVE_K = 333.15f; // 60 °C
@@ -204,17 +209,17 @@ namespace FlexibleWaterCooler
 			Add(db, DEEP_LUNGS, "Deep Diver's Lungs", "This Duplicant drank liquid oxygen and breathes half as much as usual.",
 				CYCLE, false,
 				new AttributeModifier("AirConsumptionRate", -0.5f, "Deep Diver's Lungs", true));
-			Add(db, HYDROGEN_FLIGHT, "Lighter Than Air", "This Duplicant drank liquid hydrogen and can fly as if wearing a Jet Suit, no fuel needed.",
-				CYCLE / 2f, false);
+			Add(db, HYDROGEN_FLIGHT, "Lighter Than Air", "This Duplicant drank liquid hydrogen and can fly as if wearing a Jet Suit, no fuel needed. When it wears off, the cold catches up with them.",
+				HABIT_BUFF, false);
 			Add(db, CHLORINATED, "Chlorinated", "This Duplicant drank liquid chlorine. Nothing that comes out of them carries food poisoning germs.",
 				3f * CYCLE, false);
 			Add(db, STEEL, "Dupe of Steel", "This Duplicant drank molten steel and can't be burned. When it wears off, they take " + STEEL_PAYBACK_DAMAGE + " damage all at once.",
-				CYCLE / 2f, false,
+				HABIT_BUFF, false,
 				new AttributeModifier("ScaldingThreshold", 10000f, "Dupe of Steel"));
 			Add(db, MAGMA_WALKER, "Magma Skin", "This Duplicant drank magma and can stand in it unharmed. Other hot liquids and gases still burn. The magma's own burn catches up with them when this wears off.",
-				CYCLE / 2f, false);
+				HABIT_BUFF, false);
 			Add(db, IRON_DUPE, "Iron Dupe", "This Duplicant drank molten iron and shrugs off heat up to 1000 °C. The iron's own burn catches up with them when this wears off.",
-				CYCLE, false,
+				HABIT_BUFF, false,
 				new AttributeModifier("ScaldingThreshold", IRON_DUPE_SCALD_K - VANILLA_SCALD_K, "Iron Dupe"));
 			Add(db, SUPER_CHILL, "Chilled to the Core", "This Duplicant drank super coolant. Once it settles they will be immune to the cold.",
 				10f, true);
@@ -322,10 +327,10 @@ namespace FlexibleWaterCooler
 			}
 
 			duplicant.GetComponent<DrinkAftereffects>()?.Refresh();
-			ApplyTemperature(duplicant, effects, temperature);
+			ApplyTemperature(duplicant, effects, element, temperature);
 		}
 
-		private static void ApplyTemperature(GameObject duplicant, Effects effects, float temperature)
+		private static void ApplyTemperature(GameObject duplicant, Effects effects, SimHashes element, float temperature)
 		{
 			float excess = 0f;
 			string effect = null;
@@ -343,15 +348,20 @@ namespace FlexibleWaterCooler
 			{
 				return;
 			}
-			// Steel, magma and molten iron burn only when their buff wears off (see
-			// DrinkAftereffects). Super-Frostproof covers any cold.
+			// Steel, magma and molten iron burn, and hydrogen chills, only when their buff wears off
+			// (see DrinkAftereffects). Super-Frostproof covers any cold.
 			if ((effect == SCALDED && effects != null && (effects.HasEffect(STEEL) || effects.HasEffect(MAGMA_WALKER) || effects.HasEffect(IRON_DUPE))) ||
-				(effect == BRAIN_FREEZE && effects != null && effects.HasEffect(FROSTPROOF)))
+				(effect == BRAIN_FREEZE && effects != null && (effects.HasEffect(FROSTPROOF) || effects.HasEffect(HYDROGEN_FLIGHT))))
 			{
 				return;
 			}
 
 			effects?.Add(effect, true);
+			// Molten gold and lead scald the mouth but do no harm beyond that.
+			if (element == SimHashes.MoltenGold || element == SimHashes.MoltenLead)
+			{
+				return;
+			}
 			float damage = Mathf.Min(MAX_TEMPERATURE_DAMAGE, Mathf.Ceil(excess / KELVIN_PER_HP));
 			Health health = duplicant.GetComponent<Health>();
 			if (health != null && damage > 0f)
