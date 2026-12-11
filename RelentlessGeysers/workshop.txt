@@ -72,7 +72,7 @@ The pressure limits are scaled by the wall's material, from 0.75× to 2× sandst
 
 [h2]Compatibility[/h2]
 [list]
-[*]Tested in Spaced Out. It should work in the base game, since nothing in it is DLC-specific, but that hasn't been tested. The Relentless Swamp start needs Spaced Out.
+[*]Tested in both Spaced Out and the base game. The Relentless Swamp start needs Spaced Out; everything else works in either.
 [*]Adding this to an existing save takes effect straight away, and walls already holding a lot of pressure will start to break.
 [*]Removing it from an existing save should be safe, since it saves nothing of its own. A colony started on the Relentless Swamp cluster may not load without it (untested).
 [*]Performance: the pressure check scans the whole map once a second, each flooded erupting gas vent searches up to 20,000 tiles a second, and each door closing searches up to 4,000 tiles. These are normally small, but very large maps may notice them.
