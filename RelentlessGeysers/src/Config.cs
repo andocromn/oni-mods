@@ -19,7 +19,7 @@ namespace RelentlessGeysers
 		private const string GEYSERS = "Geysers";
 		private const string PRESSURE = "Pressure damage";
 		private const string FLUIDS = "Fluids";
-		private const string WORLD = "Relentless Swamp start";
+		private const string WORLD = "World generation";
 
 		[Option("Geysers never over-pressurize",
 			"Geysers ignore their max pressure and keep erupting no matter how much has built up around them. This also overrides geotuners.",
@@ -80,11 +80,17 @@ namespace RelentlessGeysers
 		public bool DisplacedFluidsKeepMass { get; set; } = true;
 
 		[Option("Core volcanoes (3 = hard)",
-			"How many volcanoes the Relentless Swamp start places in its magma core.\n\n3 is HARD MODE. Only affects worlds generated after the change; existing saves keep theirs.",
+			"How many volcanoes go in the magma core: always in the Relentless Swamp start, and in other starts when \"Core volcanoes on every start\" is on.\n\n3 is HARD MODE. Only affects worlds generated after the change; existing saves keep theirs.",
 			WORLD)]
 		[Limit(1, 3)]
 		[JsonProperty]
 		public int CoreVolcanoes { get; set; } = 3;
+
+		[Option("Core volcanoes on every start",
+			"Adds the core volcanoes to the magma core of the starting asteroid in any other cluster, in the base game and Spaced Out. A start without a magma core gets none, and a small core gets as many as fit.\n\nOnly affects worlds generated after the change.",
+			WORLD)]
+		[JsonProperty]
+		public bool CoreVolcanoesOnEveryStart { get; set; } = true;
 
 		/// <summary>
 		/// Settings used to live in config.json next to the DLL. Copy that file to PLib's

@@ -47,6 +47,9 @@ Fluid the game itself removes, such as tiny gas amounts it cleans up, is unchang
 [b]Relentless Swamp start (Spaced Out only)[/b]
 A new starting cluster built for this mod: a metal-rich swamp world that always has Geoactive, Subsurface Ocean and Slime Molds, at least three extra water or steam geysers, and three volcanoes in its core (fewer if you choose in the settings). A polluted water geyser (with the usual food poisoning germs) erupts a short way up and to the left of the Printing Pod.
 
+[b]Core volcanoes on every start[/b]
+Any other start, in the base game or Spaced Out, gets the same number of volcanoes added to its starting asteroid's magma core, placed so they stay inside the magma. A start without a magma core gets none, and a small core gets as many as fit. Turn it off in the settings to keep other starts as Klei made them.
+
 [hr][/hr]
 
 [h2]Settings[/h2]
@@ -63,7 +66,8 @@ Open the game's [b]Mods[/b] screen and click [b]Options[/b] next to Relentless G
 [tr][td]Gas wall limit[/td][td]100 kg[/td][td]100–1000 kg[/td][td]Gas starts damaging walls above this many kg in a tile. [b]100 kg is hard mode[/b]: steam from boiling water can crack open whole regions.[/td][/tr]
 [tr][td]Wall damage speed[/td][td]2%[/td][td]0.5–10%[/td][td]How fast a wall breaks right at the limit (2% = about 50 seconds), up to 5 times faster when far over it.[/td][/tr]
 [tr][td]Doors and new tiles keep fluids[/td][td]On[/td][td][/td][td]Doors and tiles move liquid and gas instead of deleting it.[/td][/tr]
-[tr][td]Core volcanoes[/td][td]3[/td][td]1–3[/td][td]Volcanoes in the Relentless Swamp's magma core. [b]3 is hard mode.[/b] Only affects newly generated worlds.[/td][/tr]
+[tr][td]Core volcanoes[/td][td]3[/td][td]1–3[/td][td]Volcanoes in the starting magma core: the Relentless Swamp's, and other starts' when the next setting is on. [b]3 is hard mode.[/b] Only affects newly generated worlds.[/td][/tr]
+[tr][td]Core volcanoes on every start[/td][td]On[/td][td]On/off[/td][td]Adds the core volcanoes to the starting asteroid of any other cluster that has a magma core. Only affects newly generated worlds.[/td][/tr]
 [/table]
 
 The pressure limits are scaled by the wall's material, from 0.75× to 2× sandstone, and up to 3× more for bunker-style tiles.
@@ -72,7 +76,7 @@ The pressure limits are scaled by the wall's material, from 0.75× to 2× sandst
 
 [h2]Compatibility[/h2]
 [list]
-[*]Tested in both Spaced Out and the base game. The Relentless Swamp start needs Spaced Out; everything else works in either.
+[*]Tested in both Spaced Out and the base game. The Relentless Swamp start needs Spaced Out; everything else, including core volcanoes on other starts, works in either.
 [*]Adding this to an existing save takes effect straight away, and walls already holding a lot of pressure will start to break.
 [*]Removing it from an existing save should be safe, since it saves nothing of its own. A colony started on the Relentless Swamp cluster may not load without it (untested).
 [*]Performance: the pressure check scans the whole map once a second, each flooded erupting gas vent searches up to 20,000 tiles a second, and each door closing searches up to 4,000 tiles. These are normally small, but very large maps may notice them.

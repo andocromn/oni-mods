@@ -8,14 +8,18 @@ using UnityEngine;
 namespace RelentlessGeysers
 {
 	/// <summary>
-	/// The game drops a template wherever its rule says and never checks that it fits inside
-	/// the biome, so the pinned core volcanoes of the Relentless Swamp could overwrite the
-	/// abyssalite around the magma on seeds where the core is shallow at those spots.
+	/// Core volcanoes in the magma biome.
 	///
-	/// By the time templates are placed the terrain has already been rendered, so this looks
-	/// at the real map: every tile that is inside a magma-core cell and is not abyssalite
-	/// counts as "inside", and each pinned volcano is moved to the closest spot to its pin
-	/// that keeps <see cref="WANTED_CLEARANCE"/> tiles of magma biome on every side.
+	/// The Relentless Swamp pins up to three in its world file; the CoreVolcanoes setting
+	/// leaves some out. With CoreVolcanoesOnEveryStart, the starting asteroid of any other
+	/// cluster (base game or Spaced Out) that has a magma core gets the same number added.
+	///
+	/// The game drops a template wherever its rule says and never checks that it fits inside
+	/// the biome, so a volcano could overwrite the abyssalite around the magma where the core
+	/// is shallow. By the time templates are placed the terrain has already been rendered, so
+	/// this looks at the real map: every tile that is inside a magma-core cell and is not
+	/// abyssalite counts as "inside", and each volcano is moved to the closest spot that keeps
+	/// <see cref="WANTED_CLEARANCE"/> tiles of magma biome on every side.
 	/// </summary>
 	public static class VolcanoPlacement
 	{
@@ -24,12 +28,30 @@ namespace RelentlessGeysers
 		/// <summary>Tiles of magma biome wanted between the template and the nearest abyssalite.</summary>
 		private const int WANTED_CLEARANCE = 6;
 
+		/// <summary>
+		/// Rendered terrain of the worlds this class may place volcanoes in, kept from
+		/// RenderToMap until the template step. Only starting worlds and the Relentless Swamp
+		/// are kept, and each entry is dropped once its templates are placed.
+		/// </summary>
 		private static readonly Dictionary<WorldGenSettings, Sim.Cell[]> renderedCells = new Dictionary<WorldGenSettings, Sim.Cell[]>();
 
 		private static bool IsOurWorld(WorldGenSettings settings)
 		{
 			string file = settings?.world?.filePath;
 			return file != null && file.Contains(WORLD_FILE);
+		}
+
+		/// <summary>True for the starting asteroid of any other cluster (its terrain was kept above).</summary>
+		private static bool IsOtherStartingWorld(WorldGenSettings settings)
+		{
+			if (settings == null || IsOurWorld(settings))
+			{
+				return false;
+			}
+			lock (renderedCells)
+			{
+				return renderedCells.ContainsKey(settings);
+			}
 		}
 
 		/// <summary>Remembers the rendered terrain so the placement step can read it.</summary>
@@ -40,7 +62,13 @@ namespace RelentlessGeysers
 			{
 				try
 				{
-					if (!IsOurWorld(__instance.Settings) || simData.cells == null)
+					if (simData.cells == null)
+					{
+						return;
+					}
+					bool ours = IsOurWorld(__instance.Settings);
+					bool otherStart = !ours && __instance.isStartingWorld && Config.Instance.CoreVolcanoesOnEveryStart;
+					if (!ours && !otherStart)
 					{
 						return;
 					}
@@ -123,12 +151,104 @@ namespace RelentlessGeysers
 			Debug.Log($"[RelentlessGeysers] Core volcanoes set to {keep}: leaving out {removed.Count} of the {core.Count} pinned in the world file.");
 		}
 
+		/// <summary>Rules added to another start's list for this generation, to take out afterwards.</summary>
+		private static readonly Dictionary<List<ProcGen.World.TemplateSpawnRules>, List<ProcGen.World.TemplateSpawnRules>> addedRules =
+			new Dictionary<List<ProcGen.World.TemplateSpawnRules>, List<ProcGen.World.TemplateSpawnRules>>();
+
+		private static bool HasMagmaCore(List<TerrainCell> terrainCells)
+		{
+			string magma = SubWorld.ZoneType.MagmaCore.ToString();
+			return terrainCells != null && terrainCells.Exists(tc => tc.node.tags.Contains(magma));
+		}
+
+		private static bool InMagmaCore(TemplateSpawning.TemplateSpawner spawner)
+		{
+			return spawner?.terrainCell != null && spawner.terrainCell.node.tags.Contains(SubWorld.ZoneType.MagmaCore.ToString());
+		}
+
+		/// <summary>
+		/// Adds CoreVolcanoCount "try one volcano in the magma core" rules to another cluster's
+		/// starting world. They are TryOne, so a core too small to hold them never fails world
+		/// generation: the volcano is just left out. <see cref="RestoreCoreVolcanoes"/> takes
+		/// them out of the shared list again.
+		/// </summary>
+		private static void AddCoreVolcanoes(WorldGenSettings settings)
+		{
+			List<ProcGen.World.TemplateSpawnRules> rules = settings.world.worldTemplateRules;
+			if (rules == null)
+			{
+				return;
+			}
+			List<ProcGen.World.TemplateSpawnRules> added = new List<ProcGen.World.TemplateSpawnRules>();
+			for (int i = 0; i < CoreVolcanoCount; i++)
+			{
+				// The game only fills these from yaml, so its setters are private.
+				ProcGen.World.AllowedCellsFilter filter = new ProcGen.World.AllowedCellsFilter();
+				Traverse f = Traverse.Create(filter);
+				f.Property("command").SetValue(ProcGen.World.AllowedCellsFilter.Command.Replace);
+				f.Property("zoneTypes").SetValue(new List<SubWorld.ZoneType> { SubWorld.ZoneType.MagmaCore });
+
+				ProcGen.World.TemplateSpawnRules rule = new ProcGen.World.TemplateSpawnRules();
+				Traverse r = Traverse.Create(rule);
+				r.Property("ruleId").SetValue("RelentlessGeysers_CoreVolcano_" + i);
+				r.Property("names").SetValue(new List<string> { CORE_VOLCANO });
+				r.Property("listRule").SetValue(ProcGen.World.TemplateSpawnRules.ListRule.TryOne);
+				r.Property("times").SetValue(1);
+				r.Property("priority").SetValue(150f);
+				r.Property("allowDuplicates").SetValue(true);
+				// Like the game's own Fossil Hunt rule for the magma core: the core is too hot
+				// and too full of features for the strict checks.
+				r.Property("useRelaxedFiltering").SetValue(true);
+				r.Property("allowExtremeTemperatureOverlap").SetValue(true);
+				r.Property("overridePlacement").SetValue(Vector2I.minusone);
+				r.Property("allowedCellsFilter").SetValue(new List<ProcGen.World.AllowedCellsFilter> { filter });
+				if (rule.names == null || rule.allowedCellsFilter == null || rule.listRule != ProcGen.World.TemplateSpawnRules.ListRule.TryOne)
+				{
+					throw new InvalidOperationException("could not fill in the volcano rule");
+				}
+				added.Add(rule);
+				rules.Add(rule);
+			}
+			lock (addedRules)
+			{
+				addedRules[rules] = added;
+			}
+		}
+
+		private static bool AddedCoreVolcanoes(WorldGenSettings settings)
+		{
+			List<ProcGen.World.TemplateSpawnRules> rules = settings?.world?.worldTemplateRules;
+			if (rules == null)
+			{
+				return false;
+			}
+			lock (addedRules)
+			{
+				return addedRules.ContainsKey(rules);
+			}
+		}
+
 		private static void RestoreCoreVolcanoes(WorldGenSettings settings)
 		{
 			List<ProcGen.World.TemplateSpawnRules> rules = settings?.world?.worldTemplateRules;
 			if (rules == null)
 			{
 				return;
+			}
+			List<ProcGen.World.TemplateSpawnRules> added;
+			lock (addedRules)
+			{
+				if (addedRules.TryGetValue(rules, out added))
+				{
+					addedRules.Remove(rules);
+				}
+			}
+			if (added != null)
+			{
+				foreach (ProcGen.World.TemplateSpawnRules rule in added)
+				{
+					rules.Remove(rule);
+				}
 			}
 			List<KeyValuePair<int, ProcGen.World.TemplateSpawnRules>> removed;
 			lock (removedRules)
@@ -149,7 +269,7 @@ namespace RelentlessGeysers
 		[HarmonyPatch(typeof(TemplateSpawning), nameof(TemplateSpawning.DetermineTemplatesForWorld))]
 		public static class TemplateSpawning_DetermineTemplatesForWorld_Patch
 		{
-			public static void Prefix(WorldGenSettings settings)
+			public static void Prefix(WorldGenSettings settings, List<TerrainCell> terrainCells)
 			{
 				try
 				{
@@ -157,20 +277,35 @@ namespace RelentlessGeysers
 					{
 						DropCoreVolcanoes(settings);
 					}
+					else if (IsOtherStartingWorld(settings))
+					{
+						if (HasMagmaCore(terrainCells))
+						{
+							AddCoreVolcanoes(settings);
+						}
+						else
+						{
+							Debug.Log($"[RelentlessGeysers] The starting world '{settings.world.filePath}' has no magma core, so no core volcanoes were added.");
+						}
+					}
 				}
 				catch (Exception e)
 				{
-					Debug.LogWarning("[RelentlessGeysers] Could not apply the core volcano count, keeping all of them: " + e);
+					Debug.LogWarning("[RelentlessGeysers] Could not apply the core volcano setting, leaving the world's volcanoes as they are: " + e);
 					RestoreCoreVolcanoes(settings);
 				}
 			}
 
-			/// <summary>Runs after the postfix (which still needs the shortened list), even if generation threw.</summary>
+			/// <summary>Runs after the postfix (which still needs the changed list), even if generation threw.</summary>
 			public static void Finalizer(WorldGenSettings settings)
 			{
 				try
 				{
 					RestoreCoreVolcanoes(settings);
+					lock (renderedCells)
+					{
+						renderedCells.Remove(settings);
+					}
 				}
 				catch (Exception e)
 				{
@@ -182,7 +317,9 @@ namespace RelentlessGeysers
 			{
 				try
 				{
-					if (!IsOurWorld(settings) || __result == null || terrainCells == null)
+					bool ours = IsOurWorld(settings);
+					bool added = !ours && AddedCoreVolcanoes(settings);
+					if ((!ours && !added) || __result == null || terrainCells == null)
 					{
 						return;
 					}
@@ -192,17 +329,30 @@ namespace RelentlessGeysers
 						renderedCells.TryGetValue(settings, out cells);
 						renderedCells.Remove(settings);
 					}
-					Relocate(settings, terrainCells, placedPOIBounds, __result, cells);
+					if (ours)
+					{
+						Relocate(settings, terrainCells, placedPOIBounds, FindPinned(settings, __result), cells);
+					}
+					else
+					{
+						// The game picked a random magma cell for each; move them to fit inside the core.
+						TemplateContainer volcano = TemplateCache.GetTemplate(CORE_VOLCANO);
+						List<TemplateSpawning.TemplateSpawner> volcanoes = __result.FindAll(s => volcano != null && s.container == volcano && InMagmaCore(s));
+						Debug.Log($"[RelentlessGeysers] Added {volcanoes.Count} of {CoreVolcanoCount} core volcanoes to the starting world '{settings.world.filePath}'" +
+							(volcanoes.Count < CoreVolcanoCount ? " (its magma core has no room for more)." : "."));
+						Relocate(settings, terrainCells, placedPOIBounds, volcanoes, cells);
+					}
 				}
 				catch (Exception e)
 				{
-					// Never break world generation over this: the volcanoes just stay where they were pinned.
-					Debug.LogWarning("[RelentlessGeysers] Volcano placement check failed, keeping pinned positions: " + e);
+					// Never break world generation over this: the volcanoes just stay where they were placed.
+					Debug.LogWarning("[RelentlessGeysers] Volcano placement check failed, keeping the volcanoes where they were placed: " + e);
 				}
 			}
 		}
 
-		private static void Relocate(WorldGenSettings settings, List<TerrainCell> terrainCells, List<RectInt> placedPOIBounds, List<TemplateSpawning.TemplateSpawner> spawners, Sim.Cell[] cells)
+		/// <summary>The Relentless Swamp's pinned templates (the core volcanoes).</summary>
+		private static List<TemplateSpawning.TemplateSpawner> FindPinned(WorldGenSettings settings, List<TemplateSpawning.TemplateSpawner> spawners)
 		{
 			List<TemplateSpawning.TemplateSpawner> pinned = new List<TemplateSpawning.TemplateSpawner>();
 			foreach (ProcGen.World.TemplateSpawnRules rule in settings.world.worldTemplateRules)
@@ -217,7 +367,16 @@ namespace RelentlessGeysers
 					pinned.Add(spawner);
 				}
 			}
-			if (pinned.Count == 0)
+			return pinned;
+		}
+
+		/// <summary>
+		/// Moves each spawner to the spot closest to where it is now that keeps the most magma
+		/// biome (up to <see cref="WANTED_CLEARANCE"/> tiles) between it and the abyssalite.
+		/// </summary>
+		private static void Relocate(WorldGenSettings settings, List<TerrainCell> terrainCells, List<RectInt> placedPOIBounds, List<TemplateSpawning.TemplateSpawner> pinned, Sim.Cell[] cells)
+		{
+			if (pinned == null || pinned.Count == 0)
 			{
 				return;
 			}
@@ -273,7 +432,7 @@ namespace RelentlessGeysers
 
 				if (bestScore < 0)
 				{
-					Debug.LogWarning($"[RelentlessGeysers] No room inside the magma core for '{spawner.container.name}', leaving it pinned at ({pin.x},{pin.y}).");
+					Debug.LogWarning($"[RelentlessGeysers] No room inside the magma core for '{spawner.container.name}', leaving it at ({pin.x},{pin.y}).");
 				}
 				else
 				{
@@ -282,7 +441,7 @@ namespace RelentlessGeysers
 						MoveSpawner(spawner, best, terrainCells);
 					}
 					string note = bestScore < WANTED_CLEARANCE ? " (core is thin here, this is the best available)" : "";
-					Debug.Log($"[RelentlessGeysers] '{spawner.container.name}' pinned at ({pin.x},{pin.y}) placed at ({best.x},{best.y}), {bestScore} tiles clear of the magma core's edge{note}.");
+					Debug.Log($"[RelentlessGeysers] '{spawner.container.name}' at ({pin.x},{pin.y}) placed at ({best.x},{best.y}), {bestScore} tiles clear of the magma core's edge{note}.");
 				}
 
 				spawner.bounds = spawner.container.GetTemplateBounds(spawner.position, padding);
