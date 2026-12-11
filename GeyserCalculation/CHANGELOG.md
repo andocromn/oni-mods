@@ -2,7 +2,7 @@
 
 Each version's entry is what goes in the Steam Workshop change notes when it's uploaded.
 
-## 1.0.0 (unreleased)
+## 1.0.0 (2026-12-11)
 
 First release. Replaces Automatic Geyser Calculation, which stopped working with the late-2026 Quality of Life update. This is new code, not the original mod updated.
 
