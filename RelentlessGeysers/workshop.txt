@@ -1,5 +1,5 @@
 [h1]Relentless Geysers[/h1]
-Geysers never stop. Walls give way. Deal with every geyser, or the planet floods and melts.
+Geysers never stop. Walls give way. Up to three volcanoes wait in your starting core. Deal with every geyser, or the planet floods and melts.
 
 [b]Current version: 1.0.0[/b] (requires game build 764025 or later)
 
@@ -78,7 +78,7 @@ The pressure limits are scaled by the wall's material, from 0.75× to 2× sandst
 [list]
 [*]Tested in both Spaced Out and the base game. The Relentless Swamp start needs Spaced Out; everything else, including core volcanoes on other starts, works in either.
 [*]Adding this to an existing save takes effect straight away, and walls already holding a lot of pressure will start to break.
-[*]Removing it from an existing save should be safe, since it saves nothing of its own. A colony started on the Relentless Swamp cluster may not load without it (untested).
+[*]Removing it from an existing save should be safe, since it saves nothing of its own. Volcanoes it added at worldgen stay as ordinary volcanoes. A colony started on the Relentless Swamp cluster may not load without it (untested).
 [*]Performance: the pressure check scans the whole map once a second, each flooded erupting gas vent searches up to 20,000 tiles a second, and each door closing searches up to 4,000 tiles. These are normally small, but very large maps may notice them.
 [*]Conflicts with other mods that change geyser over-pressure, wall pressure damage, how the game displaces liquid and gas when tiles turn solid, or worldgen template placement.
 [/list]
