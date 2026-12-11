@@ -45,29 +45,28 @@ Door crushers, and tiles built into liquid or gas, no longer delete it. This cov
 Fluid the game itself removes, such as tiny gas amounts it cleans up, is unchanged.
 
 [b]Relentless Swamp start (Spaced Out only)[/b]
-A new starting cluster built for this mod: a metal-rich swamp world that always has Geoactive, Subsurface Ocean and Slime Molds, at least three extra water or steam geysers, and three volcanoes in its core. A polluted water geyser (with the usual food poisoning germs) erupts a short way up and to the left of the Printing Pod.
+A new starting cluster built for this mod: a metal-rich swamp world that always has Geoactive, Subsurface Ocean and Slime Molds, at least three extra water or steam geysers, and three volcanoes in its core (fewer if you choose in the settings). A polluted water geyser (with the usual food poisoning germs) erupts a short way up and to the left of the Printing Pod.
 
 [hr][/hr]
 
 [h2]Settings[/h2]
-All settings are in [b]config.json[/b] in the mod's folder, which the game creates on first launch. Edit it and restart the game. The mod adds any new options to the file each launch.
+Open the game's [b]Mods[/b] screen and click [b]Options[/b] next to Relentless Geysers. Every change needs a game restart, which the game offers when you close the screen. Settings are saved in [b]mods/config/RelentlessGeysers/config.json[/b], so Workshop updates keep them.
 
 [table]
-[tr][th]Setting[/th][th]Default[/th][th]What it does[/th][/tr]
-[tr][td]GeysersNeverOverpressure[/td][td]true[/td][td]Geysers ignore over-pressure.[/td][/tr]
-[tr][td]GeysersBreakEntombment[/td][td]true[/td][td]Erupting geysers break what blocks them.[/td][/tr]
-[tr][td]EntombmentDamagePerSecond[/td][td]0.2[/td][td]Share of a tile's health removed per second (0.2 = about 5 seconds per tile).[/td][/tr]
-[tr][td]DrownedGasVentsErupt[/td][td]true[/td][td]Flooded gas vents bubble their gas up. Needs GeysersBreakEntombment.[/td][/tr]
-[tr][td]DisplacedFluidsKeepMass[/td][td]true[/td][td]Doors and tiles move liquid and gas instead of deleting it.[/td][/tr]
-[tr][td]PressureDamage[/td][td]true[/td][td]Liquid and gas pressure damages walls.[/td][/tr]
-[tr][td]LiquidPressureMultiplier[/td][td]2[/td][td]Liquid starts damaging walls above this many full tiles of mass (water hurts a sandstone wall from 2000 kg).[/td][/tr]
-[tr][td]GasPressureKg[/td][td]100[/td][td]Gas starts damaging walls above this many kg in a tile.[/td][/tr]
-[tr][td]DamagePerSecond[/td][td]0.02[/td][td]How fast a wall breaks right at the limit (about 50 seconds), up to 5 times faster when far over it.[/td][/tr]
+[tr][th]Setting[/th][th]Default[/th][th]Range[/th][th]What it does[/th][/tr]
+[tr][td]Geysers never over-pressurize[/td][td]On[/td][td][/td][td]Geysers ignore over-pressure.[/td][/tr]
+[tr][td]Geysers break entombment[/td][td]On[/td][td][/td][td]Erupting geysers break what blocks them.[/td][/tr]
+[tr][td]Breakout speed[/td][td]20%[/td][td]5–100%[/td][td]Share of a tile's health removed per second (20% = about 5 seconds per tile).[/td][/tr]
+[tr][td]Flooded gas vents keep erupting[/td][td]On[/td][td][/td][td]Flooded gas vents bubble their gas up. Needs "Geysers break entombment".[/td][/tr]
+[tr][td]Pressure damage[/td][td]On[/td][td][/td][td]Liquid and gas pressure damages walls.[/td][/tr]
+[tr][td]Liquid wall limit[/td][td]2x[/td][td]1–5x[/td][td]Liquid starts damaging walls above this many full tiles of mass (water hurts a sandstone wall from 2000 kg).[/td][/tr]
+[tr][td]Gas wall limit[/td][td]100 kg[/td][td]100–1000 kg[/td][td]Gas starts damaging walls above this many kg in a tile. [b]100 kg is hard mode[/b]: steam from boiling water can crack open whole regions.[/td][/tr]
+[tr][td]Wall damage speed[/td][td]2%[/td][td]0.5–10%[/td][td]How fast a wall breaks right at the limit (2% = about 50 seconds), up to 5 times faster when far over it.[/td][/tr]
+[tr][td]Doors and new tiles keep fluids[/td][td]On[/td][td][/td][td]Doors and tiles move liquid and gas instead of deleting it.[/td][/tr]
+[tr][td]Core volcanoes[/td][td]3[/td][td]1–3[/td][td]Volcanoes in the Relentless Swamp's magma core. [b]3 is hard mode.[/b] Only affects newly generated worlds.[/td][/tr]
 [/table]
 
 The pressure limits are scaled by the wall's material, from 0.75× to 2× sandstone, and up to 3× more for bunker-style tiles.
-
-[b]Back up your config.json[/b] if you've changed it: a Workshop update may replace the mod's folder and reset it.
 
 [hr][/hr]
 
@@ -85,6 +84,7 @@ The pressure limits are scaled by the wall's material, from 0.75× to 2× sandst
 [h2]Credits[/h2]
 [list]
 [*]The Relentless Swamp start is built from Klei's Metallic Swampy cluster and swamp start base from Spaced Out.
+[*]The settings screen uses Peter Han's [b]PLib[/b], built into the mod.
 [*]Written with the help of [b]Claude[/b], Anthropic's AI assistant, which wrote and checked the code, preview image and this description with me.
 [/list]
 
@@ -95,7 +95,7 @@ Please report bugs on [url=https://github.com/andocromn/oni-mods/issues]GitHub[/
 
 [b]Always include your full Player.log.[/b] You'll find it at:
 [code]%USERPROFILE%\AppData\LocalLow\Klei\Oxygen Not Included\Player.log[/code]
-The game overwrites it every launch, so copy it before restarting, or send [b]Player-prev.log[/b] from the same folder if you already have. It includes your Steam name and ID, so share it only where you're comfortable. Upload it somewhere like [url=https://pastebin.com]Pastebin[/url] or attach it to the GitHub issue, then post the link. For a wall that should or shouldn't have broken, a screenshot and your config.json also help.
+The game overwrites it every launch, so copy it before restarting, or send [b]Player-prev.log[/b] from the same folder if you already have. It includes your Steam name and ID, so share it only where you're comfortable. Upload it somewhere like [url=https://pastebin.com]Pastebin[/url] or attach it to the GitHub issue, then post the link. For a wall that should or shouldn't have broken, a screenshot and your settings also help.
 
 [hr][/hr]
 

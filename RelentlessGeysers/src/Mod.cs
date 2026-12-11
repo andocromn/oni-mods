@@ -1,5 +1,7 @@
 using HarmonyLib;
 using KMod;
+using PeterHan.PLib.Core;
+using PeterHan.PLib.Options;
 
 namespace RelentlessGeysers
 {
@@ -7,7 +9,10 @@ namespace RelentlessGeysers
 	{
 		public override void OnLoad(Harmony harmony)
 		{
-			Config.Load(path);
+			PUtil.InitLibrary(false);
+			new POptions().RegisterOptions(this, typeof(Config));
+			// Before anything reads Config.Instance, which loads the file once.
+			Config.ImportOldFile(path);
 			WorldStrings.Register();
 			base.OnLoad(harmony);
 			Debug.Log("[RelentlessGeysers] Loaded");
@@ -23,8 +28,10 @@ namespace RelentlessGeysers
 		public static void Register()
 		{
 			Strings.Add("STRINGS.CLUSTER_NAMES.RELENTLESS_SWAMP.NAME", "Relentless Swamp");
+			int volcanoes = VolcanoPlacement.CoreVolcanoCount;
+			string volcanoText = volcanoes == 1 ? "one volcano" : volcanoes == 2 ? "two volcanoes" : "three volcanoes";
 			Strings.Add("STRINGS.CLUSTER_NAMES.RELENTLESS_SWAMP.DESCRIPTION",
-				"A Metallic Swampy moonlet cluster built for Relentless Geysers. The starting world is always Geoactive with a Subsurface Ocean and Slime Molds, has extra water geysers, three volcanoes in its core, and an infected polluted water geyser erupting beside the Printing Pod.");
+				"A Metallic Swampy moonlet cluster built for Relentless Geysers. The starting world is always Geoactive with a Subsurface Ocean and Slime Molds, has extra water geysers, " + volcanoText + " in its core, and an infected polluted water geyser erupting beside the Printing Pod.");
 			Strings.Add("STRINGS.WORLDS.RELENTLESS_SWAMP.NAME", "Relentless Swamp");
 			Strings.Add("STRINGS.WORLDS.RELENTLESS_SWAMP.DESCRIPTION",
 				"A swampy, metal-rich world riddled with geysers that never stop. One of them is already flooding the Printing Pod with infected polluted water.\n\n<smallcaps>Deal with every geyser, or this world will flood and melt.</smallcaps>");

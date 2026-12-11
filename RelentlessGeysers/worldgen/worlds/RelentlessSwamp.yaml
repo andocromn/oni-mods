@@ -124,7 +124,8 @@ unknownCellsAllowedSubworlds:
       - (Mixing2)   
 
 worldTemplateRules:
-  # Three full volcanoes in the magma core. Pinned to fixed spots low in the core so
+  # Three full volcanoes in the magma core (the "Core volcanoes" setting can leave out one
+  # or two of these; see VolcanoPlacement.cs). Pinned to fixed spots low in the core so
   # they never land on the core's edge and breach its border. Coordinates are in tiles
   # from the bottom-left of the world (160 wide); Y 13 keeps the 6x7 template clear of
   # the world border below and well under the top of the magma.

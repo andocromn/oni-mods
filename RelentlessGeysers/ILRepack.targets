@@ -1,0 +1,19 @@
+<Project>
+  <!--
+    Picked up by the ILRepack.Lib.MSBuild.Task package in place of its default target (the target has its own name, because the default one is defined later and would replace it).
+    Merges PLib into RelentlessGeysers.dll (as PLib recommends), so the mod ships as one DLL
+    and never clashes with another mod's copy of PLib. Runs on every configuration.
+  -->
+  <Target Name="MergePLib" AfterTargets="Build">
+    <ItemGroup>
+      <InputAssemblies Include="$(TargetPath)" />
+      <InputAssemblies Include="$(TargetDir)PLib.dll" />
+    </ItemGroup>
+    <ILRepack
+      TargetKind="SameAsPrimaryAssembly"
+      InputAssemblies="@(InputAssemblies)"
+      LibraryPath="$(ManagedDir)"
+      Parallel="true"
+      OutputFile="$(TargetPath)" />
+  </Target>
+</Project>

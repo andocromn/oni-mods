@@ -1,75 +1,113 @@
 using System;
 using System.IO;
 using Newtonsoft.Json;
+using PeterHan.PLib.Options;
 
 namespace RelentlessGeysers
 {
 	/// <summary>
-	/// Settings, stored as config.json next to the mod DLL. The file is created with
-	/// defaults on first launch; edit it and restart the game to apply changes.
+	/// Settings, shown in the game's Mods screen (the Options button next to the mod) through
+	/// PLib Options. They are stored in mods/config/RelentlessGeysers/config.json, which
+	/// survives mod updates. Every change needs a game restart.
 	/// </summary>
-	public class Config
+	[Serializable]
+	[RestartRequired]
+	[ConfigFile(SharedConfigLocation: true)]
+	[JsonObject(MemberSerialization.OptIn)]
+	public class Config : SingletonOptions<Config>
 	{
-		public static Config Instance { get; private set; } = new Config();
+		private const string GEYSERS = "Geysers";
+		private const string PRESSURE = "Pressure damage";
+		private const string FLUIDS = "Fluids";
+		private const string WORLD = "Relentless Swamp start";
 
-		/// <summary>Geysers ignore their max pressure and keep emitting no matter what.</summary>
-		public bool GeysersNeverOverpressure = true;
+		[Option("Geysers never over-pressurize",
+			"Geysers ignore their max pressure and keep erupting no matter how much has built up around them. This also overrides geotuners.",
+			GEYSERS)]
+		[JsonProperty]
+		public bool GeysersNeverOverpressure { get; set; } = true;
 
-		/// <summary>An erupting geyser breaks whatever solid is plugging or entombing it.</summary>
-		public bool GeysersBreakEntombment = true;
+		[Option("Geysers break entombment",
+			"An erupting geyser breaks whatever solid is plugging its outlet or burying it, including its own cooled lava. While it breaks out, the rock around it takes some damage too.",
+			GEYSERS)]
+		[JsonProperty]
+		public bool GeysersBreakEntombment { get; set; } = true;
 
-		/// <summary>Fraction of a tile's health an erupting geyser removes per second from whatever blocks it.</summary>
-		public float EntombmentDamagePerSecond = 0.2f;
+		[Option("Breakout speed",
+			"Share of a tile's health an erupting geyser removes each second from whatever blocks it. Needs \"Geysers break entombment\".",
+			GEYSERS, Format = "P0")]
+		[Limit(0.05, 1.0)]
+		[JsonProperty]
+		public float EntombmentDamagePerSecond { get; set; } = 0.2f;
+
+		[Option("Flooded gas vents keep erupting",
+			"A gas vent whose outlet is under liquid keeps erupting, and its gas bubbles up through the liquid. Normally a flooded gas vent emits nothing. Needs \"Geysers break entombment\".",
+			GEYSERS)]
+		[JsonProperty]
+		public bool DrownedGasVentsErupt { get; set; } = true;
+
+		[Option("Pressure damage",
+			"Liquids and gases that build up too much pressure damage the natural tiles and buildings around them, with no single-tile or diagonal loopholes. Damage never heals.",
+			PRESSURE)]
+		[JsonProperty]
+		public bool PressureDamage { get; set; } = true;
+
+		[Option("Liquid wall limit",
+			"A liquid starts damaging neighbouring walls once a tile holds this many times its normal full-tile mass, scaled up for stronger walls. Water is 1000 kg per tile, so 2x means about 2000 kg against a weak wall. Lower is harder.",
+			PRESSURE, Format = "0.0x")]
+		[Limit(1.0, 5.0)]
+		[JsonProperty]
+		public float LiquidPressureMultiplier { get; set; } = 2f;
+
+		[Option("Gas wall limit (100 kg = hard)",
+			"A gas starts damaging neighbouring walls above this many kg per tile, scaled up for stronger walls.\n\n100 kg is HARD MODE: steam from boiling water can crack open whole regions of the map. 1000 kg is gentle: only sealed, heavily pressurized pockets break.",
+			PRESSURE, Format = "0 kg")]
+		[Limit(100, 1000)]
+		[JsonProperty]
+		public float GasPressureKg { get; set; } = 100f;
+
+		[Option("Wall damage speed",
+			"Share of a wall's health removed each second when the pressure is exactly at the limit. It rises with how far over the limit the pressure is, up to 5 times this.",
+			PRESSURE, Format = "P1")]
+		[Limit(0.005, 0.1)]
+		[JsonProperty]
+		public float DamagePerSecond { get; set; } = 0.02f;
+
+		[Option("Doors and new tiles keep fluids",
+			"Liquid or gas in a tile that a door closes on, or that a tile is built in, is moved to the nearest open tile instead of being deleted, through the walls if it is boxed in.",
+			FLUIDS)]
+		[JsonProperty]
+		public bool DisplacedFluidsKeepMass { get; set; } = true;
+
+		[Option("Core volcanoes (3 = hard)",
+			"How many volcanoes the Relentless Swamp start places in its magma core.\n\n3 is HARD MODE. Only affects worlds generated after the change; existing saves keep theirs.",
+			WORLD)]
+		[Limit(1, 3)]
+		[JsonProperty]
+		public int CoreVolcanoes { get; set; } = 3;
 
 		/// <summary>
-		/// A gas vent whose outlet is under liquid keeps erupting: its gas bubbles up through
-		/// the liquid. (Normally a flooded gas vent emits nothing.)
-		/// Needs GeysersBreakEntombment.
+		/// Settings used to live in config.json next to the DLL. Copy that file to PLib's
+		/// shared location the first time, so edited values carry over (the names match).
 		/// </summary>
-		public bool DrownedGasVentsErupt = true;
-
-		/// <summary>
-		/// Liquid or gas in a tile that a door closes on, or that a tile is built in, is never
-		/// deleted: it is moved to the nearest open tile, through the walls if it is boxed in.
-		/// (Normally a door closing on a boxed-in tile deletes what was in it.)
-		/// </summary>
-		public bool DisplacedFluidsKeepMass = true;
-
-		/// <summary>Enables the loophole-free pressure damage scan.</summary>
-		public bool PressureDamage = true;
-
-		/// <summary>
-		/// A liquid starts damaging neighbouring walls once its mass in a cell exceeds
-		/// (the liquid's normal full-tile mass) x this x (wall strength factor).
-		/// Water is 1000 kg per tile, so 2.0 means a sandstone wall starts failing at 2000 kg.
-		/// </summary>
-		public float LiquidPressureMultiplier = 2f;
-
-		/// <summary>A gas starts damaging neighbouring walls above this many kg per cell x (wall strength factor).</summary>
-		public float GasPressureKg = 100f;
-
-		/// <summary>
-		/// Fraction of a wall's health removed per second when the pressure is exactly at the limit.
-		/// Scales up with how far over the limit the pressure is (capped at 5x).
-		/// </summary>
-		public float DamagePerSecond = 0.02f;
-
-		public static void Load(string modDirectory)
+		public static void ImportOldFile(string modDirectory)
 		{
-			string file = Path.Combine(modDirectory, "config.json");
 			try
 			{
-				if (File.Exists(file))
+				string old = Path.Combine(modDirectory, "config.json");
+				string shared = POptions.GetConfigFilePath(typeof(Config));
+				if (string.IsNullOrEmpty(shared) || !File.Exists(old) || File.Exists(shared)
+					|| string.Equals(Path.GetFullPath(old), Path.GetFullPath(shared), StringComparison.OrdinalIgnoreCase))
 				{
-					Instance = JsonConvert.DeserializeObject<Config>(File.ReadAllText(file)) ?? new Config();
+					return;
 				}
-				// Always write back so new options show up in existing files.
-				File.WriteAllText(file, JsonConvert.SerializeObject(Instance, Formatting.Indented));
+				Directory.CreateDirectory(Path.GetDirectoryName(shared));
+				File.Copy(old, shared);
+				Debug.Log("[RelentlessGeysers] Moved settings from " + old + " to " + shared);
 			}
 			catch (Exception e)
 			{
-				Debug.LogWarning("[RelentlessGeysers] Could not read/write " + file + ", using defaults: " + e.Message);
-				Instance = Instance ?? new Config();
+				Debug.LogWarning("[RelentlessGeysers] Could not move the old config.json, using defaults: " + e.Message);
 			}
 		}
 	}

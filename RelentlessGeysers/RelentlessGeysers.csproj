@@ -18,7 +18,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="ILRepack.Lib.MSBuild.Task" Version="2.0.48">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="PLib" Version="4.26.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -36,7 +41,8 @@
   </ItemGroup>
 
   <!-- Copies the built mod into the game's Dev mods folder. Skip with -p:InstallMod=false -->
-  <Target Name="InstallMod" AfterTargets="Build" Condition="'$(InstallMod)' != 'false'">
+  <!-- After ILRepack (ILRepack.targets) has merged PLib into the DLL. -->
+  <Target Name="InstallMod" AfterTargets="MergePLib" Condition="'$(InstallMod)' != 'false'">
     <ItemGroup>
       <ModFiles Include="$(OutDir)RelentlessGeysers.dll;$(OutDir)mod.yaml;$(OutDir)mod_info.yaml;preview.png" />
     </ItemGroup>

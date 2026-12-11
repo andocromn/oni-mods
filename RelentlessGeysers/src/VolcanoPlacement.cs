@@ -56,9 +56,128 @@ namespace RelentlessGeysers
 			}
 		}
 
+		private const string CORE_VOLCANO = "geysers/big_volcano";
+
+		/// <summary>The world file pins this many volcanoes in the core.</summary>
+		private const int PINNED_CORE_VOLCANOES = 3;
+
+		/// <summary>How many of the pinned core volcanoes to keep (the CoreVolcanoes setting, clamped).</summary>
+		public static int CoreVolcanoCount => Mathf.Clamp(Config.Instance.CoreVolcanoes, 1, PINNED_CORE_VOLCANOES);
+
+		/// <summary>Rules taken out of a world's list for this generation, with where they were, to put back afterwards.</summary>
+		private static readonly Dictionary<List<ProcGen.World.TemplateSpawnRules>, List<KeyValuePair<int, ProcGen.World.TemplateSpawnRules>>> removedRules =
+			new Dictionary<List<ProcGen.World.TemplateSpawnRules>, List<KeyValuePair<int, ProcGen.World.TemplateSpawnRules>>>();
+
+		private static bool IsCoreVolcanoRule(ProcGen.World.TemplateSpawnRules rule)
+		{
+			return rule != null && rule.overridePlacement != Vector2I.minusone
+				&& rule.names != null && rule.names.Count == 1 && rule.names[0] == CORE_VOLCANO;
+		}
+
+		/// <summary>
+		/// Takes the unwanted core volcano rules out of the world's rule list before templates
+		/// are chosen. One volcano keeps the middle one; two keep the outer pair. The list is
+		/// shared by every generation of this world, so <see cref="RestoreCoreVolcanoes"/> puts
+		/// the rules back once the step is done.
+		/// </summary>
+		private static void DropCoreVolcanoes(WorldGenSettings settings)
+		{
+			List<ProcGen.World.TemplateSpawnRules> rules = settings.world.worldTemplateRules;
+			int keep = CoreVolcanoCount;
+			if (rules == null)
+			{
+				return;
+			}
+			List<int> core = new List<int>();
+			for (int i = 0; i < rules.Count; i++)
+			{
+				if (IsCoreVolcanoRule(rules[i]))
+				{
+					core.Add(i);
+				}
+			}
+			if (keep >= core.Count)
+			{
+				return;
+			}
+			core.Sort((a, b) => rules[a].overridePlacement.x.CompareTo(rules[b].overridePlacement.x));
+			HashSet<int> kept = new HashSet<int>();
+			for (int k = 0; k < keep; k++)
+			{
+				int pick = keep == 1 ? (core.Count - 1) / 2 : Mathf.RoundToInt(k * (core.Count - 1) / (float)(keep - 1));
+				kept.Add(core[pick]);
+			}
+			List<KeyValuePair<int, ProcGen.World.TemplateSpawnRules>> removed = new List<KeyValuePair<int, ProcGen.World.TemplateSpawnRules>>();
+			for (int i = rules.Count - 1; i >= 0; i--)
+			{
+				if (core.Contains(i) && !kept.Contains(i))
+				{
+					removed.Insert(0, new KeyValuePair<int, ProcGen.World.TemplateSpawnRules>(i, rules[i]));
+					rules.RemoveAt(i);
+				}
+			}
+			lock (removedRules)
+			{
+				removedRules[rules] = removed;
+			}
+			Debug.Log($"[RelentlessGeysers] Core volcanoes set to {keep}: leaving out {removed.Count} of the {core.Count} pinned in the world file.");
+		}
+
+		private static void RestoreCoreVolcanoes(WorldGenSettings settings)
+		{
+			List<ProcGen.World.TemplateSpawnRules> rules = settings?.world?.worldTemplateRules;
+			if (rules == null)
+			{
+				return;
+			}
+			List<KeyValuePair<int, ProcGen.World.TemplateSpawnRules>> removed;
+			lock (removedRules)
+			{
+				if (!removedRules.TryGetValue(rules, out removed))
+				{
+					return;
+				}
+				removedRules.Remove(rules);
+			}
+			// Ascending original positions, so each insert lands where it was.
+			foreach (KeyValuePair<int, ProcGen.World.TemplateSpawnRules> entry in removed)
+			{
+				rules.Insert(Mathf.Min(entry.Key, rules.Count), entry.Value);
+			}
+		}
+
 		[HarmonyPatch(typeof(TemplateSpawning), nameof(TemplateSpawning.DetermineTemplatesForWorld))]
 		public static class TemplateSpawning_DetermineTemplatesForWorld_Patch
 		{
+			public static void Prefix(WorldGenSettings settings)
+			{
+				try
+				{
+					if (IsOurWorld(settings))
+					{
+						DropCoreVolcanoes(settings);
+					}
+				}
+				catch (Exception e)
+				{
+					Debug.LogWarning("[RelentlessGeysers] Could not apply the core volcano count, keeping all of them: " + e);
+					RestoreCoreVolcanoes(settings);
+				}
+			}
+
+			/// <summary>Runs after the postfix (which still needs the shortened list), even if generation threw.</summary>
+			public static void Finalizer(WorldGenSettings settings)
+			{
+				try
+				{
+					RestoreCoreVolcanoes(settings);
+				}
+				catch (Exception e)
+				{
+					Debug.LogWarning("[RelentlessGeysers] Could not restore the world's volcano rules: " + e);
+				}
+			}
+
 			public static void Postfix(WorldGenSettings settings, List<TerrainCell> terrainCells, ref List<RectInt> placedPOIBounds, List<TemplateSpawning.TemplateSpawner> __result)
 			{
 				try

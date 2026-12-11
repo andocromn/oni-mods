@@ -5,7 +5,7 @@
 | [Geyser Calculation](GeyserCalculation/) | Adds calculated values to the geyser information panel: average flow while active, the buffer needed to smooth out eruptions and dormancy, heat or cooling output, and how many steam turbines that heat could run. Replaces Automatic Geyser Calculation, which stopped working after the late-2026 Quality of Life update. |
 | [Flexible Soda Fountain](FlexibleSodaFountain/) ([Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854105199)) | Adds a gas input for carbon dioxide to the Soda Fountain. Water and carbon dioxide are each delivered by hand whenever their pipe is not connected. With Flexible Water Cooler installed, sodas can also be made from other gases and liquids, each with its own effects. |
 | [Flexible Water Cooler](FlexibleWaterCooler/) ([Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854106690)) | Adds a liquid input to the Water Cooler. A piped cooler serves any liquid, with consequences: polluted water causes vomiting and food poisoning, salt water and brine make duplicants thirsty, ethanol makes them tipsy, and so on. Without a pipe, duplicants deliver the chosen beverage by hand. |
-| [Relentless Geysers](RelentlessGeysers/) | Geysers never over-pressurize, and every wall gives way to pressure. Includes the Relentless Swamp custom start. Settings live in `config.json` next to the mod's DLL. |
+| [Relentless Geysers](RelentlessGeysers/) | Geysers never over-pressurize, and every wall gives way to pressure. Includes the Relentless Swamp custom start. Settings are in the game's Mods screen (PLib Options). |
 
 ## Building
 
